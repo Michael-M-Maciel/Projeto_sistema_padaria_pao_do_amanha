@@ -132,7 +132,7 @@ A organização das tarefas utiliza um quadro Kanban, segmentado nos status: *Ba
 
 ### 4.1. Diagrama de Casos de Uso (UML)
 
-<img width="3200" height="2100" alt="diagrama_caso_de_uso" src="https://github.com/user-attachments/assets/b8ecd124-4685-44be-8a40-23e0c0b274aa" />
+<img width="3200" height="2100" alt="diagrama_caso_de_uso" src="https://github.com/user-attachments/assets/3c092f08-8881-4c46-8360-0573ca3ec493" />
 
 
 
@@ -140,20 +140,23 @@ A organização das tarefas utiliza um quadro Kanban, segmentado nos status: *Ba
 ### 4.2. Fluxogramas de Processo
 
 **Jornada de Compra do Cliente:**
-<img width="724" height="2172" alt="Fluxograma_cliente" src="https://github.com/user-attachments/assets/fc242af0-0452-4641-b76f-8c0f8b424929" />
+
+<img width="724" height="2172" alt="Fluxograma_cliente" src="https://github.com/user-attachments/assets/59bdec86-094e-464c-a830-1e23772e1c8a" />
 
 
 
 
 **Gestão do Pedido pela Padaria:**
-<img width="724" height="2172" alt="Fluxograma_padaria" src="https://github.com/user-attachments/assets/28376b57-e6e3-4bcf-8747-c5068a4aab26" />
+
+<img width="724" height="2172" alt="fluxo_padaria" src="https://github.com/user-attachments/assets/73b870c2-9387-48d0-87aa-e24cd919f543" />
+
 
 
 
 
 ### 4.3. Diagrama de Banco de Dados (DER)
 
-<img width="2775" height="1416" alt="DER_padaria" src="https://github.com/user-attachments/assets/013b5856-8da2-4ae3-8339-8fd67a5613ad" />
+<img width="2775" height="1416" alt="DER_padaria" src="https://github.com/user-attachments/assets/4aac4413-bcc9-4cfe-a356-4ebc8b05c1e1" />
 
 
 ## 🎨 5. ARQUITETURA E PROJETO DE INTERFACE
@@ -162,4 +165,4 @@ A organização das tarefas utiliza um quadro Kanban, segmentado nos status: *Ba
 
 ## 🧪 6. PLANO DE TESTES E VALIDAÇÃO
 
-*(Em desenvolvimento - Pendente)*<img width="724" height="2172" alt="Fluxograma_cliente" src="https://github.com/user-attachments/assets/62bfedad-c5c3-4240-81bb-c0fc08354da2" />
+*(Em desenvolvimento - Pendente)*
