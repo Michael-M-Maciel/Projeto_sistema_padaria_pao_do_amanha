@@ -1,4 +1,4 @@
-padaria-pao-do-amanha/
+```padaria-pao-do-amanha/
 │
 ├── backend/                  # O "Cérebro" do sistema (API e Banco de Dados)
 │   ├── src/
@@ -19,3 +19,4 @@ padaria-pao-do-amanha/
     ├── diagramas/            # Guarde aqui os 4 diagramas PNG (UML, Fluxogramas, DER).
     ├── prototipos/           # Pasta vazia aguardando as telas (Item 1 da nossa pendência).
     └── README.md             # O documento textual completo que geramos.
+    ```
