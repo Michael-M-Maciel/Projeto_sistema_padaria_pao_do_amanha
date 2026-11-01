@@ -135,14 +135,20 @@ A organização das tarefas utiliza um quadro Kanban, segmentado nos status: *Ba
 <img width="3200" height="2100" alt="diagrama_caso_de_uso" src="https://github.com/user-attachments/assets/b8ecd124-4685-44be-8a40-23e0c0b274aa" />
 
 
+
+
 ### 4.2. Fluxogramas de Processo
 
 **Jornada de Compra do Cliente:**
 <img width="724" height="2172" alt="Fluxograma_cliente" src="https://github.com/user-attachments/assets/fc242af0-0452-4641-b76f-8c0f8b424929" />
 
 
+
+
 **Gestão do Pedido pela Padaria:**
 <img width="724" height="2172" alt="Fluxograma_padaria" src="https://github.com/user-attachments/assets/28376b57-e6e3-4bcf-8747-c5068a4aab26" />
+
+
 
 
 ### 4.3. Diagrama de Banco de Dados (DER)
