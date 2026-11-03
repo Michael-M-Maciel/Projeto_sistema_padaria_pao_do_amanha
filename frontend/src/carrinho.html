@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Carrinho | Padaria Pão do Amanhã</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="carrinho.css">
+</head>
+<body class="pagina-carrinho">
+
+    <div class="aviso-funcionamento">
+        ◷ Estamos abertos! Entregas das 06:00 às 20:00. Faça seu pedido.
+    </div>
+
+    <header class="cabecalho-carrinho">
+        <a href="cardapio.html" class="voltar">← Voltar ao Cardápio</a>
+
+        <a href="index.html" class="marca">
+            <span>♨ PADARIA</span>
+            <strong>PÃO DO AMANHÃ</strong>
+        </a>
+    </header>
+
+    <main class="container-carrinho">
+
+        <h1>SEU CARRINHO <span>DE COMPRAS</span></h1>
+
+        <div class="conteudo-carrinho">
+
+            <section class="lista-carrinho">
+                <div id="itensCarrinho"></div>
+
+                <div id="carrinhoVazio" class="carrinho-vazio">
+                    <span>🛒</span>
+                    <h2>Seu carrinho está vazio</h2>
+                    <p>Que tal escolher algumas delícias da nossa padaria?</p>
+                    <a href="cardapio.html" class="botao-dourado">VER CARDÁPIO →</a>
+                </div>
+            </section>
+
+            <aside class="resumo-pedido">
+                <h2>Resumo do Pedido</h2>
+
+                <div class="linha-resumo">
+                    <span>Subtotal:</span>
+                    <strong id="subtotal">R$ 0,00</strong>
+                </div>
+
+                <div class="calculo-frete">
+                    <label for="cep">⌖ Calcular Frete (CEP)</label>
+
+                    <div class="campo-cep">
+                        <input type="text" id="cep" placeholder="00000-000" maxlength="9">
+                        <button id="calcularFrete">Calcular</button>
+                    </div>
+
+                    <small id="mensagemCep"></small>
+                </div>
+
+                <div class="linha-resumo">
+                    <span>Frete:</span>
+                    <strong id="frete">R$ 0,00</strong>
+                </div>
+
+                <div class="linha-total">
+                    <span>Total:</span>
+                    <strong id="total">R$ 0,00</strong>
+                </div>
+
+                <button id="fecharPedido" class="botao-fechar">
+                    FECHAR PEDIDO →
+                </button>
+
+                <div class="formas-pagamento">
+                    <span title="Cartão">▤</span>
+                    <span title="Pix">◆</span>
+                    <span title="Dinheiro">▣</span>
+                </div>
+
+                <p class="aviso-minimo">Pedido mínimo de R$ 15,00, sem incluir o frete.</p>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- <script src="loja.js"></script> -->
+</body>
+</html>

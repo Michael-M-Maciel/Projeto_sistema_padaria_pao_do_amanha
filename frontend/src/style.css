@@ -1,60 +1,70 @@
-/* ============ BASE ============ */
 
-/* Aplica o mesmo modelo de dimensionamento a todos os elementos e pseudoelementos. */
-*, *::before, *::after {
+/* ============ IDENTIDADE VISUAL ============ */
+
+:root {
+    --fundo: #22252e;
+    --fundo-claro: #f3e6c8;
+    --creme: #f3e6c8;
+    --terracota: #a8664a;
+    --dourado: #c9a45c;
+    --dourado-hover: #dcb96f;
+    --marrom: #6b4e2a;
+    --texto-escuro: #29251f;
+}
+
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
-/* Define o visual e remove a margem padrão da página. */
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
-    background-color: #22252e;
-    color: #f3e6c8;
+    background-color: var(--fundo);
+    color: var(--creme);
     font-family: "Inter", sans-serif;
 }
 
-/* Remove margens e define a fonte dos títulos principais. */
 h1, h2 {
     margin: 0;
     font-family: "Playfair Display", serif;
     font-weight: 400;
 }
 
-/* Remove a margem padrão dos parágrafos. */
 p {
     margin: 0;
 }
 
-/* Destaca textos em negrito com um peso intermediário. */
 strong {
     font-weight: 600;
 }
 
-/* Colore o texto usado como destaque. */
 .texto-destaque {
-    color: #a8664a;
+    color: var(--terracota);
 }
 
 /* ============ SEÇÃO 1: APRESENTAÇÃO ============ */
 
-/* Organiza a apresentação e usa a imagem de fundo da seção. */
 .inicio {
     display: flex;
     align-items: center;
-    aspect-ratio: 2337 / 1568;
-    padding: 0 7vw;
+    min-height: 100vh;
+    padding: 5vw 7vw;
+
     background-image: url("docs/prototipos/imagens/01.jpeg");
     background-size: cover;
     background-position: right center;
     background-repeat: no-repeat;
 }
 
-/* Limita a largura do conteúdo da apresentação. */
 .inicio .conteudo {
     max-width: 42vw;
 }
 
-/* Ajusta o tamanho e o espaçamento do título principal. */
 .inicio h1 {
     font-size: clamp(44px, 6.8vw, 130px);
     line-height: 1.1;
@@ -62,7 +72,6 @@ strong {
     margin-bottom: 2.6vw;
 }
 
-/* Formata o texto do slogan. */
 .slogan {
     max-width: 35vw;
     font-size: clamp(16px, 2.05vw, 40px);
@@ -70,33 +79,52 @@ strong {
     margin-bottom: 2.7vw;
 }
 
-/* Formata o botão que leva ao cardápio. */
+/* ============ BOTÃO DO CARDÁPIO ============ */
+
 .botao-cardapio {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 1.2vw;
+
     padding: 1.3vw 2.4vw;
     margin-bottom: 3vw;
-    background-color: #c9a45c;
-    color: #6b4e2a;
+
+    background-color: var(--dourado);
+    color: var(--marrom);
+
+    border: 2px solid transparent;
     border-radius: 100px;
+
     text-decoration: none;
     text-transform: uppercase;
     font-size: clamp(14px, 1.7vw, 32px);
+    font-weight: 600;
+
+    transition: background-color 0.3s ease,
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
 }
 
-/* Muda a cor do botão quando o cursor passa sobre ele. */
 .botao-cardapio:hover {
-    background-color: #dcb96f;
+    background-color: var(--dourado-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
 }
 
-/* Define o tamanho do ícone da sacola. */
+.botao-cardapio:focus-visible {
+    outline: 3px solid var(--creme);
+    outline-offset: 5px;
+}
+
 .icone-sacola {
     width: clamp(14px, 1.6vw, 30px);
     height: clamp(14px, 1.6vw, 30px);
+    object-fit: contain;
 }
 
-/* Alinha as informações de contato e seus ícones. */
+/* ============ INFORMAÇÕES DE CONTATO ============ */
+
 .info-contato {
     display: flex;
     align-items: center;
@@ -104,20 +132,23 @@ strong {
     margin-bottom: 1.6vw;
 }
 
-/* Ajusta a leitura dos textos de contato. */
 .info-contato p {
     font-size: clamp(13px, 1.55vw, 28px);
-    line-height: 1.3;
+    line-height: 1.4;
 }
 
-/* Define o tamanho dos ícones de contato. */
+.info-contato strong {
+    color: var(--dourado);
+}
+
 .icone-contato {
     width: clamp(36px, 3.9vw, 72px);
     height: clamp(36px, 3.9vw, 72px);
+    object-fit: contain;
 }
 
-/* Só vale se você ativar o logo no HTML */
-/* Ajusta o tamanho e o alinhamento do logo. */
+/* ============ LOGO ============ */
+
 .logo {
     height: 6vw;
     vertical-align: top;
@@ -127,67 +158,85 @@ strong {
 
 /* ============ SEÇÃO 2: NOSSA HISTÓRIA ============ */
 
-/* Posiciona o conteúdo da história e permite sobrepor a foto. */
 .historia {
     position: relative;
     display: flex;
     align-items: center;
-    aspect-ratio: 2337 / 1568;
-    padding: 0 7vw;
+
+    min-height: 650px;
+    padding: 8vw 7vw;
     overflow: hidden;
+
+    background-color: var(--fundo);
 }
 
-/* Mantém o texto da história acima da imagem de fundo. */
 .historia .conteudo {
     position: relative;
     z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+    gap: 1.5vw;
+
     max-width: 42vw;
 }
 
-/* Estiliza o rótulo que identifica a seção da história. */
 .tag-historia {
     display: block;
     width: fit-content;
+
     padding: 0.9vw 1.7vw;
-    margin-bottom: 0.8vw;
-    background-color: #c9a45c;
-    color: #6b4e2a;
+
+    background-color: var(--dourado);
+    color: var(--marrom);
+
     border-radius: 100px;
+
     text-transform: uppercase;
-    font-size: clamp(12px, 1.75vw, 32px);
+    font-size: clamp(12px, 1.3vw, 24px);
+    font-weight: 600;
+    letter-spacing: 1px;
 }
 
-/* Formata o título da história e evita sua quebra em telas maiores. */
 .historia h2 {
-    position: relative;
     width: fit-content;
-    white-space: nowrap;
     font-size: clamp(30px, 4.9vw, 95px);
     line-height: 1.12;
-    margin-bottom: 3vw;
+    margin-bottom: 1vw;
 }
 
-/* Define a largura e a leitura do texto da história. */
 .historia p {
     max-width: 41vw;
-    font-size: clamp(15px, 2.1vw, 40px);
-    line-height: 1.38;
+    font-size: clamp(15px, 1.5vw, 28px);
+    line-height: 1.6;
+    color: var(--creme);
 }
 
-/* Posiciona a foto da família e aplica um degradê na borda. */
 .historia .foto-familia {
     position: absolute;
     top: 0;
     right: 0;
+
     width: 54vw;
     height: 100%;
+
     object-fit: cover;
-    -webkit-mask-image: linear-gradient(to right, transparent, black 30%);
-    mask-image: linear-gradient(to right, transparent, black 30%);
+
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 30%
+    );
+
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 30%
+    );
 }
 
-/* Só vale se você ativar o trigo no HTML */
-/* Posiciona e dimensiona a decoração de trigo. */
+/* ============ DECORAÇÃO ============ */
+
 .trigo {
     position: absolute;
     left: 100%;
@@ -196,46 +245,45 @@ strong {
     margin-left: 0.5vw;
 }
 
-/* ============ CELULAR ============ */
+/* ============ RESPONSIVIDADE ============ */
 
-/* Adapta as seções para telas com até 768 pixels de largura. */
 @media (max-width: 768px) {
 
-    /* Seção 1: texto em cima, foto dos pães embaixo */
-    /* Reorganiza a apresentação para a tela do celular. */
+    /* Apresentação */
+
     .inicio {
-        aspect-ratio: auto;
+        min-height: auto;
         align-items: flex-start;
+
         padding: 10vw 6vw 75vw;
+
         background-size: 100% auto;
         background-position: center bottom;
     }
 
-    /* Faz o conteúdo da apresentação ocupar toda a largura disponível. */
     .inicio .conteudo {
         max-width: 100%;
     }
 
-    /* Redimensiona o título principal no celular. */
     .inicio h1 {
         font-size: 13vw;
         margin-bottom: 5vw;
     }
 
-    /* Aumenta o logo para facilitar a visualização no celular. */
     .logo {
         height: 11vw;
         margin-top: 1vw;
     }
 
-    /* Redimensiona o slogan para a largura da tela. */
     .slogan {
         max-width: 100%;
         font-size: 4.6vw;
+        line-height: 1.5;
         margin-bottom: 6vw;
     }
 
-    /* Ajusta o botão do cardápio para toque em telas pequenas. */
+    /* Botão */
+
     .botao-cardapio {
         font-size: 3.8vw;
         padding: 3.5vw 6vw;
@@ -243,76 +291,100 @@ strong {
         margin-bottom: 6vw;
     }
 
-    /* Redimensiona o ícone da sacola no celular. */
     .icone-sacola {
         width: 4.5vw;
         height: 4.5vw;
     }
 
-    /* Ajusta o espaço entre os dados de contato no celular. */
+    /* Contato */
+
     .info-contato {
         gap: 3vw;
         margin-bottom: 4vw;
     }
 
-    /* Redimensiona o texto das informações de contato. */
     .info-contato p {
         font-size: 3.6vw;
     }
 
-    /* Redimensiona os ícones de contato no celular. */
     .icone-contato {
         width: 10vw;
         height: 10vw;
     }
 
-    /* Seção 2: texto em cima, foto da família embaixo */
-    /* Empilha o texto e a foto da história em telas pequenas. */
+    /* História */
+
     .historia {
-        aspect-ratio: auto;
+        min-height: auto;
         flex-direction: column;
         align-items: flex-start;
         padding: 10vw 0 0;
     }
 
-    /* Ajusta as margens laterais do conteúdo da história. */
     .historia .conteudo {
         max-width: 100%;
         padding: 0 6vw;
+        gap: 4vw;
     }
 
-    /* Redimensiona o rótulo da história no celular. */
     .tag-historia {
         font-size: 3.6vw;
         padding: 2vw 4vw;
-        margin-bottom: 3vw;
+        margin-bottom: 1vw;
     }
 
-    /* Permite a quebra e redimensiona o título da história. */
     .historia h2 {
-        white-space: normal;
         font-size: 9vw;
-        margin-bottom: 5vw;
+        margin-bottom: 2vw;
     }
 
-    /* Esconde a decoração de trigo para liberar espaço. */
+    .historia p {
+        max-width: 100%;
+        font-size: 4.4vw;
+        line-height: 1.6;
+    }
+
     .trigo {
         display: none;
     }
 
-    /* Faz o texto da história ocupar a largura disponível. */
-    .historia p {
-        max-width: 100%;
-        font-size: 4.4vw;
-    }
-
-    /* Coloca a foto abaixo do texto e aplica um degradê superior. */
     .historia .foto-familia {
         position: relative;
         width: 100%;
         height: 80vw;
         margin-top: 8vw;
-        -webkit-mask-image: linear-gradient(to bottom, transparent, black 30%);
-        mask-image: linear-gradient(to bottom, transparent, black 30%);
+
+        -webkit-mask-image: linear-gradient(
+            to bottom,
+            transparent,
+            black 30%
+        );
+
+        mask-image: linear-gradient(
+            to bottom,
+            transparent,
+            black 30%
+        );
+    }
+}
+
+/* ============ TELAS MUITO PEQUENAS ============ */
+
+@media (max-width: 380px) {
+
+    .inicio {
+        padding-bottom: 65vw;
+    }
+
+    .inicio h1 {
+        font-size: 12vw;
+    }
+
+    .botao-cardapio {
+        font-size: 3.5vw;
+    }
+
+    .historia h2 {
+        font-size: 8.5vw;
     }
 }
