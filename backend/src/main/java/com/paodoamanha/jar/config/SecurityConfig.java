@@ -1,6 +1,8 @@
 package com.paodoamanha.jar.config;
 
 import com.paodoamanha.jar.security.JwtAuthenticationFilter;
+import com.paodoamanha.jar.security.RestAccessDeniedHandler;
+import com.paodoamanha.jar.security.RestAuthenticationEntryPoint;
 import com.paodoamanha.jar.service.JwtService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -19,7 +21,10 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 public class SecurityConfig {
 
     @Bean
-    SecurityFilterChain filterChain(HttpSecurity http, JwtService jwtService) throws Exception {
+    SecurityFilterChain filterChain(HttpSecurity http,
+                                    JwtService jwtService,
+                                    RestAuthenticationEntryPoint entryPoint,
+                                    RestAccessDeniedHandler accessDeniedHandler) throws Exception {
         http
                 .csrf(csrf -> csrf.disable())
                 .cors(Customizer.withDefaults())
@@ -33,6 +38,9 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/pedidos").hasRole("CLIENTE")
                         .requestMatchers(HttpMethod.PATCH, "/api/pedidos/*/cancelar").hasRole("CLIENTE")
                         .anyRequest().authenticated())
+                .exceptionHandling(erros -> erros
+                        .authenticationEntryPoint(entryPoint)
+                        .accessDeniedHandler(accessDeniedHandler))
                 .addFilterBefore(new JwtAuthenticationFilter(jwtService), UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }
