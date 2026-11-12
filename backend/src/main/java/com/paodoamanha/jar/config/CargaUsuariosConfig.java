@@ -29,7 +29,7 @@ public class CargaUsuariosConfig {
                     new Usuario("Gerente Padaria", "gerente@paodoamanha.com", "5581900000001", senhaHash, Perfil.GERENTE),
                     new Usuario("Funcionario Padaria", "funcionario@paodoamanha.com", "5581900000002", senhaHash, Perfil.FUNCIONARIO),
                     new Usuario("Entregador Padaria", "entregador@paodoamanha.com", "5581900000003", senhaHash, Perfil.ENTREGADOR),
-                    new Usuario("Cliente Teste", "cliente@paodoamanha.com", "5581900000004", senhaHash, Perfil.CLIENTE)
+                    new Usuario("Cliente Teste", "cliente@paodoamanha.com", "558192287802", senhaHash, Perfil.CLIENTE)
             );
 
             usuarios.stream()

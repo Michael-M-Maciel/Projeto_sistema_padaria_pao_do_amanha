@@ -45,7 +45,7 @@ class AuthIntegrationTest {
     void criarUsuarios() {
         usuarioRepository.deleteAll();
         String hash = passwordEncoder.encode(SENHA);
-        usuarioRepository.save(new Usuario("Cliente", "cliente@teste.com", "5581999999999", hash, Perfil.CLIENTE));
+        usuarioRepository.save(new Usuario("Cliente", "cliente@teste.com", "5581992287802", hash, Perfil.CLIENTE));
         usuarioRepository.save(new Usuario("Gerente", "gerente@teste.com", "5581888888888", hash, Perfil.GERENTE));
     }
 
