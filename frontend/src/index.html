@@ -3,64 +3,125 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Padaria Pão do Amanhã</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <title>Padaria Pão do Amanhã — Tradição Artesanal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <!-- SEÇÃO 1: APRESENTAÇÃO -->
-    <section class="inicio">
-        <div class="conteudo">
-            <h1>
-                Padaria
-                <br>
-                <span class="texto-destaque">Pão do<br>Amanhã</span>
-            </h1>
+    <section class="inicio" id="hero-3d">
+        
+        <!-- CAMADA 1: VÍDEO + EVAPORAÇÃO CONTÍNUA ACOPLADOS NO 3D -->
+        <div class="video-wrapper" id="cena-parallax">
+            <video class="video-fundo" id="video-padaria" autoplay muted playsinline>
+                <source src="docs/prototipos/video/padaria03.mp4" type="video/mp4">
+                Seu navegador não suporta a tag de vídeo.
+            </video>
 
-            <p class="slogan">O sabor da tradição e o carinho do pão quentinho, entregues na sua mesa todos os dias.</p>
+            <!-- CAMADA DE EVAPORAÇÃO CONTÍNUA (CAFÉ E CUZCUZ) -->
+            <canvas id="canvas-vapor" aria-hidden="true"></canvas>
+        </div>
 
-            <a class="botao-cardapio" href="cardapio.html">
-                Ver cardápio & comprar
-                <img class="icone-sacola" src="docs/prototipos/icones/sacola.png" alt="sacola de compras">
+        <!-- DEGRADÊ APENAS NAS BORDAS (CENTRO 100% LIMPO E NÍTIDO) -->
+        <div class="overlay-bordas"></div>
+
+        <!-- PAINEL DISCRETO DE CALIBRAÇÃO (ATIVADO APENAS AO APERTAR A TECLA 'C') -->
+        <div class="painel-calibrador" id="painel-calibrador" hidden>
+            <span id="status-calibrador">Modo Ajuste: Clique no centro do <strong>Café</strong></span>
+            <button type="button" id="fechar-calibrador">Concluir (C)</button>
+        </div>
+
+        <!-- CAMADA 2: CABEÇALHO NO TOPO -->
+        <header class="cabecalho-topo">
+            <a href="#" class="logo-marca" aria-label="Padaria Pão do Amanhã">
+                <svg class="logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10 46C10 31.6406 19.8497 20 32 20C44.1503 20 54 31.6406 54 46" stroke="#c9a45c" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="32" cy="34" r="7" stroke="#fcefdc" stroke-width="2"/>
+                    <path d="M32 11V15M15 20L18 23M49 20L46 23" stroke="#c9a45c" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M6 46H58" stroke="#c9a45c" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M16 52H48" stroke="#fcefdc" stroke-opacity="0.6" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+                <div class="logo-textos">
+                    <span class="logo-sub">PADARIA ARTESANAL</span>
+                    <h1 class="logo-titulo">Pão do <span class="texto-destaque">Amanhã</span></h1>
+                </div>
             </a>
 
-            <div class="info-contato">
-                <img class="icone-contato" src="docs/prototipos/icones/whatsap.png" alt="WhatsApp">
-                <p>
-                    <strong>Fale Conosco:</strong><br>
-                    (81) 99999-9999
+            <!-- TOPO DIREITO AMPLIADO -->
+            <div class="topo-direita">
+                <button type="button" class="btn-rever fase-final" id="btn-rever" title="Assistir entrada novamente">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icone-mini">
+                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                        <path d="M3 3v5h5"/>
+                    </svg>
+                    <span>Rever entrada</span>
+                </button>
+
+                <a href="https://maps.google.com/?q=Av.+B.+Vieira+de+Melo,+1234" target="_blank" rel="noopener" class="info-local">
+                    <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/>
+                        <circle cx="12" cy="10" r="2.5"/>
+                    </svg>
+                    <div>
+                        <small>Onde estamos</small>
+                        <p>Av. B. Vieira de Melo, 1234</p>
+                    </div>
+                </a>
+            </div>
+        </header>
+
+        <!-- CAMADA 3: RODAPÉ (SLOGAN À ESQUERDA + WHATSAPP AMPLIADO À DIREITA) -->
+        <footer class="rodape-hero">
+            
+            <div class="bloco-editorial fase-final">
+                <div class="badge-fornada">
+                    <span class="ponto-pulso"></span>
+                    <span>Fornada quentinha agora</span>
+                </div>
+
+                <p class="slogan">
+                    O sabor da tradição e o carinho do pão quentinho, entregues na sua mesa todos os dias.
                 </p>
+
+                <div class="linha-acoes">
+                    <a class="botao-cardapio" href="cardapio.html">
+                        <span>Ver cardápio & comprar</span>
+                        <svg class="icone-sacola" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 7h12l1 13H5L6 7z"/>
+                            <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+                        </svg>
+                    </a>
+                </div>
             </div>
 
-            <div class="info-contato">
-                <img class="icone-contato" src="docs/prototipos/icones/localizacao.png" alt="Localização">
-                <p>
-                    <strong>Endereço:</strong> Av. Bernardo Vieira de Melo,<br>
-                    1234 - Jaboatão dos Guararapes
-                </p>
-            </div>
-        </div>
-    </section>
+            <!-- CANTO INFERIOR DIREITO AMPLIADO -->
+            <a href="https://wa.me/5581999999999?text=Olá!%20Gostaria%20de%20fazer%20um%20pedido." 
+               target="_blank" 
+               rel="noopener" 
+               class="whatsapp-flutuante" 
+               aria-label="Entrar em contato pelo WhatsApp">
+                <div class="wpp-icone-box">
+                    <svg viewBox="0 0 24 24" fill="currentColor" class="wpp-svg">
+                        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67ZM8.53 7.33C8.37 7.33 8.1 7.39 7.87 7.64C7.65 7.89 7 8.5 7 9.71C7 10.93 7.89 12.1 8 12.27C8.14 12.44 9.76 14.94 12.25 16C12.84 16.27 13.3 16.42 13.66 16.53C14.25 16.72 14.79 16.69 15.22 16.63C15.7 16.56 16.68 16.03 16.89 15.45C17.1 14.87 17.1 14.38 17.04 14.27C16.97 14.17 16.81 14.11 16.56 14C16.31 13.86 15.09 13.26 14.87 13.18C14.64 13.1 14.5 13.06 14.31 13.3C14.15 13.55 13.67 14.11 13.53 14.27C13.38 14.44 13.24 14.46 13 14.34C12.74 14.21 11.94 13.95 11 13.11C10.26 12.45 9.77 11.64 9.62 11.39C9.5 11.15 9.61 11 9.73 10.89C9.84 10.78 10 10.6 10.1 10.45C10.23 10.31 10.27 10.2 10.35 10.04C10.43 9.87 10.39 9.73 10.33 9.61C10.27 9.5 9.77 8.26 9.56 7.77C9.36 7.29 9.16 7.35 9 7.34C8.86 7.34 8.7 7.33 8.53 7.33Z"/>
+                    </svg>
+                </div>
+                <div class="wpp-texto">
+                    <span class="wpp-label">Contato</span>
+                    <small>(81) 99999-9999</small>
+                </div>
+            </a>
+        </footer>
 
-    <!-- SEÇÃO 2: NOSSA HISTÓRIA -->
-    <section class="historia">
-        <div class="conteudo">
-            <span class="tag-historia">Nossa História</span>
-
-            <h2>
-                Uma Tradição que<br>
-                <span class="texto-destaque">Atravessa Gerações</span>
-                <!-- <img class="trigo" src="docs/prototipos/imagens/trigo.png" alt=""> -->
-            </h2>
-
-            <p>Nossa jornada começou com o sonho e as mãos calejadas do vô Francisco, que no calor de um forno de pedra ensinou que o pão é mais do que alimento — é afeto.</p>
-            <p>Hoje, três gerações depois, unimos o conhecimento aprimorado do ontem com o carinho de servir cada casa todos os dias, mantendo viva a mesma receita de amor e dedicação que sempre nos guiou.</p>
+        <!-- BARRA FINA DE PROGRESSO DO VÍDEO NA BASE -->
+        <div class="barra-progresso-video">
+            <div class="barra-preenchimento" id="progresso-video"></div>
         </div>
 
-        <img class="foto-familia" src="docs/prototipos/imagens/2.jpeg" alt="familia da padaria">
     </section>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
