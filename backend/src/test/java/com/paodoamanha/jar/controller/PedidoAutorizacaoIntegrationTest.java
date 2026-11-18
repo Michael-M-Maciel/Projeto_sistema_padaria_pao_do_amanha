@@ -21,6 +21,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -95,6 +96,25 @@ class PedidoAutorizacaoIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.status").value(404));
+    }
+
+    @Test
+    void clienteConsultaSomenteOsPropriosPedidos() throws Exception {
+        mockMvc.perform(get("/api/pedidos")
+                        .header("Authorization", "Bearer " + tokenDe(dono)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].idPedido").value(pedido.getIdPedido()));
+    }
+
+    @Test
+    void clienteConsultaSeuPerfilSemExporSenha() throws Exception {
+        mockMvc.perform(get("/api/usuarios/me")
+                        .header("Authorization", "Bearer " + tokenDe(dono)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.email").value("dono@teste.com"))
+                .andExpect(jsonPath("$.senha").doesNotExist())
+                .andExpect(jsonPath("$.senhaHash").doesNotExist());
     }
 
     private String tokenDe(Usuario usuario) {

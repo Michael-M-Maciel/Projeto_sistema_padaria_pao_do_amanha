@@ -58,9 +58,7 @@ public class PedidoService {
         }
 
         // 2. Capturamos o usuário autenticado através do JWT atual
-        String emailLogado = SecurityContextHolder.getContext().getAuthentication().getName();
-        Usuario usuario = usuarioRepository.findByEmail(emailLogado)
-                .orElseThrow(() -> new IllegalArgumentException("Usuário não encontrado."));
+        Usuario usuario = usuarioLogado();
 
         Pedido pedido = new Pedido();
         pedido.setDataHora(LocalDateTime.now(clock));
@@ -140,6 +138,11 @@ public class PedidoService {
 
         pedido.setStatus(StatusPedido.CANCELADO);
         pedidoRepository.save(pedido);
+    }
+
+    @Transactional(readOnly = true)
+    public java.util.List<Pedido> listarPedidosDoUsuario() {
+        return pedidoRepository.findByUsuario_IdUsuarioOrderByDataHoraDesc(usuarioLogado().getIdUsuario());
     }
 
     private Usuario usuarioLogado() {

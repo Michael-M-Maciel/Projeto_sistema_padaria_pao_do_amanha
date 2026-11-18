@@ -8,6 +8,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/pedidos")
 @CrossOrigin(origins = "*") // Permite a comunicação com o JavaScript do Frontend
@@ -24,6 +26,11 @@ public class PedidoController {
     public ResponseEntity<Pedido> criarPedido(@Valid @RequestBody CriarPedidoDTO dto) {
         Pedido novoPedido = pedidoService.processarNovoPedido(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(novoPedido);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<Pedido>> listarMeusPedidos() {
+        return ResponseEntity.ok(pedidoService.listarPedidosDoUsuario());
     }
 
     // RN05: Rota para o cliente cancelar o pedido caso ainda esteja como RECEBIDO
