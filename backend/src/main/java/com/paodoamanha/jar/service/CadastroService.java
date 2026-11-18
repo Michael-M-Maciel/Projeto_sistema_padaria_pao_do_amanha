@@ -29,12 +29,12 @@ public class CadastroService {
         }
 
         Usuario usuario = new Usuario(
-        dto.nome(),
-        dto.email(),
-        dto.numero(), 
-        passwordEncoder.encode(dto.senha()),
-        Perfil.CLIENTE
-);
+                dto.nome().trim(),
+                email,
+                dto.numero().trim(),
+                passwordEncoder.encode(dto.senha()),
+                Perfil.CLIENTE
+        );
 
         try {
             return usuarioRepository.save(usuario);
