@@ -39,7 +39,8 @@ class CadastroIntegrationTest {
     }
 
     private String corpoCadastro(String nome, String email, String senha) {
-        return "{\"nome\":\"" + nome + "\",\"email\":\"" + email + "\",\"senha\":\"" + senha + "\"}";
+        return "{\"nome\":\"" + nome + "\",\"email\":\"" + email
+                + "\",\"numero\":\"5511999999999\",\"senha\":\"" + senha + "\"}";
     }
 
     private void cadastrar(String nome, String email, String senha) throws Exception {
