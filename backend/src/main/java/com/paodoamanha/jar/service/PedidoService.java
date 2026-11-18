@@ -18,6 +18,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.time.Clock;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 
@@ -28,6 +29,7 @@ public class PedidoService {
     private final ProdutoRepository produtoRepository;
     private final ValidacaoHorarioService horarioService;
     private final NotificacaoWhatsAppService notificacaoService;
+    private final Clock clock;
     
     // 1. Injetamos o repositório de usuários para buscar os dados reais
     private final UsuarioRepository usuarioRepository;
@@ -39,17 +41,19 @@ public class PedidoService {
                          ProdutoRepository produtoRepository, 
                          ValidacaoHorarioService horarioService, 
                          NotificacaoWhatsAppService notificacaoService,
-                         UsuarioRepository usuarioRepository) {
+                         UsuarioRepository usuarioRepository,
+                         Clock clock) {
         this.pedidoRepository = pedidoRepository;
         this.produtoRepository = produtoRepository;
         this.horarioService = horarioService;
         this.notificacaoService = notificacaoService;
         this.usuarioRepository = usuarioRepository;
+        this.clock = clock;
     }
 
     @Transactional
     public Pedido processarNovoPedido(CriarPedidoDTO dto) {
-        if (!horarioService.isLojaAberta(LocalTime.now())) {
+        if (!horarioService.isLojaAberta(LocalTime.now(clock))) {
             throw new IllegalArgumentException("A padaria está fechada. Horário de funcionamento: 06:00 às 20:00.");
         }
 
@@ -59,7 +63,7 @@ public class PedidoService {
                 .orElseThrow(() -> new IllegalArgumentException("Usuário não encontrado."));
 
         Pedido pedido = new Pedido();
-        pedido.setDataHora(LocalDateTime.now());
+        pedido.setDataHora(LocalDateTime.now(clock));
         pedido.setUsuario(usuario);
         pedido.setStatus(StatusPedido.RECEBIDO); 
         pedido.setCepEntrega(dto.cepEntrega());
