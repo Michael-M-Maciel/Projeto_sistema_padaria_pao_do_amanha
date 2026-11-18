@@ -39,6 +39,11 @@ public class Pedido {
     @Column(nullable = false, length = 9)
     private String cepEntrega;
 
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "id_usuario", nullable = false)
+    @com.fasterxml.jackson.annotation.JsonIgnore
+    private Usuario usuario;
+
     @Column(nullable = false, length = 150)
     private String logradouro;
 
@@ -77,6 +82,8 @@ public class Pedido {
     public void setValorTotal(BigDecimal valorTotal) { this.valorTotal = valorTotal; }
     public BigDecimal getTrocoPara() { return trocoPara; }
     public void setTrocoPara(BigDecimal trocoPara) { this.trocoPara = trocoPara; }
+    public Usuario getUsuario() { return usuario; }
+    public void setUsuario(Usuario usuario) { this.usuario = usuario; }
     public String getCepEntrega() { return cepEntrega; }
     public void setCepEntrega(String cepEntrega) { this.cepEntrega = cepEntrega; }
     public String getLogradouro() { return logradouro; }

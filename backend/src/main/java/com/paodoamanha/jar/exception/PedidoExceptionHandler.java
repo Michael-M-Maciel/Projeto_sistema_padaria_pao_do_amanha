@@ -16,6 +16,16 @@ import java.util.stream.Collectors;
 @RestControllerAdvice(assignableTypes = PedidoController.class)
 public class PedidoExceptionHandler {
 
+    @ExceptionHandler(PedidoNaoEncontradoException.class)
+    public ResponseEntity<ErroDTO> pedidoNaoEncontrado(PedidoNaoEncontradoException e) {
+        return erro(HttpStatus.NOT_FOUND, e.getMessage());
+    }
+
+    @ExceptionHandler(PedidoNaoPertenceAoUsuarioException.class)
+    public ResponseEntity<ErroDTO> pedidoDeOutroUsuario(PedidoNaoPertenceAoUsuarioException e) {
+        return erro(HttpStatus.FORBIDDEN, e.getMessage());
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErroDTO> dadosInvalidos(MethodArgumentNotValidException e) {
         String mensagem = e.getBindingResult().getFieldErrors().stream()

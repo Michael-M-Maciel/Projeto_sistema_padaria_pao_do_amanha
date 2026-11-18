@@ -2,6 +2,8 @@ package com.paodoamanha.jar.service;
 
 import com.paodoamanha.jar.dto.CriarPedidoDTO;
 import com.paodoamanha.jar.dto.ItemPedidoDTO;
+import com.paodoamanha.jar.exception.PedidoNaoEncontradoException;
+import com.paodoamanha.jar.exception.PedidoNaoPertenceAoUsuarioException;
 import com.paodoamanha.jar.model.ItemPedido;
 import com.paodoamanha.jar.model.Pedido;
 import com.paodoamanha.jar.model.Produto;
@@ -58,7 +60,7 @@ public class PedidoService {
 
         Pedido pedido = new Pedido();
         pedido.setDataHora(LocalDateTime.now());
-        // pedido.setUsuario(usuario); // Descomente caso a sua entidade Pedido já tenha o relacionamento @ManyToOne com Usuario
+        pedido.setUsuario(usuario);
         pedido.setStatus(StatusPedido.RECEBIDO); 
         pedido.setCepEntrega(dto.cepEntrega());
         pedido.setLogradouro(dto.logradouro());
@@ -121,7 +123,12 @@ public class PedidoService {
     @Transactional
     public void cancelarPedidoPeloCliente(Long idPedido) {
         Pedido pedido = pedidoRepository.findById(idPedido)
-                .orElseThrow(() -> new IllegalArgumentException("Pedido não encontrado."));
+                .orElseThrow(PedidoNaoEncontradoException::new);
+
+        Usuario usuario = usuarioLogado();
+        if (!pedido.getUsuario().getIdUsuario().equals(usuario.getIdUsuario())) {
+            throw new PedidoNaoPertenceAoUsuarioException();
+        }
 
         if (!pedido.getStatus().permiteCancelamentoCliente()) {
             throw new IllegalStateException("O pedido já está em preparação ou a caminho e não pode ser cancelado pelo cliente.");
@@ -129,5 +136,11 @@ public class PedidoService {
 
         pedido.setStatus(StatusPedido.CANCELADO);
         pedidoRepository.save(pedido);
+    }
+
+    private Usuario usuarioLogado() {
+        String emailLogado = SecurityContextHolder.getContext().getAuthentication().getName();
+        return usuarioRepository.findByEmail(emailLogado)
+                .orElseThrow(() -> new IllegalArgumentException("Usuário não encontrado."));
     }
 }
