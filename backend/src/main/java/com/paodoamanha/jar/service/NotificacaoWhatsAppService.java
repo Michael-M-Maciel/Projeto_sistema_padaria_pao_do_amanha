@@ -13,6 +13,10 @@ public class NotificacaoWhatsAppService {
     private String n8nWebhookUrl;
 
     public void avisarNovoPedido(String nomeCliente, String telefone, String detalhesPedido, String valorTotal) {
+        if (n8nWebhookUrl == null || n8nWebhookUrl.isBlank()) {
+            return;
+        }
+
         try {
             RestTemplate restTemplate = new RestTemplate();
             
