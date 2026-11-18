@@ -2,6 +2,7 @@ package com.paodoamanha.jar.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 public record CadastroRequestDTO(
@@ -16,6 +17,7 @@ public record CadastroRequestDTO(
 
         @NotBlank(message = "Informe o número de WhatsApp.")
         @Size(max = 20, message = "O número deve ter no máximo 20 caracteres.")
+        @Pattern(regexp = "\\+?[0-9]{10,13}", message = "Informe um número de WhatsApp válido.")
         String numero,
 
         @NotBlank(message = "Informe a senha.")

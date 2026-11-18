@@ -2,6 +2,7 @@ package com.paodoamanha.jar.service;
 
 import com.paodoamanha.jar.dto.CadastroRequestDTO;
 import com.paodoamanha.jar.exception.EmailJaCadastradoException;
+import com.paodoamanha.jar.exception.NumeroJaCadastradoException;
 import com.paodoamanha.jar.model.Usuario;
 import com.paodoamanha.jar.model.enums.Perfil;
 import com.paodoamanha.jar.repository.UsuarioRepository;
@@ -23,15 +24,19 @@ public class CadastroService {
     // O cadastro público cria sempre um CLIENTE; os demais perfis não podem ser escolhidos aqui
     public Usuario cadastrar(CadastroRequestDTO dto) {
         String email = dto.email().trim().toLowerCase();
+        String numero = dto.numero().trim();
 
         if (usuarioRepository.existsByEmail(email)) {
             throw new EmailJaCadastradoException();
+        }
+        if (usuarioRepository.existsByNumero(numero)) {
+            throw new NumeroJaCadastradoException();
         }
 
         Usuario usuario = new Usuario(
                 dto.nome().trim(),
                 email,
-                dto.numero().trim(),
+                numero,
                 passwordEncoder.encode(dto.senha()),
                 Perfil.CLIENTE
         );
@@ -40,7 +45,13 @@ public class CadastroService {
             return usuarioRepository.save(usuario);
         } catch (DataIntegrityViolationException e) {
             // Dois cadastros simultâneos com o mesmo e-mail: a restrição única do banco barra o segundo
-            throw new EmailJaCadastradoException();
+            if (usuarioRepository.existsByEmail(email)) {
+                throw new EmailJaCadastradoException();
+            }
+            if (usuarioRepository.existsByNumero(numero)) {
+                throw new NumeroJaCadastradoException();
+            }
+            throw e;
         }
     }
 }

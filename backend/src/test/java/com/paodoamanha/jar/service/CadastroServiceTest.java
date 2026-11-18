@@ -66,6 +66,7 @@ class CadastroServiceTest {
 
     @Test
     void conflitoNoBancoViraEmailJaCadastrado() {
+        when(usuarioRepository.existsByEmail("maria@paodoamanha.com")).thenReturn(false, true);
         doThrow(new DataIntegrityViolationException("e-mail duplicado")).when(usuarioRepository).save(any(Usuario.class));
 
         // ADICIONADO O NÚMERO "5581999999999" AO DTO
