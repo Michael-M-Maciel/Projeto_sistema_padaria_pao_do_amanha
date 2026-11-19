@@ -42,6 +42,26 @@ public class NotificacaoWhatsAppService {
         }
     }
 
+    public void avisarRecuperacaoSenha(String nomeCliente, String telefone, String token) {
+        if (n8nWebhookUrl == null || n8nWebhookUrl.isBlank()) {
+            return;
+        }
+
+        try {
+            RestTemplate restTemplate = new RestTemplate();
+            Map<String, String> payload = new HashMap<>();
+            payload.put("session", "Homolog");
+            payload.put("chatId", formatarChatIdWaha(telefone));
+            payload.put("telefone", formatarChatIdWaha(telefone));
+            payload.put("cliente", nomeCliente);
+            payload.put("tipo", "RECUPERACAO_SENHA");
+            payload.put("token", token);
+            restTemplate.postForEntity(n8nWebhookUrl, payload, String.class);
+        } catch (Exception e) {
+            System.err.println("Falha ao enviar token de recuperação: " + e.getMessage());
+        }
+    }
+
     private String formatarChatIdWaha(String telefone) {
         if (telefone == null || telefone.isBlank()) {
             return "";
