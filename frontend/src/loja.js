@@ -153,6 +153,9 @@ async function finalizarPedido() {
             logradouro: document.querySelector("#logradouro").value,
             numero: document.querySelector("#numero").value,
             formaPagamento: document.querySelector("#formaPagamento").value,
+            trocoPara: document.querySelector("#formaPagamento").value === "DINHEIRO"
+                ? Number(document.querySelector("#trocoPara").value)
+                : null,
             itens: carrinho.map((item) => ({ idProduto: item.idProduto, quantidade: item.quantidade }))
         })
     });
