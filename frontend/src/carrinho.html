@@ -57,6 +57,18 @@
                         <button id="calcularFrete">Calcular</button>
                     </div>
 
+                    <label for="logradouro">Logradouro</label>
+                    <input type="text" id="logradouro" placeholder="Rua ou avenida">
+                    <label for="numero">Número</label>
+                    <input type="text" id="numero" placeholder="Número">
+                    <label for="formaPagamento">Pagamento</label>
+                    <select id="formaPagamento">
+                        <option value="PIX">Pix</option>
+                        <option value="CREDITO">Cartão de crédito</option>
+                        <option value="DEBITO">Cartão de débito</option>
+                        <option value="DINHEIRO">Dinheiro</option>
+                    </select>
+
                     <small id="mensagemCep"></small>
                 </div>
 
@@ -86,6 +98,6 @@
         </div>
     </main>
 
-    <!-- <script src="loja.js"></script> -->
+    <script src="loja.js"></script>
 </body>
 </html>

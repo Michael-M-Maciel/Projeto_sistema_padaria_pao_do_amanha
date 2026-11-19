@@ -14,6 +14,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/gerente")
+@CrossOrigin(origins = "*")
 public class GerenteController {
 
     private final GerenteService gerenteService;

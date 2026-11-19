@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro | Padaria Pão do Amanhã</title>
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+<main class="formulario">
+    <h1>Criar <span>cadastro</span></h1>
+    <form id="formCadastro">
+        <label>Nome<input name="nome" required maxlength="100"></label>
+        <label>E-mail<input name="email" type="email" required></label>
+        <label>WhatsApp<input name="numero" required placeholder="5511999999999"></label>
+        <label>Senha<input name="senha" type="password" minlength="8" required></label>
+        <button type="submit">CADASTRAR</button>
+        <p class="mensagem-formulario"></p>
+    </form>
+    <div class="links-formulario"><a href="login.html">Voltar ao login</a></div>
+</main>
+<script src="auth.js"></script>
+</body>
+</html>
