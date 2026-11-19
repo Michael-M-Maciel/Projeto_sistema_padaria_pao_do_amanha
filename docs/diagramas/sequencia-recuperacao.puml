@@ -1,0 +1,18 @@
+@startuml
+actor Cliente
+participant "RecuperacaoSenhaController" as Controller
+participant "RecuperacaoSenhaService" as Service
+database Banco
+participant "n8n/WAHA" as WhatsApp
+
+Cliente -> Controller: POST /api/auth/recuperar-senha
+Controller -> Service: solicitar e-mail
+Service -> Banco: buscar usuário e salvar hash do token
+Service -> WhatsApp: enviar token, se configurado
+Service --> Controller: mensagem genérica
+Controller --> Cliente: 200 OK
+Cliente -> Controller: POST /api/auth/redefinir-senha
+Controller -> Service: validar hash, prazo e uso único
+Service -> Banco: atualizar senha
+Controller --> Cliente: 204 No Content
+@enduml

@@ -1,0 +1,14 @@
+@startuml
+class Usuario
+class Pedido
+class ItemPedido
+class Produto
+class RecuperacaoSenhaToken
+enum StatusPedido
+
+Usuario "1" -- "0..*" Pedido : dono
+Pedido "1" -- "1..*" ItemPedido
+ItemPedido "*" -- "1" Produto
+Usuario "1" -- "0..*" RecuperacaoSenhaToken
+Pedido --> StatusPedido
+@enduml
