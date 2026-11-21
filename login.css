@@ -1,0 +1,477 @@
+
+:root {
+    --cream: #F6EEDF;
+    --brown: #2B1A10;
+    --brown-light: #432719;
+    --gold: #C8892B;
+    --gold-light: #E0A64A;
+    --orange: #D9482B;
+    --white: #FFF8ED;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--brown);
+    color: var(--cream);
+    min-height: 100vh;
+}
+
+/* LAYOUT */
+
+.login-container {
+    min-height: calc(100vh - 85px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+/* LADO DA MARCA */
+
+.brand-section {
+    position: relative;
+    background:
+        linear-gradient(rgba(35, 17, 7, .45), rgba(35, 17, 7, .72)),
+        url('https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1400&q=85');
+
+    background-size: cover;
+    background-position: center;
+
+    padding: 65px 9%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.logo {
+    color: var(--cream);
+    text-decoration: none;
+    width: fit-content;
+}
+
+.logo-icon {
+    display: block;
+    color: var(--gold-light);
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.logo h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(55px, 6vw, 85px);
+    font-weight: 500;
+    line-height: .95;
+    letter-spacing: -4px;
+}
+
+.brand-subtitle {
+    display: block;
+    margin-top: 22px;
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: var(--gold-light);
+}
+
+.brand-message {
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+.brand-message p {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3.3vw, 48px);
+    font-style: italic;
+    line-height: 1.3;
+}
+
+.decoration {
+    display: block;
+    width: 190px;
+    height: 3px;
+    background: var(--orange);
+    margin-top: 22px;
+    transform: rotate(-5deg);
+    border-radius: 50%;
+}
+
+.brand-footer {
+    display: flex;
+    gap: 13px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold-light);
+}
+
+/* FORMULÁRIO */
+
+.form-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 8%;
+    background:
+        radial-gradient(ellipse at top right, #492919 0%, transparent 65%),
+        var(--brown);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 490px;
+    padding: 42px;
+    border: 1px solid rgba(224, 166, 74, .65);
+    border-radius: 24px;
+
+    background: rgba(255, 248, 237, .045);
+    backdrop-filter: blur(12px);
+
+    box-shadow: 0 20px 70px rgba(0,0,0,.18);
+}
+
+.user-icon {
+    width: 75px;
+    height: 75px;
+    border: 1.5px solid var(--gold-light);
+    border-radius: 50%;
+    margin: 0 auto 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.user-icon svg {
+    width: 36px;
+    height: 36px;
+    color: var(--gold-light);
+}
+
+.login-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    text-align: center;
+    font-weight: 500;
+}
+
+.form-description {
+    text-align: center;
+    color: #D6C5B0;
+    font-size: 14px;
+    margin-top: 10px;
+    margin-bottom: 35px;
+}
+
+/* INPUTS */
+
+.input-group {
+    margin-bottom: 22px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 12px;
+    color: var(--gold-light);
+    letter-spacing: 1px;
+}
+
+.input-group input {
+    width: 100%;
+    height: 58px;
+    padding: 0 18px;
+
+    border: 1px solid rgba(224, 166, 74, .55);
+    border-radius: 12px;
+
+    background: rgba(0, 0, 0, .13);
+    color: var(--white);
+
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+
+    transition: .3s;
+}
+
+.input-group input:focus {
+    border-color: var(--gold-light);
+    box-shadow: 0 0 0 3px rgba(224,166,74,.12);
+}
+
+.input-group input::placeholder {
+    color: #A99580;
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 55px;
+}
+
+.password-wrapper button {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    background: none;
+    border: none;
+    color: var(--gold-light);
+    cursor: pointer;
+    font-size: 19px;
+}
+
+/* OPÇÕES */
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+    font-size: 12px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.remember input {
+    accent-color: var(--orange);
+}
+
+.form-options button,
+.register-text button {
+    background: none;
+    border: none;
+    color: var(--gold-light);
+    cursor: pointer;
+    font: inherit;
+}
+
+.form-options button:hover,
+.register-text button:hover {
+    text-decoration: underline;
+}
+
+/* BOTÕES */
+
+.login-button {
+    width: 100%;
+    height: 60px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    background: var(--orange);
+    color: white;
+
+    border: none;
+    border-radius: 40px;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+
+    cursor: pointer;
+    transition: .3s;
+}
+
+.login-button:hover {
+    background: #EE633B;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(217,72,43,.2);
+}
+
+#message {
+    min-height: 18px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: #FFB49D;
+}
+
+#message.success {
+    color: #B9D8A9;
+}
+
+.separator {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+    color: #A99580;
+    font-size: 12px;
+}
+
+.separator::before,
+.separator::after {
+    content: "";
+    height: 1px;
+    background: rgba(224,166,74,.25);
+    flex: 1;
+}
+
+.guest-button {
+    width: 100%;
+    height: 55px;
+
+    background: transparent;
+    color: var(--cream);
+
+    border: 1px solid var(--gold-light);
+    border-radius: 40px;
+
+    cursor: pointer;
+    transition: .3s;
+}
+
+.guest-button:hover {
+    background: rgba(224,166,74,.12);
+}
+
+.register-text {
+    text-align: center;
+    margin-top: 28px;
+    font-size: 13px;
+    color: #D6C5B0;
+}
+
+.register-text button {
+    font-weight: 600;
+    color: var(--orange);
+}
+
+/* RODAPÉ */
+
+.site-footer {
+    min-height: 85px;
+    border-top: 1px solid rgba(224,166,74,.3);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 70px;
+
+    padding: 15px;
+    background: #24150D;
+}
+
+.site-footer div {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.site-footer span {
+    color: var(--gold-light);
+    font-size: 25px;
+}
+
+.site-footer p {
+    font-size: 11px;
+    color: #C7B6A1;
+}
+
+.site-footer strong {
+    color: var(--cream);
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+
+    .login-container {
+        grid-template-columns: 1fr;
+    }
+
+    .brand-section {
+        min-height: 330px;
+        padding: 35px 8%;
+    }
+
+    .logo h1 {
+        font-size: 48px;
+    }
+
+    .logo-icon {
+        font-size: 25px;
+        margin-bottom: 8px;
+    }
+
+    .brand-message {
+        margin: 35px 0;
+    }
+
+    .brand-message p {
+        font-size: 30px;
+    }
+
+    .brand-footer {
+        font-size: 9px;
+    }
+
+    .form-section {
+        padding: 45px 20px;
+    }
+
+    .login-card {
+        max-width: 500px;
+    }
+
+    .site-footer {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .brand-section {
+        min-height: 270px;
+    }
+
+    .brand-message p {
+        font-size: 25px;
+    }
+
+    .login-card {
+        padding: 28px 20px;
+    }
+
+    .login-card h2 {
+        font-size: 27px;
+    }
+
+    .site-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 25px;
+    }
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
