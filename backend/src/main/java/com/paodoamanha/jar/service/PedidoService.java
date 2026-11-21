@@ -2,6 +2,8 @@ package com.paodoamanha.jar.service;
 
 import com.paodoamanha.jar.dto.CriarPedidoDTO;
 import com.paodoamanha.jar.dto.ItemPedidoDTO;
+import com.paodoamanha.jar.exception.PedidoNaoEncontradoException;
+import com.paodoamanha.jar.exception.PedidoNaoPertenceAoUsuarioException;
 import com.paodoamanha.jar.model.ItemPedido;
 import com.paodoamanha.jar.model.Pedido;
 import com.paodoamanha.jar.model.Produto;
@@ -16,6 +18,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.time.Clock;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 
@@ -26,6 +29,7 @@ public class PedidoService {
     private final ProdutoRepository produtoRepository;
     private final ValidacaoHorarioService horarioService;
     private final NotificacaoWhatsAppService notificacaoService;
+    private final Clock clock;
     
     // 1. Injetamos o repositório de usuários para buscar os dados reais
     private final UsuarioRepository usuarioRepository;
@@ -37,28 +41,28 @@ public class PedidoService {
                          ProdutoRepository produtoRepository, 
                          ValidacaoHorarioService horarioService, 
                          NotificacaoWhatsAppService notificacaoService,
-                         UsuarioRepository usuarioRepository) {
+                         UsuarioRepository usuarioRepository,
+                         Clock clock) {
         this.pedidoRepository = pedidoRepository;
         this.produtoRepository = produtoRepository;
         this.horarioService = horarioService;
         this.notificacaoService = notificacaoService;
         this.usuarioRepository = usuarioRepository;
+        this.clock = clock;
     }
 
     @Transactional
     public Pedido processarNovoPedido(CriarPedidoDTO dto) {
-        if (!horarioService.isLojaAberta(LocalTime.now())) {
+        if (!horarioService.isLojaAberta(LocalTime.now(clock))) {
             throw new IllegalArgumentException("A padaria está fechada. Horário de funcionamento: 06:00 às 20:00.");
         }
 
         // 2. Capturamos o usuário autenticado através do JWT atual
-        String emailLogado = SecurityContextHolder.getContext().getAuthentication().getName();
-        Usuario usuario = usuarioRepository.findByEmail(emailLogado)
-                .orElseThrow(() -> new IllegalArgumentException("Usuário não encontrado."));
+        Usuario usuario = usuarioLogado();
 
         Pedido pedido = new Pedido();
-        pedido.setDataHora(LocalDateTime.now());
-        // pedido.setUsuario(usuario); // Descomente caso a sua entidade Pedido já tenha o relacionamento @ManyToOne com Usuario
+        pedido.setDataHora(LocalDateTime.now(clock));
+        pedido.setUsuario(usuario);
         pedido.setStatus(StatusPedido.RECEBIDO); 
         pedido.setCepEntrega(dto.cepEntrega());
         pedido.setLogradouro(dto.logradouro());
@@ -121,7 +125,12 @@ public class PedidoService {
     @Transactional
     public void cancelarPedidoPeloCliente(Long idPedido) {
         Pedido pedido = pedidoRepository.findById(idPedido)
-                .orElseThrow(() -> new IllegalArgumentException("Pedido não encontrado."));
+                .orElseThrow(PedidoNaoEncontradoException::new);
+
+        Usuario usuario = usuarioLogado();
+        if (!pedido.getUsuario().getIdUsuario().equals(usuario.getIdUsuario())) {
+            throw new PedidoNaoPertenceAoUsuarioException();
+        }
 
         if (!pedido.getStatus().permiteCancelamentoCliente()) {
             throw new IllegalStateException("O pedido já está em preparação ou a caminho e não pode ser cancelado pelo cliente.");
@@ -129,5 +138,16 @@ public class PedidoService {
 
         pedido.setStatus(StatusPedido.CANCELADO);
         pedidoRepository.save(pedido);
+    }
+
+    @Transactional(readOnly = true)
+    public java.util.List<Pedido> listarPedidosDoUsuario() {
+        return pedidoRepository.findByUsuario_IdUsuarioOrderByDataHoraDesc(usuarioLogado().getIdUsuario());
+    }
+
+    private Usuario usuarioLogado() {
+        String emailLogado = SecurityContextHolder.getContext().getAuthentication().getName();
+        return usuarioRepository.findByEmail(emailLogado)
+                .orElseThrow(() -> new IllegalArgumentException("Usuário não encontrado."));
     }
 }

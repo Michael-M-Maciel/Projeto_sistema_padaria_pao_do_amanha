@@ -1,0 +1,28 @@
+@startuml
+left to right direction
+actor Cliente
+actor Gerente
+actor "n8n/WAHA" as Notificacao
+
+rectangle "Sistema Padaria Pão do Amanhã" {
+  usecase "Cadastrar e entrar" as UC1
+  usecase "Recuperar senha" as UC2
+  usecase "Consultar catálogo" as UC3
+  usecase "Criar pedido" as UC4
+  usecase "Consultar meus pedidos" as UC5
+  usecase "Cancelar pedido próprio" as UC6
+  usecase "Consultar dashboard" as UC7
+  usecase "Alterar estoque/status" as UC8
+}
+
+Cliente --> UC1
+Cliente --> UC2
+Cliente --> UC3
+Cliente --> UC4
+Cliente --> UC5
+Cliente --> UC6
+Gerente --> UC7
+Gerente --> UC8
+UC2 --> Notificacao
+UC4 --> Notificacao
+@enduml

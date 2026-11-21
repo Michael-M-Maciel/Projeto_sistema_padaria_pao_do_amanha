@@ -9,4 +9,6 @@ public interface PedidoRepository extends JpaRepository<Pedido, Long> {
 
     // Método útil para o futuro painel do operador listar os pedidos
     List<Pedido> findByStatusOrderByDataHoraAsc(StatusPedido status);
+
+    List<Pedido> findByUsuario_IdUsuarioOrderByDataHoraDesc(Long idUsuario);
 }

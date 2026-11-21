@@ -13,6 +13,10 @@ public class NotificacaoWhatsAppService {
     private String n8nWebhookUrl;
 
     public void avisarNovoPedido(String nomeCliente, String telefone, String detalhesPedido, String valorTotal) {
+        if (n8nWebhookUrl == null || n8nWebhookUrl.isBlank()) {
+            return;
+        }
+
         try {
             RestTemplate restTemplate = new RestTemplate();
             
@@ -35,6 +39,26 @@ public class NotificacaoWhatsAppService {
         } catch (Exception e) {
             // O try-catch garante que se o n8n estiver desligado, o sistema da padaria não trava
             System.err.println("❌ Falha ao avisar o n8n (o pedido foi salvo, mas o webhook falhou): " + e.getMessage());
+        }
+    }
+
+    public void avisarRecuperacaoSenha(String nomeCliente, String telefone, String token) {
+        if (n8nWebhookUrl == null || n8nWebhookUrl.isBlank()) {
+            return;
+        }
+
+        try {
+            RestTemplate restTemplate = new RestTemplate();
+            Map<String, String> payload = new HashMap<>();
+            payload.put("session", "Homolog");
+            payload.put("chatId", formatarChatIdWaha(telefone));
+            payload.put("telefone", formatarChatIdWaha(telefone));
+            payload.put("cliente", nomeCliente);
+            payload.put("tipo", "RECUPERACAO_SENHA");
+            payload.put("token", token);
+            restTemplate.postForEntity(n8nWebhookUrl, payload, String.class);
+        } catch (Exception e) {
+            System.err.println("Falha ao enviar token de recuperação: " + e.getMessage());
         }
     }
 

@@ -1,0 +1,15 @@
+@startuml
+actor Cliente
+participant "PedidoController" as Controller
+participant "PedidoService" as Service
+database Banco
+participant "n8n/WAHA" as WhatsApp
+
+Cliente -> Controller: POST /api/pedidos + JWT
+Controller -> Service: validar DTO e regras
+Service -> Banco: buscar produtos e usuário
+Service -> Banco: salvar pedido e itens
+Service -> WhatsApp: enviar notificação (se configurado)
+Service --> Controller: pedido criado
+Controller --> Cliente: 201 Created
+@enduml

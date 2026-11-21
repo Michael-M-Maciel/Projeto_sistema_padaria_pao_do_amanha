@@ -1,0 +1,19 @@
+@startuml
+start
+:Cliente envia carrinho;
+:Validar autenticação e dados;
+if (Loja aberta?) then (sim)
+  :Buscar produtos disponíveis;
+  if (Subtotal >= R$ 15?) then (sim)
+    :Calcular taxa e total;
+    :Salvar pedido e itens;
+    :Enviar notificação opcional;
+    :Retornar 201;
+  else (não)
+    :Retornar 400;
+  endif
+else (não)
+  :Retornar 400 loja fechada;
+endif
+stop
+@enduml

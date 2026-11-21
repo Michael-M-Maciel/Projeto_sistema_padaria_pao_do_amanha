@@ -21,6 +21,12 @@ public class CadastroExceptionHandler {
                 .body(new ErroDTO(HttpStatus.CONFLICT.value(), e.getMessage()));
     }
 
+    @ExceptionHandler(NumeroJaCadastradoException.class)
+    public ResponseEntity<ErroDTO> numeroJaCadastrado(NumeroJaCadastradoException e) {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(new ErroDTO(HttpStatus.CONFLICT.value(), e.getMessage()));
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErroDTO> dadosInvalidos(MethodArgumentNotValidException e) {
         String mensagem = e.getBindingResult().getFieldErrors().stream()

@@ -9,6 +9,7 @@ import java.util.List;
 
 @Repository
 public interface ProdutoRepository extends JpaRepository<Produto, Long> {
+    boolean existsByNome(String nome);
 
     // RF01: Exibir apenas produtos ativos no catálogo do cliente
     List<Produto> findByDisponivelEstoqueTrue();

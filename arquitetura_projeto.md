@@ -8,10 +8,11 @@ Mapa do repositório **neste momento**. O método de desenvolvimento é o Modelo
 padaria-pao-do-amanha/
 ├── README.md                  # Especificação: requisitos, Incremental, entrevistas e plano de testes
 ├── arquitetura_projeto.md     # Este mapa
-├── backend/                   # Esqueleto da API — ainda sem código de aplicação
-│   └── .env                   # Placeholder vazio. Credenciais reais não entram no Git.
-├── frontend/                  # Esqueleto da interface — ainda sem as telas
-│   └── index.html             # Stub HTML; catálogo, carrinho, checkout e acompanhamento não estão implementados
+├── backend/                   # API Java/Spring Boot, autenticação, pedidos e dashboard
+│   ├── src/main/java/         # controllers, services, models, repositories e segurança
+│   └── src/test/              # testes de autenticação, pedidos, recuperação e gerente
+├── frontend/                  # HTML, CSS e JavaScript puro
+│   └── src/                   # landing, catálogo, carrinho, autenticação, perfil e dashboard
 └── docs/                      # Artefatos do grupo
     ├── README.md              # Índice
     ├── requisitos/
@@ -25,7 +26,8 @@ padaria-pao-do-amanha/
 
 ## Estrutura planejada
 
-Ainda **não** está no repositório. Entra no incremento em que o código correspondente for escrito.
+Funcionalidades futuras continuam sendo planejadas; as rotas implementadas devem ser consultadas
+no código do backend e nos documentos de requisitos.
 
 ```text
 backend/src/                   # planejado
@@ -48,7 +50,8 @@ docs/prototipos/               # planejado — telas quando o grupo versionar o 
 * **`docs/requisitos/`** — matriz com RF, RNF, RN, rastreabilidade e casos de teste (CT01–CT17 definidos; CT18–CT25 propostos).
 * **`docs/entrevistas/`** — roteiros e respostas simuladas (proprietário, operador e entregador), com a síntese que alimenta a seção 3.5 do README.
 * **`docs/diagramas/`** — reserva para os PNG. Hoje as figuras de casos de uso, fluxogramas e DER estão apenas nos links da seção 4 do README.
-* **`backend/` e `frontend/`** — esqueleto. Nenhuma feature de app foi implementada junto com esta documentação.
+* **`backend/`** — API, regras de negócio, persistência H2 em arquivo e testes automatizados.
+* **`frontend/`** — interface responsiva em HTML/CSS/JavaScript puro e integração com a API.
 
 ## Interface prevista (ainda em desenho)
 

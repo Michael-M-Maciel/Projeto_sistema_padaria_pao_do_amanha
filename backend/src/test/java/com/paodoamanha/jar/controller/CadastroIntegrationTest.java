@@ -39,7 +39,12 @@ class CadastroIntegrationTest {
     }
 
     private String corpoCadastro(String nome, String email, String senha) {
-        return "{\"nome\":\"" + nome + "\",\"email\":\"" + email + "\",\"senha\":\"" + senha + "\"}";
+        return corpoCadastro(nome, email, "5511999999999", senha);
+    }
+
+    private String corpoCadastro(String nome, String email, String numero, String senha) {
+        return "{\"nome\":\"" + nome + "\",\"email\":\"" + email
+                + "\",\"numero\":\"" + numero + "\",\"senha\":\"" + senha + "\"}";
     }
 
     private void cadastrar(String nome, String email, String senha) throws Exception {
@@ -105,6 +110,27 @@ class CadastroIntegrationTest {
                 .andExpect(jsonPath("$.mensagem").value("Já existe uma conta cadastrada com este e-mail."));
 
         assertThat(usuarioRepository.count()).isEqualTo(1);
+    }
+
+    @Test
+    void numeroJaCadastradoRetorna409() throws Exception {
+        cadastrar("Maria", "maria@teste.com", SENHA);
+
+        mockMvc.perform(post("/api/auth/cadastro")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(corpoCadastro("Outra Maria", "outra@teste.com", SENHA)))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.mensagem")
+                        .value("Já existe uma conta cadastrada com este número de WhatsApp."));
+    }
+
+    @Test
+    void numeroInvalidoRetorna400() throws Exception {
+        mockMvc.perform(post("/api/auth/cadastro")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(corpoCadastro("Maria", "maria@teste.com", "123", SENHA)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.mensagem").value("Informe um número de WhatsApp válido."));
     }
 
     @Test
