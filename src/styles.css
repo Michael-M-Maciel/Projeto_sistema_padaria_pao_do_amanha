@@ -164,7 +164,7 @@ img {
 
 .story-track {
   position: relative;
-  height: 400vh;
+  height: 200vh;
   min-height: 2400px;
 }
 
@@ -887,8 +887,8 @@ img {
   }
 
   .story-track {
-    height: 360vh;
-    min-height: 2100px;
+  height: 200vh;
+  min-height: 0;
   }
 
   .story-stage {
@@ -1149,7 +1149,6 @@ img {
   }
 }
 
-/* Sacola e finalização do pedido */
 .header-cart {
   display: inline-flex;
   align-items: center;
@@ -1862,7 +1861,8 @@ img {
 /* Área de rolagem da história */
 .story-track {
   position: relative;
-  height: 420vh;
+  height: 200vh;
+   min-height: 0;
 }
 
 /* Palco que permanece fixo durante a rolagem */
