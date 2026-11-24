@@ -12,5 +12,11 @@
 | raiz de `docs/` | [historias-backlog.md](historias-backlog.md), [metodologia-cronograma.md](metodologia-cronograma.md) | Histórias, backlog, Scrum e cronograma |
 | `diagramas/` | arquivos `.puml` | Casos de uso, classes, atividade e sequência |
 | raiz de `docs/` | [plano-testes.md](plano-testes.md) | Cenários testados e pendências de evidência |
+| raiz de `docs/` | [requisitos.md](requisitos.md) | RF, RNF e RN com evidências no código |
+| raiz de `docs/` | [prototipos.md](prototipos.md) | Telas reais e mockups pendentes |
+| raiz de `docs/` | [manual-do-usuario.md](manual-do-usuario.md) | Manual de uso |
+| raiz de `docs/` | [relatorio-final.md](relatorio-final.md) | Relatório acadêmico |
+| raiz de `docs/` | [roteiro-video.md](roteiro-video.md) | Roteiro de até cinco minutos |
+| raiz de `docs/` | [roteiro-demo.md](roteiro-demo.md) | Execução da demonstração |
 
-O cabeçalho interno da matriz e das entrevistas ainda traz o rótulo “Modelo Cascata”. Esse rótulo **não** é o método do repositório. O grupo manteve o Incremental; os achados entram no backlog dos quatro incrementos descritos na seção 2 do README.
+Os anexos `.xlsx` e `.docx` precisam ser revisados manualmente: o rótulo antigo encontrado no cabeçalho deve ser substituído por “Modelo Incremental”. Os achados continuam entrando no backlog dos incrementos descritos na seção 2 do README.

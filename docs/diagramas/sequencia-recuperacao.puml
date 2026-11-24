@@ -1,18 +1,29 @@
 @startuml
 actor Cliente
+participant "AuthPages.tsx" as Front
 participant "RecuperacaoSenhaController" as Controller
 participant "RecuperacaoSenhaService" as Service
-database Banco
-participant "n8n/WAHA" as WhatsApp
+participant "UsuarioRepository" as Usuarios
+participant "RecuperacaoSenhaTokenRepository" as Tokens
+participant "NotificacaoWhatsAppService" as WhatsApp
 
-Cliente -> Controller: POST /api/auth/recuperar-senha
-Controller -> Service: solicitar e-mail
-Service -> Banco: buscar usuário e salvar hash do token
-Service -> WhatsApp: enviar token, se configurado
+Cliente -> Front: informa e-mail
+Front -> Controller: POST /api/auth/recuperar-senha
+Controller -> Service: solicitar(dto)
+Service -> Usuarios: buscar e-mail
+Usuarios --> Service: usuário ou inexistente
+Service -> Service: gerar token aleatório e hash SHA-256
+Service -> Tokens: salvar hash, usuário e expiração de 30 min
+Service -> WhatsApp: enviar token, se webhook estiver configurado
+WhatsApp --> Service: sucesso ou falha opcional
 Service --> Controller: mensagem genérica
-Controller --> Cliente: 200 OK
-Cliente -> Controller: POST /api/auth/redefinir-senha
-Controller -> Service: validar hash, prazo e uso único
-Service -> Banco: atualizar senha
-Controller --> Cliente: 204 No Content
+Controller --> Front: 200 OK
+Cliente -> Front: envia token e nova senha
+Front -> Controller: POST /api/auth/redefinir-senha
+Controller -> Service: redefinir(dto)
+Service -> Tokens: buscar hash ainda não usado
+Service -> Service: verificar expiração e atualizar senha BCrypt
+Service -> Usuarios: salvar usuário
+Tokens --> Service: token marcado como usado
+Controller --> Front: 204 No Content
 @enduml

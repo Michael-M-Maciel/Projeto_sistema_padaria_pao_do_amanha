@@ -1,14 +1,87 @@
 @startuml
-class Usuario
-class Pedido
-class ItemPedido
-class Produto
-class RecuperacaoSenhaToken
-enum StatusPedido
+hide empty methods
 
-Usuario "1" -- "0..*" Pedido : dono
-Pedido "1" -- "1..*" ItemPedido
-ItemPedido "*" -- "1" Produto
-Usuario "1" -- "0..*" RecuperacaoSenhaToken
+enum Perfil {
+  CLIENTE
+  FUNCIONARIO
+  ENTREGADOR
+  GERENTE
+}
+
+enum StatusPedido {
+  RECEBIDO
+  EM_PREPARACAO
+  SAIU_PARA_ENTREGA
+  ENTREGUE
+  CANCELADO
+  permiteCancelamentoCliente(): boolean
+}
+
+enum FormaPagamento {
+  CREDITO
+  DEBITO
+  PIX
+  DINHEIRO
+}
+
+class Usuario {
+  -Long idUsuario
+  -String nome
+  -String email
+  -String numero
+  -String senhaHash
+  -Perfil perfil
+  -Boolean ativo
+  +gettersAndSetters()
+}
+
+class Produto {
+  -Long idProduto
+  -String nome
+  -String descricao
+  -BigDecimal preco
+  -String categoria
+  -Boolean disponivelEstoque
+  +gettersAndSetters()
+}
+
+class Pedido {
+  -Long idPedido
+  -LocalDateTime dataHora
+  -StatusPedido status
+  -FormaPagamento formaPagamento
+  -BigDecimal taxaEntrega
+  -BigDecimal valorTotal
+  -BigDecimal trocoPara
+  -String cepEntrega
+  -String logradouro
+  -String numero
+  -String complemento
+  -String pontoReferencia
+  +gettersAndSetters()
+}
+
+class ItemPedido {
+  -Long idItem
+  -Integer quantidade
+  -BigDecimal precoUnitario
+  +getSubtotalItem(): BigDecimal
+  +gettersAndSetters()
+}
+
+class RecuperacaoSenhaToken {
+  -Long id
+  -String tokenHash
+  -LocalDateTime expiraEm
+  -boolean usado
+  +gettersAndSetters()
+}
+
+Usuario "1" -- "0..*" Pedido : possui
+Usuario "1" -- "0..*" RecuperacaoSenhaToken : solicita
+Pedido "1" *-- "1..*" ItemPedido : contem
+ItemPedido "*" --> "1" Produto : referencia
+Usuario --> Perfil
 Pedido --> StatusPedido
+Pedido --> FormaPagamento
 @enduml
