@@ -1,390 +1,237 @@
-
-/* ============ IDENTIDADE VISUAL ============ */
-
 :root {
-    --fundo: #22252e;
-    --fundo-claro: #f3e6c8;
-    --creme: #f3e6c8;
-    --terracota: #a8664a;
+    --creme: #fcefdc;
     --dourado: #c9a45c;
-    --dourado-hover: #dcb96f;
-    --marrom: #6b4e2a;
-    --texto-escuro: #29251f;
+    --marrom: #2b1b0e;
+    --fundo: #120d09;
 }
 
-*,
-*::before,
-*::after {
+* {
     box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
 }
 
 body {
     margin: 0;
-    background-color: var(--fundo);
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fundo);
     color: var(--creme);
-    font-family: "Inter", sans-serif;
 }
-
-h1, h2 {
-    margin: 0;
-    font-family: "Playfair Display", serif;
-    font-weight: 400;
-}
-
-p {
-    margin: 0;
-}
-
-strong {
-    font-weight: 600;
-}
-
-.texto-destaque {
-    color: var(--terracota);
-}
-
-/* ============ SEÇÃO 1: APRESENTAÇÃO ============ */
 
 .inicio {
-    display: flex;
-    align-items: center;
+    position: relative;
     min-height: 100vh;
-    padding: 5vw 7vw;
-
-    background-image: url("docs/prototipos/imagens/01.jpeg");
-    background-size: cover;
-    background-position: right center;
-    background-repeat: no-repeat;
+    overflow: hidden;
 }
 
-.inicio .conteudo {
-    max-width: 42vw;
+.video-fundo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1s ease;
 }
 
-.inicio h1 {
-    font-size: clamp(44px, 6.8vw, 130px);
-    line-height: 1.1;
-    text-transform: uppercase;
-    margin-bottom: 2.6vw;
+.sombra {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(18, 13, 9, 0.9) 0%,
+        rgba(18, 13, 9, 0.35) 55%,
+        rgba(18, 13, 9, 0.2) 100%
+    );
 }
 
-.slogan {
-    max-width: 35vw;
-    font-size: clamp(16px, 2.05vw, 40px);
-    line-height: 1.38;
-    margin-bottom: 2.7vw;
+.cabecalho,
+.apresentacao,
+.rodape,
+.progresso {
+    position: relative;
+    z-index: 2;
 }
 
-/* ============ BOTÃO DO CARDÁPIO ============ */
-
-.botao-cardapio {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1.2vw;
-
-    padding: 1.3vw 2.4vw;
-    margin-bottom: 3vw;
-
-    background-color: var(--dourado);
-    color: var(--marrom);
-
-    border: 2px solid transparent;
-    border-radius: 100px;
-
-    text-decoration: none;
-    text-transform: uppercase;
-    font-size: clamp(14px, 1.7vw, 32px);
-    font-weight: 600;
-
-    transition: background-color 0.3s ease,
-                transform 0.3s ease,
-                box-shadow 0.3s ease;
-}
-
-.botao-cardapio:hover {
-    background-color: var(--dourado-hover);
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-}
-
-.botao-cardapio:focus-visible {
-    outline: 3px solid var(--creme);
-    outline-offset: 5px;
-}
-
-.icone-sacola {
-    width: clamp(14px, 1.6vw, 30px);
-    height: clamp(14px, 1.6vw, 30px);
-    object-fit: contain;
-}
-
-/* ============ INFORMAÇÕES DE CONTATO ============ */
-
-.info-contato {
+.cabecalho {
     display: flex;
     align-items: center;
-    gap: 1.2vw;
-    margin-bottom: 1.6vw;
+    justify-content: space-between;
+    padding: 24px 5%;
 }
 
-.info-contato p {
-    font-size: clamp(13px, 1.55vw, 28px);
-    line-height: 1.4;
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--creme);
+    text-decoration: none;
 }
 
-.info-contato strong {
+.marca-simbolo {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border: 2px solid var(--dourado);
+    border-radius: 50%;
+    color: var(--dourado);
+    font-family: Georgia, serif;
+    font-size: 26px;
+}
+
+.marca small,
+.marca strong {
+    display: block;
+}
+
+.marca small {
+    margin-bottom: 3px;
+    color: var(--dourado);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.marca strong {
+    font-family: Georgia, serif;
+    font-size: 22px;
+}
+
+.menu {
+    display: flex;
+    gap: 10px;
+}
+
+.menu a,
+.botao {
+    border-radius: 100px;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.menu a {
+    padding: 10px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: var(--creme);
+}
+
+.menu a:hover,
+.menu a:focus-visible {
+    border-color: var(--dourado);
     color: var(--dourado);
 }
 
-.icone-contato {
-    width: clamp(36px, 3.9vw, 72px);
-    height: clamp(36px, 3.9vw, 72px);
-    object-fit: contain;
+.apresentacao {
+    max-width: 620px;
+    margin-top: 18vh;
+    padding: 0 5%;
 }
 
-/* ============ LOGO ============ */
-
-.logo {
-    height: 6vw;
-    vertical-align: top;
-    margin-top: 0.8vw;
-    margin-left: 0.6vw;
-}
-
-/* ============ SEÇÃO 2: NOSSA HISTÓRIA ============ */
-
-.historia {
-    position: relative;
-    display: flex;
-    align-items: center;
-
-    min-height: 650px;
-    padding: 8vw 7vw;
-    overflow: hidden;
-
-    background-color: var(--fundo);
-}
-
-.historia .conteudo {
-    position: relative;
-    z-index: 1;
-
-    display: flex;
-    flex-direction: column;
-    gap: 1.5vw;
-
-    max-width: 42vw;
-}
-
-.tag-historia {
-    display: block;
-    width: fit-content;
-
-    padding: 0.9vw 1.7vw;
-
-    background-color: var(--dourado);
-    color: var(--marrom);
-
+.rotulo {
+    display: inline-block;
+    margin: 0 0 18px;
+    padding: 8px 12px;
+    border: 1px solid rgba(201, 164, 92, 0.5);
     border-radius: 100px;
-
+    color: var(--dourado);
+    font-size: 13px;
     text-transform: uppercase;
-    font-size: clamp(12px, 1.3vw, 24px);
-    font-weight: 600;
-    letter-spacing: 1px;
 }
 
-.historia h2 {
-    width: fit-content;
-    font-size: clamp(30px, 4.9vw, 95px);
-    line-height: 1.12;
-    margin-bottom: 1vw;
+.apresentacao h1 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: clamp(44px, 7vw, 82px);
+    line-height: 1.02;
 }
 
-.historia p {
-    max-width: 41vw;
-    font-size: clamp(15px, 1.5vw, 28px);
-    line-height: 1.6;
+.apresentacao h1 span {
+    color: var(--dourado);
+}
+
+.descricao {
+    max-width: 500px;
+    margin: 20px 0 28px;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.botao {
+    padding: 14px 22px;
+    font-weight: bold;
+}
+
+.principal {
+    background: var(--dourado);
+    color: var(--marrom);
+}
+
+.secundario {
+    border: 1px solid var(--creme);
     color: var(--creme);
 }
 
-.historia .foto-familia {
+.botao:hover,
+.botao:focus-visible {
+    transform: translateY(-2px);
+}
+
+.rodape {
     position: absolute;
-    top: 0;
+    right: 5%;
+    bottom: 24px;
+    left: 5%;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    font-size: 14px;
+}
+
+.rodape a {
+    color: var(--creme);
+}
+
+.progresso {
+    position: absolute;
     right: 0;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+}
 
-    width: 54vw;
+#barraProgresso {
+    width: 0;
     height: 100%;
-
-    object-fit: cover;
-
-    -webkit-mask-image: linear-gradient(
-        to right,
-        transparent,
-        black 30%
-    );
-
-    mask-image: linear-gradient(
-        to right,
-        transparent,
-        black 30%
-    );
+    background: var(--dourado);
 }
 
-/* ============ DECORAÇÃO ============ */
-
-.trigo {
-    position: absolute;
-    left: 100%;
-    top: 0;
-    height: 12vw;
-    margin-left: 0.5vw;
-}
-
-/* ============ RESPONSIVIDADE ============ */
-
-@media (max-width: 768px) {
-
-    /* Apresentação */
-
-    .inicio {
-        min-height: auto;
+@media (max-width: 700px) {
+    .cabecalho {
         align-items: flex-start;
-
-        padding: 10vw 6vw 75vw;
-
-        background-size: 100% auto;
-        background-position: center bottom;
     }
 
-    .inicio .conteudo {
-        max-width: 100%;
+    .marca strong {
+        font-size: 18px;
     }
 
-    .inicio h1 {
-        font-size: 13vw;
-        margin-bottom: 5vw;
+    .menu a {
+        display: block;
+        margin-bottom: 6px;
     }
 
-    .logo {
-        height: 11vw;
-        margin-top: 1vw;
+    .apresentacao {
+        margin-top: 12vh;
     }
 
-    .slogan {
-        max-width: 100%;
-        font-size: 4.6vw;
-        line-height: 1.5;
-        margin-bottom: 6vw;
-    }
-
-    /* Botão */
-
-    .botao-cardapio {
-        font-size: 3.8vw;
-        padding: 3.5vw 6vw;
-        gap: 3vw;
-        margin-bottom: 6vw;
-    }
-
-    .icone-sacola {
-        width: 4.5vw;
-        height: 4.5vw;
-    }
-
-    /* Contato */
-
-    .info-contato {
-        gap: 3vw;
-        margin-bottom: 4vw;
-    }
-
-    .info-contato p {
-        font-size: 3.6vw;
-    }
-
-    .icone-contato {
-        width: 10vw;
-        height: 10vw;
-    }
-
-    /* História */
-
-    .historia {
-        min-height: auto;
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 10vw 0 0;
-    }
-
-    .historia .conteudo {
-        max-width: 100%;
-        padding: 0 6vw;
-        gap: 4vw;
-    }
-
-    .tag-historia {
-        font-size: 3.6vw;
-        padding: 2vw 4vw;
-        margin-bottom: 1vw;
-    }
-
-    .historia h2 {
-        font-size: 9vw;
-        margin-bottom: 2vw;
-    }
-
-    .historia p {
-        max-width: 100%;
-        font-size: 4.4vw;
-        line-height: 1.6;
-    }
-
-    .trigo {
-        display: none;
-    }
-
-    .historia .foto-familia {
+    .rodape {
         position: relative;
-        width: 100%;
-        height: 80vw;
-        margin-top: 8vw;
-
-        -webkit-mask-image: linear-gradient(
-            to bottom,
-            transparent,
-            black 30%
-        );
-
-        mask-image: linear-gradient(
-            to bottom,
-            transparent,
-            black 30%
-        );
-    }
-}
-
-/* ============ TELAS MUITO PEQUENAS ============ */
-
-@media (max-width: 380px) {
-
-    .inicio {
-        padding-bottom: 65vw;
-    }
-
-    .inicio h1 {
-        font-size: 12vw;
-    }
-
-    .botao-cardapio {
-        font-size: 3.5vw;
-    }
-
-    .historia h2 {
-        font-size: 8.5vw;
+        right: auto;
+        bottom: auto;
+        left: auto;
+        margin: 18vh 5% 24px;
+        flex-direction: column;
     }
 }
