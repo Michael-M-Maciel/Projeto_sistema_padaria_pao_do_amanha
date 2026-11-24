@@ -1,25 +1,30 @@
 # Histórias de usuário e backlog
 
-## Histórias
+Status baseado no código atual, não em intenção futura.
 
-| ID | História | Critérios de aceitação | Prioridade |
-| --- | --- | --- | --- |
-| US01 | Como cliente, quero criar uma conta para fazer pedidos. | Nome, e-mail, WhatsApp e senha válidos criam um cliente; e-mail/número duplicados retornam 409. | Alta |
-| US02 | Como cliente, quero entrar com e-mail e senha. | Login válido retorna JWT; credencial inválida retorna 401. | Alta |
-| US03 | Como cliente, quero recuperar minha senha. | Token aleatório é enviado pelo canal configurado, expira em 30 minutos e só pode ser usado uma vez. | Alta |
-| US04 | Como cliente, quero consultar o catálogo. | Somente produtos disponíveis são exibidos com preço e descrição. | Alta |
-| US05 | Como cliente, quero montar carrinho e checkout. | Itens, endereço e pagamento são enviados para a API e o total inclui taxa de R$ 5,00. | Alta |
-| US06 | Como cliente, quero consultar meus pedidos. | A API retorna somente pedidos vinculados ao usuário autenticado. | Alta |
-| US07 | Como cliente, quero cancelar um pedido recebido. | Somente o dono cancela e apenas no status RECEBIDO. | Alta |
-| US08 | Como gerente, quero visualizar indicadores. | Acesso sem token retorna 401, cliente retorna 403 e gerente recebe contadores. | Alta |
-| US09 | Como gerente, quero controlar produtos e status. | Gerente ativa/desativa estoque e atualiza status de pedidos. | Média |
+| ID | História | Prioridade | Sprint | Status |
+| --- | --- | --- | --- | --- |
+| US01 | Como cliente, quero criar uma conta para realizar pedidos. | Alta | Sprint 1 | Implementada |
+| US02 | Como cliente, quero entrar com e-mail e senha. | Alta | Sprint 1 | Implementada |
+| US03 | Como cliente, quero recuperar minha senha por um token seguro. | Alta | Sprint 1 | Implementada |
+| US04 | Como cliente, quero consultar produtos disponíveis. | Alta | Sprint 2 | Implementada |
+| US05 | Como cliente, quero montar carrinho e enviar um pedido. | Alta | Sprint 2 | Implementada |
+| US06 | Como cliente, quero consultar meus pedidos. | Alta | Sprint 2 | Implementada |
+| US07 | Como cliente, quero cancelar um pedido próprio enquanto está em RECEBIDO. | Alta | Sprint 2 | Implementada |
+| US08 | Como gerente, quero consultar indicadores. | Alta | Sprint 3 | Implementada |
+| US09 | Como gerente, quero alterar status e disponibilidade dos produtos. | Alta | Sprint 3 | Implementada |
+| US10 | Como usuário autenticado, quero consultar meus dados em meu perfil. | Média | Sprint 2 | Implementada |
+| US11 | Como equipe, queremos separar os papéis de funcionário e entregador. | Média | Trabalho futuro | Fora do MVP |
+| US12 | Como cliente, quero ser informado em tempo real sobre mudanças de status. | Média | Trabalho futuro | Fora do MVP |
+| US13 | Como cliente, quero avaliar o pedido entregue. | Baixa | Trabalho futuro | Fora do MVP |
+| US14 | Como gerente, quero criar cupons de desconto. | Baixa | Trabalho futuro | Fora do MVP |
+| US15 | Como cliente, quero validar meu endereço por área de cobertura ou CEP. | Alta | Trabalho futuro | Fora do MVP |
+| US16 | Como cliente, quero pagar por um gateway real de cartão ou Pix. | Alta | Trabalho futuro | Fora do MVP |
 
-## Backlog incremental
+## Evidência principal
 
-1. Backend: autenticação, cadastro, validações e catálogo.
-2. Backend: pedidos, autorização, persistência, recuperação e dashboard.
-3. Frontend: catálogo, carrinho, autenticação, perfil e dashboard.
-4. Entrega: testes, evidências, UML, manual e relatório final.
-
-Itens futuros (gateway de pagamento, área de cobertura por CEP e geolocalização) dependem de
-decisão do grupo e não devem ser apresentados como concluídos.
+- Cadastro e login: `backend/src/main/java/com/paodoamanha/jar/controller/AuthController.java` e `CadastroController.java`.
+- Catálogo: `backend/src/main/java/com/paodoamanha/jar/controller/CatalogoController.java`.
+- Pedidos e cancelamento: `backend/src/main/java/com/paodoamanha/jar/controller/PedidoController.java`.
+- Perfil: `backend/src/main/java/com/paodoamanha/jar/controller/UsuarioController.java`.
+- Gerente: `backend/src/main/java/com/paodoamanha/jar/controller/GerenteController.java`.
