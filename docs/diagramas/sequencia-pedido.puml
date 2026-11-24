@@ -1,15 +1,25 @@
 @startuml
 actor Cliente
+participant "CatalogPage / CartPage" as Front
 participant "PedidoController" as Controller
 participant "PedidoService" as Service
-database Banco
-participant "n8n/WAHA" as WhatsApp
+participant "ValidacaoHorarioService" as Horario
+participant "ProdutoRepository" as Produtos
+participant "PedidoRepository" as Pedidos
+participant "NotificacaoWhatsAppService" as WhatsApp
 
-Cliente -> Controller: POST /api/pedidos + JWT
-Controller -> Service: validar DTO e regras
-Service -> Banco: buscar produtos e usuário
-Service -> Banco: salvar pedido e itens
-Service -> WhatsApp: enviar notificação (se configurado)
-Service --> Controller: pedido criado
-Controller --> Cliente: 201 Created
+Cliente -> Front: Monta carrinho e checkout
+Front -> Controller: POST /api/pedidos + Bearer JWT
+Controller -> Service: processarNovoPedido(dto)
+Service -> Horario: isLojaAberta(hora de America/Recife)
+Horario --> Service: aberta ou fechada
+Service -> Produtos: buscar produtos por ID
+Produtos --> Service: produtos e disponibilidade
+Service -> Service: validar mínimo R$ 15 e troco
+Service -> Pedidos: salvar pedido e itens
+Pedidos --> Service: pedido salvo
+Service -> WhatsApp: avisarNovoPedido (se webhook configurado)
+WhatsApp --> Service: envio opcional concluído ou falhou
+Service --> Controller: Pedido
+Controller --> Front: 201 Created
 @enduml
