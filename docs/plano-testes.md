@@ -1,25 +1,51 @@
-# Plano de testes e evidências
+# Plano de testes
 
-## Testes executados
+A suíte automatizada executada em JDK 21 possui 50 testes em `backend/target/surefire-reports`, com 0 falhas e 0 erros.
 
-Comando: `backend\mvnw.cmd test`, usando JDK 21.
+| ID | Cenário | Resultado esperado | Resultado obtido | Status | Evidência |
+| --- | --- | --- | --- | --- | --- |
+| CT01 | Cadastro válido | Cliente criado com senha BCrypt | 50 testes da suíte aprovados; cobertura específica em `CadastroIntegrationTest` e `CadastroServiceTest` | Automatizado aprovado | `backend/target/surefire-reports/TEST-com.paodoamanha.jar.controller.CadastroIntegrationTest.xml` |
+| CT02 | E-mail duplicado | HTTP 409 | Teste aprovado | Automatizado aprovado | `CadastroIntegrationTest`, `CadastroServiceTest` |
+| CT03 | Número duplicado | HTTP 409 distinto de e-mail | Teste aprovado | Automatizado aprovado | `CadastroIntegrationTest`, `CadastroServiceTest` |
+| CT04 | Login válido | Retorna token JWT | Teste aprovado | Automatizado aprovado | `AuthIntegrationTest`, `AuthServiceTest`, `JwtServiceTest` |
+| CT05 | Login inválido | HTTP 401 | Teste aprovado | Automatizado aprovado | `AuthIntegrationTest` |
+| CT06 | Recuperação de senha | Resposta genérica, token com 30 minutos e uso único | Testes aprovados | Automatizado aprovado | `RecuperacaoSenhaServiceTest` |
+| CT07 | Pedido válido | Cria pedido vinculado ao usuário, taxa R$ 5 e total correto | Teste aprovado | Automatizado aprovado | `PedidoCaminhoFelizIntegrationTest` |
+| CT08 | Pedido abaixo de R$ 15 | HTTP 400 | PENDENTE | Manual pendente | [PRINT: pedido-minimo] |
+| CT09 | Pedido fora de 06h–20h no fuso Recife | HTTP 400 | PENDENTE | Manual pendente | [PRINT: pedido-fora-horario] |
+| CT10 | Dinheiro com troco menor que o total | HTTP 400 | PENDENTE | Manual pendente | [PRINT: troco-menor] |
+| CT11 | Cancelamento em RECEBIDO pelo dono | HTTP 204 e status CANCELADO | Teste aprovado | Automatizado aprovado | `PedidoAutorizacaoIntegrationTest` |
+| CT12 | Cancelamento por outro usuário | 403 ou 404 sem cancelar | Teste aprovado | Automatizado aprovado | `PedidoAutorizacaoIntegrationTest` |
+| CT13 | Pedido inexistente | 404 | Teste aprovado | Automatizado aprovado | `PedidoAutorizacaoIntegrationTest` |
+| CT14 | Perfil do usuário autenticado | Retorna somente dados do próprio usuário | PENDENTE | Manual pendente | [PRINT: perfil] |
+| CT15 | Cliente acessa `/dashboard` | HTTP 403 | PENDENTE no frontend; regra coberta pelo backend | Manual pendente | [PRINT: dashboard-cliente-negado] |
+| CT16 | Gerente acessa dashboard | Contadores exibidos | Teste aprovado no backend | Automatizado aprovado | `GerenteIntegrationTest` |
+| CT17 | Gerente altera status | Pedido atualizado | PENDENTE no frontend | Manual pendente | [PRINT: gerente-status] |
+| CT18 | Gerente altera estoque | Produto ativado/desativado | PENDENTE no frontend | Manual pendente | [PRINT: gerente-estoque] |
+| CT19 | Responsividade desktop | Layout em 1366 px sem cortes | PENDENTE | Manual pendente | [PRINT: responsivo-desktop] |
+| CT20 | Responsividade tablet | Layout em 768 px sem cortes | PENDENTE | Manual pendente | [PRINT: responsivo-tablet] |
+| CT21 | Responsividade celular | Layout em 390 px sem cortes e botão da sacola visível | PENDENTE | Manual pendente | [PRINT: responsivo-celular] |
+| CT22 | Login válido no frontend | Redireciona para perfil ou dashboard conforme perfil | PENDENTE | Manual pendente | [PRINT: login-valido] |
+| CT23 | Login inválido no frontend | Mensagem de erro sem salvar senha | PENDENTE | Manual pendente | [PRINT: login-invalido] |
+| CT24 | Cadastro incompleto no frontend | Validação impede envio | PENDENTE | Manual pendente | [PRINT: cadastro-incompleto] |
+| CT25 | Recuperação de senha no frontend | Mensagem genérica e tela de redefinição disponíveis | PENDENTE | Manual pendente | [PRINT: recuperacao-senha] |
+| CT26 | Carrinho persistido | A chave `paoDoAmanhaCarrinho` preserva itens após recarregar | PENDENTE | Manual pendente | [PRINT: carrinho-persistido] |
+| CT27 | Cardápio por categorias | Produtos reais agrupados pela categoria da API | PENDENTE | Manual pendente | [PRINT: cardapio-categorias] |
+| CT28 | Busca sem resultado | Mensagem clara de nenhum produto | PENDENTE | Manual pendente | [PRINT: cardapio-busca-vazia] |
+| CT29 | Produto indisponível | Card esmaecido e botão desabilitado | PENDENTE | Manual pendente | [PRINT: produto-indisponivel] |
 
-| Cenário | Resultado |
-| --- | --- |
-| Cadastro, login e JWT | 35 testes iniciais passaram |
-| Validação de telefone e conflito de e-mail/número | Passou |
-| Pedido válido, total, taxa e itens persistidos | Passou |
-| Cliente cancela pedido próprio | Passou |
-| Cliente tenta cancelar pedido de outro | 403, passou |
-| Pedido inexistente | 404, passou |
-| Perfil e histórico próprios | Passou |
-| Recuperação: desconhecido, token válido e expirado | Passou |
-| Dashboard: 401, 403 e gerente autorizado | Passou |
-| Suíte completa após as etapas | 41 testes, 0 falhas, 0 erros |
+## Distribuição automatizada
 
-## Pendências de validação
-
-- Testar a API com o Maven na máquina de apresentação e capturar evidências visuais.
-- Validar a entrega real da mensagem n8n/WAHA com URL de homologação, nunca com segredo no Git.
-- Testar navegação do frontend em desktop, tablet e smartphone.
-- Definir e testar a área de cobertura por CEP com o grupo.
+| Arquivo | Testes |
+| --- | ---: |
+| `AuthIntegrationTest` | 11 |
+| `CadastroIntegrationTest` | 10 |
+| `GerenteIntegrationTest` | 4 |
+| `PedidoAutorizacaoIntegrationTest` | 5 |
+| `JarApplicationTests` | 1 |
+| `AuthServiceTest` | 5 |
+| `CadastroServiceTest` | 4 |
+| `JwtServiceTest` | 6 |
+| `PedidoCaminhoFelizIntegrationTest` | 1 |
+| `RecuperacaoSenhaServiceTest` | 3 |
+| **Total** | **50** |
