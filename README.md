@@ -1,5 +1,25 @@
 # 🍞 Padaria Pão do Amanhã - Sistema de Delivery Integrado
 
+## Frontend React
+
+O frontend está em [`frontend/`](frontend/) e utiliza React, TypeScript e Vite.
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Abra `http://localhost:5173`. O servidor de desenvolvimento encaminha `/api` para `http://localhost:8080`.
+
+```bash
+npm run build
+npm run preview
+```
+
+Para outro endereço da API, copie `frontend/.env.example` para `frontend/.env` e ajuste `VITE_API_URL`.
+Não coloque senha ou segredo no `.env` do frontend.
+
 **INSTITUIÇÃO DE ENSINO:** UNIFG
 
 **CURSO:** Ciência da Computação\
@@ -10,7 +30,7 @@ Professores: Diogenes Matias e Carlos Lopez**
 
 **DATA:** Novembro/2026
 
-**Metodologia oficial:** Modelo Incremental (seção 2). Os anexos em [`docs/`](docs/README.md) registram a elicitação do grupo. O cabeçalho interno da matriz e das entrevistas ainda diz “Modelo Cascata”; esse rótulo não foi adotado.
+**Metodologia oficial:** Modelo Incremental (seção 2). Os anexos em [`docs/`](docs/README.md) registram a elicitação do grupo. O cabeçalho interno da matriz e das entrevistas ainda diz “Modelo Incremental”; esse rótulo não foi adotado.
 
 ## Documentos do grupo
 
@@ -86,7 +106,7 @@ As entrevistas simuladas de 01/11/2026 usam outros nomes fictícios para os mesm
 
 * **RF02:** Gerenciar itens (adicionar, remover, alterar quantidade) no carrinho.
 
-* **RF03:** Validar CEP de entrega e bloquear pedidos fora da área de cobertura.
+* **RF03:** Validar CEP e área de cobertura. **Fora do MVP atual:** o backend valida apenas o tamanho do CEP.
 
 * **RF04:** Calcular o valor final do pedido (produtos + taxa de entrega).
 
@@ -217,7 +237,7 @@ Registrar no backlog como futuro, sem CT e sem número de requisito:
 
 ## 🛠️ 4. MODELAGEM DO SISTEMA
 
-As figuras abaixo permanecem hospedadas nos links já usados pelo grupo. Um índice local está em [docs/diagramas/LEIA-ME.md](docs/diagramas/LEIA-ME.md).
+Os arquivos-fonte do UML estão em [docs/diagramas/](docs/diagramas/) e são referenciados no índice local [docs/diagramas/LEIA-ME.md](docs/diagramas/LEIA-ME.md). As imagens externas abaixo são registros anteriores e serão substituídas pelas exportações PNG locais quando o grupo executá-las.
 
 ### 4.1. Diagrama de Casos de Uso (UML)
 
@@ -250,51 +270,18 @@ As figuras abaixo permanecem hospedadas nos links já usados pelo grupo. Um índ
 
 ## 🎨 5. ARQUITETURA E PROJETO DE INTERFACE
 
-*(Em desenvolvimento.)*
+A aplicação React já está criada em [`frontend/`](frontend/), com páginas para início, catálogo, carrinho, login, cadastro, recuperação, redefinição de senha, perfil e dashboard. A identidade visual usa tema escuro, dourado e cardápio claro.
 
-A jornada do cliente prevista no material do grupo tem quatro telas, na mesma divisão da matriz de rastreabilidade:
+1. **Início** — hero com vídeo, chamada para o cardápio e história da padaria.
+2. **Catálogo** — produtos vindos de `GET /api/catalogo`, busca, categorias, carrinho persistido e responsividade.
+3. **Carrinho e checkout** — revisão, endereço, pagamento, subtotal, taxa fixa e envio de `POST /api/pedidos`.
+4. **Acompanhamento** — perfil autenticado consulta `GET /api/pedidos` e pode cancelar pedidos em `RECEBIDO`.
+5. **Gerente** — dashboard, pedidos e estoque em rotas protegidas por perfil.
 
-1. **Catálogo** — produtos por categoria, com foto, descrição e preço (RF01).
-2. **Carrinho** — incluir, remover, quantidade e cupom (RF02, RF14, RN04).
-3. **Checkout** — CEP, total com taxa e pagamento em crédito, débito, Pix ou dinheiro com troco (RF03, RF04, RF05, RN01, RN02).
-4. **Acompanhamento** — status do pedido, notificações e botão de ajuda (RF06, RF12, RF13).
-
-A direção visual prevista é uma identidade rústica: imagens, ícones, logos e fontes rústicas, no lugar planejado `frontend/src/assets/` (ver [arquitetura_projeto.md](arquitetura_projeto.md)). Protótipos ainda não estão versionados. O `frontend/index.html` atual é apenas um stub.
+A documentação visual detalhada está em [docs/prototipos.md](docs/prototipos.md). Os arquivos atuais em `frontend/src/docs/prototipos/` são imagens de referência, não mockups navegáveis.
 
 ## 🧪 6. PLANO DE TESTES E VALIDAÇÃO
 
-Plano extraído da [matriz de requisitos](docs/requisitos/matriz-requisitos-pao-do-amanha.xlsx). **CT01–CT17** já estavam definidos no material do grupo. **CT18–CT25** são propostos por essa matriz e passam a constar aqui para cobertura dos RF/RNF que ainda não tinham caso.
+O plano atualizado está em [docs/plano-testes.md](docs/plano-testes.md). A suíte automatizada executada em JDK 21 possui 50 testes, com 0 falhas e 0 erros conforme `backend/target/surefire-reports/`.
 
-A matriz de rastreabilidade não atribui módulo de projeto a RF07, RF08, RF09, RF10, RF11 e RF15. Esses requisitos continuam no backlog; a tela ou o serviço que os implementa é definido no incremento correspondente, e o CT abaixo já diz como verificá-los.
-
-As entrevistas pedem, ainda sem número na matriz, casos para cancelamento administrativo, ocorrência “Entrega não realizada” e auditoria de quem mudou o status. Esses três só ganham CT quando o candidato da seção 3.5 for aceito.
-
-| CT | Situação | Requisitos | Método | Critério de aceite (resumo) |
-| --- | --- | --- | --- | --- |
-| CT01 | Definido | RF01, RF11 | Teste funcional | Ao abrir uma categoria, o catálogo mostra só produtos ativos, com foto, descrição e preço. |
-| CT02 | Definido | RF02, RN04 | Teste funcional | Alterar quantidade ou remover item atualiza o carrinho e o subtotal. |
-| CT03 | Definido | RF03, RNF01 | Teste funcional | CEP fora da área bloqueia o pedido e explica o motivo. O tempo da validação é o CT11. |
-| CT04 | Definido | RF04, RN01 | Teste funcional | Subtotal de R\$20,00 no checkout exibe total de R\$25,00 (taxa fixa de R\$5,00). |
-| CT05 | Definido | RF05, RN02, RNF02 | Teste funcional | Crédito, débito ou Pix são processados; em dinheiro, troco incoerente é recusado (ex.: total R\$25,00 e valor informado de R\$20,00). Dados completos de cartão não ficam gravados (CT23). |
-| CT06 | Definido | RF08, RN03 | Teste funcional | Às 21h a finalização é bloqueada e o horário de funcionamento é informado. Limites finos: CT17. |
-| CT07 | Definido | RF09 | Teste funcional | E-mail e senha válidos entram na conta; senha esquecida pode ser recuperada. |
-| CT08 | Definido | RF13, RF07 | Teste funcional | Ao salvar o status “Saiu para Entrega”, o cliente recebe notificação no celular. |
-| CT09 | Definido | RF14, RN04 | Teste funcional | Cupom válido aparece no valor final; cupom inválido mostra erro. A interação com o mínimo de R\$15,00 segue em aberto (seção 3.5.3). |
-| CT10 | Definido | RF15, RF06 | Teste funcional | Com status “Entregue”, o cliente avalia de 1 a 5 estrelas. |
-| CT11 | Definido | RNF01, RF03 | Teste não funcional | A validação de um CEP válido responde em menos de 2 segundos. |
-| CT12 | Definido | RNF03 | Teste não funcional | Em celular e em tablet o layout se ajusta sem cortes. |
-| CT13 | Definido | RNF05 | Teste não funcional | As funções principais operam em Android 8.0 e em iOS 13. |
-| CT14 | Definido | RNF07 | Teste não funcional | Com alto contraste e fonte aumentada, os textos seguem legíveis e sem sobreposição. |
-| CT15 | Definido | RN04, RF02, RF04 | Teste funcional | Subtotal de R\$14,99 (sem frete) bloqueia a finalização; R\$15,00 permite. |
-| CT16 | Definido | RN05, RF06 | Teste funcional | Com status “Em Preparação”, o cliente não cancela pelo app. |
-| CT17 | Definido | RN03, RF08 | Teste funcional | Às 05h59 e às 20h01 o pedido é bloqueado; às 06h00 é aceito. |
-| CT18 | Proposto | RF06, RF07, RN05 | Teste funcional | A tela do cliente exibe a sequência Recebido, Em Preparação, Saiu para Entrega e Entregue depois da atualização no painel. |
-| CT19 | Proposto | RF07, RF06, RF13 | Teste funcional | Funcionário logado lista os pedidos, altera o status e a mudança aparece para o cliente. |
-| CT20 | Proposto | RF10, RF09 | Teste funcional | Cliente logado, com pedidos já concluídos, vê em “Meus pedidos” data, itens e total. |
-| CT21 | Proposto | RF11, RF01 | Teste funcional | Desativar um produto tira-o do catálogo; reativar devolve-o ao catálogo. |
-| CT22 | Proposto | RF12 | Teste funcional | O botão de ajuda abre o WhatsApp no número da padaria, em Android e em iOS. |
-| CT23 | Proposto | RNF02, RF05 | Inspeção | Depois de pagamentos de teste, banco e logs não contêm dados completos de cartão (no máximo token ou últimos 4 dígitos). |
-| CT24 | Proposto | RNF04, RN03 | Teste não funcional | No horário comercial (06h às 20h), o uptime medido é de pelo menos 99,9%. |
-| CT25 | Proposto | RNF06 | Inspeção | A cada 24 horas existe backup novo e restaurável. |
-
-Critério de pronto de um incremento: os CT da fatia executados, com o requisito correspondente apto a sair de *Proposto* para *Verificado* na matriz quando o critério de aceite for atendido. Código de aplicação ainda não existe; este plano não executa os CT.
+Os casos manuais de frontend continuam pendentes de evidências. Cupom, avaliação, cobertura por CEP, pagamento real, notificação em tempo real e aplicativos móveis nativos são trabalho futuro.

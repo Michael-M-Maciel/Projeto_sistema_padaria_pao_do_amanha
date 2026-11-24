@@ -1,69 +1,82 @@
-# 🥖 Backend - Padaria Pão do Amanhã
+# Backend - Padaria Pão do Amanhã
 
-Este é o backend do sistema de delivery "Padaria Pão do Amanhã", desenvolvido para o projeto acadêmico de Análise e Desenvolvimento de Sistemas da UNIFG. A aplicação expõe uma API RESTful focada em regras de negócio estritas para gerir o catálogo de produtos e o fluxo completo de checkout.
+Backend da API REST do projeto acadêmico do curso de Ciência da Computação da UNIFG.
 
-## 🚀 Tecnologias Utilizadas
-- **Java 25** com **Spring Boot 4.1.2**
-- **Spring Data JPA** (Mapeamento Objeto-Relacional)
-- **H2 Database** (Base de dados em memória para testes)
-- **Maven** (Gestão de dependências e build)
+## Tecnologias
 
-## ⚙️ Como Executar o Projeto Localmente
+- Java 21
+- Spring Boot 4.1.2
+- Spring Security e JWT
+- Spring Data JPA
+- H2 em arquivo
+- Maven
 
-1. Certifique-se de que tem o Java instalado na sua máquina.
-2. Clone o repositório e navegue até à pasta `backend`.
-3. Inicie o servidor utilizando o *wrapper* do Maven:
-   ```bash
-   ./mvnw spring-boot:run
-   ```
-4. A API ficará disponível em `http://localhost:8080`.
-5. **Nota sobre os dados:** Por estar a utilizar o H2, a base de dados é volátil. Ela é recriada limpa a cada reinicialização, sendo populada automaticamente com os produtos padrão do catálogo via `CargaDadosConfig`.
+O banco padrão é persistente em `backend/data/paodoamanhadb`:
 
-## 📡 Endpoints da API
+```text
+jdbc:h2:file:./data/paodoamanhadb
+```
 
-A comunicação entre o Frontend e o Backend é feita exclusivamente via JSON.
+Os testes usam H2 em memória.
 
-### 1. Catálogo
-- **GET** `/api/catalogo`
-  - Retorna a lista de produtos disponíveis em stock.
+## Executar
 
-### 2. Pedidos
-- **POST** `/api/pedidos`
-  - Submete o carrinho de compras e gera o talão final, processando todos os cálculos e validações internamente.
-  - **Exemplo de Payload:**
-    ```json
-    {
-      "cepEntrega": "12345-678",
-      "logradouro": "Rua das Padarias",
-      "numero": "42",
-      "complemento": "Apt 1",
-      "pontoReferencia": "Perto da praça",
-      "formaPagamento": "DINHEIRO",
-      "trocoPara": 50.00,
-      "itens": [
-        {
-          "idProduto": 1,
-          "quantidade": 2
-        }
-      ]
-    }
-    ```
+No diretório `backend/`:
 
-- **PATCH** `/api/pedidos/{idPedido}/cancelar`
-  - Cancela um pedido do cliente.
-  - Retorna `204 No Content` caso o cancelamento seja processado com sucesso.
+```powershell
+$env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-21.0.9.10-hotspot"
+$env:JWT_SECRET = "segredo-local-com-pelo-menos-32-caracteres"
+$env:SEED_SENHA = "senha-de-desenvolvimento"
+.\mvnw.cmd spring-boot:run
+```
 
-## 🛡️ Regras de Negócio (RN) Blindadas no Backend
+A API fica em `http://localhost:8080`.
 
-A equipa de Frontend não necessita de realizar cálculos de carrinho ou validações de compra no lado do cliente. O Spring Boot garante a integridade do sistema através das seguintes regras:
+## Endpoints reais
 
-- **RN01:** Aplicação de uma taxa de entrega fixa de **R$ 5,00** em todos os pedidos.
-- **RN02:** Validação matemática de pagamento. Se for em `DINHEIRO`, o valor do troco submetido tem de ser obrigatoriamente superior ou igual ao valor total calculado.
-- **RN03:** Controlo de jornada. O sistema rejeita qualquer pedido efetuado fora do horário de funcionamento (06:00 às 20:00).
-- **RN04:** Subtotal mínimo. O somatório apenas dos itens (sem incluir a taxa de entrega) necessita de atingir pelo menos **R$ 15,00**.
-- **RN05:** Máquina de estados. O cliente só tem permissão para cancelar uma encomenda se o status interno desta ainda for estritamente `RECEBIDO`.
+| Método | Rota | Acesso | Função |
+| --- | --- | --- | --- |
+| POST | `/api/auth/login` | Público | Login e retorno do JWT |
+| POST | `/api/auth/cadastro` | Público | Cadastro de cliente |
+| POST | `/api/auth/recuperar-senha` | Público | Solicitar token de recuperação |
+| POST | `/api/auth/redefinir-senha` | Público | Redefinir senha com token |
+| GET | `/api/catalogo` | Público | Listar produtos disponíveis |
+| GET | `/api/catalogo/categoria/{categoria}` | Público | Listar por categoria |
+| POST | `/api/pedidos` | JWT, perfil CLIENTE | Criar pedido |
+| GET | `/api/pedidos` | JWT autenticado | Listar pedidos do usuário |
+| PATCH | `/api/pedidos/{idPedido}/cancelar` | JWT, perfil CLIENTE | Cancelar pedido próprio em RECEBIDO |
+| GET | `/api/usuarios/me` | JWT autenticado | Dados do usuário autenticado |
+| GET | `/api/gerente/dashboard` | JWT, perfil GERENTE | Indicadores |
+| GET | `/api/gerente/pedidos` | JWT, perfil GERENTE | Listar pedidos |
+| PATCH | `/api/gerente/pedidos/{idPedido}/status` | JWT, perfil GERENTE | Alterar status |
+| PATCH | `/api/gerente/produtos/{idProduto}/estoque` | JWT, perfil GERENTE | Alterar disponibilidade |
 
-## 🔜 Roadmap (Próximas Atualizações)
-- [ ] Migração do motor de base de dados H2 para **PostgreSQL**.
-- [ ] Implementação do Swagger/OpenAPI para documentação interativa das rotas.
-- [ ] Automação de notificações de recibos de compra diretamente no WhatsApp dos clientes, utilizando integração com **n8n** e a API **WAHA**.
+## Exemplo de criação de pedido
+
+```json
+{
+  "cepEntrega": "50010-000",
+  "logradouro": "Rua das Flores",
+  "numero": "123",
+  "complemento": "",
+  "pontoReferencia": "Próximo à praça",
+  "formaPagamento": "DINHEIRO",
+  "trocoPara": 30.00,
+  "itens": [
+    { "idProduto": 1, "quantidade": 2 }
+  ]
+}
+```
+
+## Regras implementadas
+
+- Senhas armazenadas como hash BCrypt.
+- JWT com perfil do usuário.
+- Total = subtotal dos itens + taxa fixa de R$ 5,00.
+- Subtotal mínimo de R$ 15,00.
+- Dinheiro exige troco maior ou igual ao total.
+- Pedidos permitidos entre 06h e 20h no fuso `America/Recife`.
+- Cancelamento pelo cliente somente no status `RECEBIDO` e pelo dono.
+- Recuperação por token aleatório de 32 bytes, validade de 30 minutos e uso único.
+- Área de cobertura por CEP não é validada.
+- Não há gateway de pagamento real.

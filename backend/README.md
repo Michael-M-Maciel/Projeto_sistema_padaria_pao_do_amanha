@@ -1,11 +1,11 @@
 # 🥖 Backend - Padaria Pão do Amanhã
 
-Este é o backend do sistema de delivery "Padaria Pão do Amanhã", desenvolvido para o projeto acadêmico de Análise e Desenvolvimento de Sistemas da UNIFG. A aplicação expõe uma API RESTful focada em regras de negócio estritas para gerenciar o catálogo de produtos e o fluxo completo de checkout.
+Este é o backend do sistema de delivery "Padaria Pão do Amanhã", desenvolvido para o projeto acadêmico do curso de Ciência da Computação da UNIFG. A aplicação expõe uma API RESTful focada em regras de negócio para gerenciar catálogo, pedidos e dashboard.
 
 ## 🚀 Tecnologias Utilizadas
-- **Java 25** com **Spring Boot 4.1.2**
+- **Java 21** com **Spring Boot 4.1.2**
 - **Spring Data JPA** (Mapeamento Objeto-Relacional)
-- **H2 Database** (Banco de dados em memória para testes)
+- **H2 Database** (arquivo persistente em execução; memória nos testes)
 - **Maven** (Gestão de dependências e build)
 
 ## ⚙️ Como Executar o Projeto Localmente
@@ -15,7 +15,7 @@ Este é o backend do sistema de delivery "Padaria Pão do Amanhã", desenvolvido
 3. Inicie o servidor utilizando o *wrapper* do Maven:
    ./mvnw spring-boot:run
 4. A API ficará disponível em `http://localhost:8080`.
-5. **Nota sobre os dados:** Por estarmos utilizando o H2, o banco de dados é volátil. Ele é recriado limpo a cada reinicialização, sendo populado automaticamente com os produtos padrão do catálogo via `CargaDadosConfig`.
+5. **Nota sobre os dados:** a execução padrão usa H2 em arquivo, em `backend/data/paodoamanhadb`, para preservar os dados entre reinicializações. Os testes usam banco em memória.
    ## 📡 Endpoints da API
 
 A comunicação entre o Frontend e o Backend é feita exclusivamente via JSON.
