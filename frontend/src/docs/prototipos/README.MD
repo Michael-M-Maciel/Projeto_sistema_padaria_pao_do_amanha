@@ -30,5 +30,12 @@ A interface da **Padaria Pão do Amanhã** foi desenvolvida priorizando a identi
 * **Objetivo:** Permitir a revisão dos itens escolhidos e a validação prévia do pedido antes do fechamento.
 * **Componentes:**
   * Controle de quantidade de unidades (`+` e `-`) e botão de remoção.
-  * Resumo financeiro com cálculo de frete por CEP.
-  * **Regras de Negócio Validadas:** Bloqueio automático de pedidos fora do horário de funcionamento (06h às 22h) e verificação da área de cobertura de entrega.
+  * Resumo financeiro com subtotal, taxa fixa de R$ 5,00 e total.
+  * Horário implementado: 06h às 20h no fuso America/Recife.
+  * Subtotal mínimo de R$ 15,00 e troco obrigatório em dinheiro.
+
+## Itens fora do MVP
+
+- Cálculo de frete por CEP.
+- Verificação de área de cobertura.
+- Gateway de pagamento real.
