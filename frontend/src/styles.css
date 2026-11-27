@@ -1354,9 +1354,13 @@ a {
   .sacola-flutuante {
     display: flex;
   }
+
+  .main-inicio + .sacola-flutuante {
+    display: none;
+  }
 }
 
-@media (max-width: 390px) {
+@media (max-width: 350px) {
   .cardapio-grade {
     grid-template-columns: 1fr;
   }
