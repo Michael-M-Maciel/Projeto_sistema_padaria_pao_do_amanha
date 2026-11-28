@@ -1,12 +1,28 @@
 import { useEffect, useState } from "react";
 import { apiRequest, ApiError } from "../api";
 import { useAuth } from "../contexts/AuthContext";
-import type { DashboardGerente, Pedido, Produto } from "../types";
+import type { DashboardGerente, PedidoGerente, Produto } from "../types";
+
+const proximosStatus: Record<PedidoGerente["status"], PedidoGerente["status"][]> = {
+  RECEBIDO: ["EM_PREPARACAO", "CANCELADO"],
+  EM_PREPARACAO: ["SAIU_PARA_ENTREGA", "CANCELADO"],
+  SAIU_PARA_ENTREGA: ["ENTREGUE"],
+  ENTREGUE: [],
+  CANCELADO: []
+};
+
+const rotulosStatus: Record<PedidoGerente["status"], string> = {
+  RECEBIDO: "Recebido",
+  EM_PREPARACAO: "Em preparação",
+  SAIU_PARA_ENTREGA: "Saiu para entrega",
+  ENTREGUE: "Entregue",
+  CANCELADO: "Cancelado"
+};
 
 export function DashboardPage() {
   const { token } = useAuth();
   const [dashboard, setDashboard] = useState<DashboardGerente | null>(null);
-  const [pedidos, setPedidos] = useState<Pedido[]>([]);
+  const [pedidos, setPedidos] = useState<PedidoGerente[]>([]);
   const [produtos, setProdutos] = useState<Produto[]>([]);
   const [mensagem, setMensagem] = useState("");
 
@@ -14,7 +30,7 @@ export function DashboardPage() {
     if (!token) return;
     Promise.all([
       apiRequest<DashboardGerente>("/gerente/dashboard", {}, token),
-      apiRequest<Pedido[]>("/gerente/pedidos", {}, token),
+      apiRequest<PedidoGerente[]>("/gerente/pedidos", {}, token),
       apiRequest<Produto[]>("/catalogo")
     ]).then(([dadosDashboard, dadosPedidos, dadosProdutos]) => {
       setDashboard(dadosDashboard);
@@ -29,9 +45,10 @@ export function DashboardPage() {
     });
   }, [token]);
 
-  async function atualizarStatus(idPedido: number, status: Pedido["status"]) {
+  async function atualizarStatus(idPedido: number, status: PedidoGerente["status"]) {
+    setMensagem("");
     try {
-      const pedido = await apiRequest<Pedido>(
+      const pedido = await apiRequest<PedidoGerente>(
         `/gerente/pedidos/${idPedido}/status`,
         { method: "PATCH", body: JSON.stringify({ status }) },
         token || undefined
@@ -86,17 +103,25 @@ export function DashboardPage() {
             <div>
               <strong>Pedido #{pedido.idPedido}</strong>
               <span>{pedido.status.replace(/_/g, " ")}</span>
+              <span>Cliente: {pedido.nomeCliente}</span>
+              <a
+                href={`https://wa.me/${pedido.numeroCliente.replace(/\D/g, "")}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp: {pedido.numeroCliente}
+              </a>
             </div>
             <label>Status
               <select
                 value={pedido.status}
-                onChange={(evento) => atualizarStatus(pedido.idPedido, evento.target.value as Pedido["status"])}
+                onChange={(evento) =>
+                  atualizarStatus(pedido.idPedido, evento.target.value as PedidoGerente["status"])
+                }
               >
-                <option value="RECEBIDO">Recebido</option>
-                <option value="EM_PREPARACAO">Em preparação</option>
-                <option value="SAIU_PARA_ENTREGA">Saiu para entrega</option>
-                <option value="ENTREGUE">Entregue</option>
-                <option value="CANCELADO">Cancelado</option>
+                {[pedido.status, ...proximosStatus[pedido.status]].map((status) => (
+                  <option value={status} key={status}>{rotulosStatus[status]}</option>
+                ))}
               </select>
             </label>
           </article>

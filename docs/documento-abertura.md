@@ -5,7 +5,7 @@
 - **Projeto:** Padaria Pão do Amanhã — Sistema de Delivery Integrado
 - **Curso:** Ciência da Computação — UNIFG
 - **Disciplina:** Modelos, Métodos e Técnicas da Engenharia de Software
-- **Equipe:** Michael Maciel, Erick, Giuseppe e Luana
+- **Equipe:** Michael Maciel, Erick Patrick, Giuseppe, Luana e Luiz Gustavo Guedes de Oliveira (Luís)
 - **Método:** Modelo Incremental, executado em ciclos curtos de Scrum
 
 ## Problema

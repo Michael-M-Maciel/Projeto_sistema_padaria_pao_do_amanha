@@ -1,6 +1,8 @@
 # Protótipos e telas
 
-As imagens em `frontend/src/docs/prototipos/` são referências visuais. Ainda não são mockups navegáveis no Figma ou no Penpot. As telas abaixo existem no frontend React atual.
+As imagens em `frontend/src/docs/prototipos/` são referências visuais, não mockups navegáveis no Figma ou no Penpot. As telas abaixo existem no frontend React atual. As regras do sistema implementado são a referência para corrigir divergências dos conceitos.
+
+**Divergência do conceito de carrinho:** a imagem do carrinho apresenta “Calcular Frete (CEP)” e entrega até 22h. O sistema implementado não calcula frete por CEP: aplica taxa fixa de R$ 5,00 (RN01) e aceita pedidos das 06h às 20h no fuso `America/Recife` (RN03). Portanto, vale a regra do sistema; a imagem precisa ser atualizada no mockup futuro.
 
 ## Login
 
@@ -8,6 +10,7 @@ As imagens em `frontend/src/docs/prototipos/` são referências visuais. Ainda n
 - **Página real:** `frontend/src/pages/AuthPages.tsx`.
 - **Componentes:** formulário de e-mail e senha, mensagens de erro, cadastro e recuperação.
 - **Regras:** login válido guarda o JWT no localStorage; 401 mostra erro.
+- **Protótipo visual:** pendente.
 - **Mockup:** precisa ser desenhado no Figma/Penpot com estados válido, inválido e carregando.
 
 ## Cadastro
@@ -16,6 +19,7 @@ As imagens em `frontend/src/docs/prototipos/` são referências visuais. Ainda n
 - **Página real:** `frontend/src/pages/AuthPages.tsx`.
 - **Componentes:** nome, e-mail, WhatsApp e senha.
 - **Regras:** e-mail e número duplicados devem mostrar conflitos; senha mínima de 8 caracteres.
+- **Protótipo visual:** pendente.
 - **Mockup:** precisa de estados vazio, preenchido, conflito 409 e sucesso.
 
 ## Dashboard do gerente
@@ -24,6 +28,7 @@ As imagens em `frontend/src/docs/prototipos/` são referências visuais. Ainda n
 - **Página real:** `frontend/src/pages/DashboardPage.tsx`.
 - **Componentes:** contadores, pedidos, status e estoque rápido.
 - **Regras:** somente perfil GERENTE acessa; cliente recebe tela de acesso negado.
+- **Protótipo visual:** pendente.
 - **Mockup:** precisa mostrar estados carregando, autorizado e acesso negado.
 
 ## Funcionalidade principal: cardápio, carrinho e checkout
@@ -32,7 +37,8 @@ As imagens em `frontend/src/docs/prototipos/` são referências visuais. Ainda n
 - **Páginas reais:** `CatalogPage.tsx` e `CartPage.tsx`.
 - **Componentes:** hero de catálogo, busca, chips sticky, cards, carrinho persistido, endereço, pagamento e resumo.
 - **Regras:** taxa R$ 5, mínimo R$ 15, troco em dinheiro e horário 06h–20h no backend.
-- **Mockups:** cardápio desktop, cardápio mobile, carrinho vazio, carrinho preenchido e checkout.
+- **Protótipo visual:** há conceitos de início, cardápio e carrinho nas imagens versionadas; não há mockup navegável nem fluxo de checkout completo.
+- **Mockups pendentes:** cardápio desktop/mobile, carrinho vazio/preenchido e checkout. Corrigir no conceito do carrinho o frete por CEP e horário até 22h; o sistema implementado (taxa fixa de R$ 5,00 e horário 06h–20h) é a referência.
 
 ## Perfil
 
@@ -40,4 +46,5 @@ As imagens em `frontend/src/docs/prototipos/` são referências visuais. Ainda n
 - **Página real:** `ProfilePage.tsx`.
 - **Componentes:** dados do usuário, lista de pedidos, estado vazio e botão de cancelamento.
 - **Regras:** rota protegida; cancelamento só aparece em RECEBIDO.
+- **Protótipo visual:** pendente.
 - **Mockup:** precisa mostrar perfil carregando, sem pedidos e pedido cancelável.

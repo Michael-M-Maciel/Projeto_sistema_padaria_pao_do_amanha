@@ -30,6 +30,11 @@ public class GerenteExceptionHandler {
         return erro(HttpStatus.NOT_FOUND, e.getMessage());
     }
 
+    @ExceptionHandler(IllegalStateException.class)
+    public ResponseEntity<ErroDTO> transicaoInvalida(IllegalStateException e) {
+        return erro(HttpStatus.CONFLICT, e.getMessage());
+    }
+
     private ResponseEntity<ErroDTO> erro(HttpStatus status, String mensagem) {
         return ResponseEntity.status(status).body(new ErroDTO(status.value(), mensagem));
     }

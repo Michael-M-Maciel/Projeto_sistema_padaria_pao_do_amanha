@@ -26,7 +26,7 @@ Não coloque senha ou segredo no `.env` do frontend.
 MATÉRIA :**Modelos, métodos e técnicas da engenharia de software\
 Professores: Diogenes Matias e Carlos Lopez**
 
-**AUTORES:** Michael Maciel , Erick, Giuseppe, Luana
+**AUTORES:** Michael Maciel, Erick Patrick, Giuseppe, Luana e Luiz Gustavo Guedes de Oliveira (Luís)
 
 **DATA:** Novembro/2026
 
@@ -237,7 +237,7 @@ Registrar no backlog como futuro, sem CT e sem número de requisito:
 
 ## 🛠️ 4. MODELAGEM DO SISTEMA
 
-Os arquivos-fonte do UML estão em [docs/diagramas/](docs/diagramas/) e são referenciados no índice local [docs/diagramas/LEIA-ME.md](docs/diagramas/LEIA-ME.md). As imagens externas abaixo são registros anteriores e serão substituídas pelas exportações PNG locais quando o grupo executá-las.
+Os arquivos-fonte de modelagem estão em [docs/diagramas/](docs/diagramas/) e são referenciados no índice local [docs/diagramas/LEIA-ME.md](docs/diagramas/LEIA-ME.md), incluindo o [DER](docs/diagramas/der.puml) e o [diagrama de arquitetura](docs/diagramas/arquitetura.puml). As imagens externas abaixo são registros anteriores; os fontes PlantUML podem ser exportados localmente conforme o índice.
 
 ### 4.1. Diagrama de Casos de Uso (UML)
 
@@ -270,18 +270,20 @@ Os arquivos-fonte do UML estão em [docs/diagramas/](docs/diagramas/) e são ref
 
 ## 🎨 5. ARQUITETURA E PROJETO DE INTERFACE
 
-A aplicação React já está criada em [`frontend/`](frontend/), com páginas para início, catálogo, carrinho, login, cadastro, recuperação, redefinição de senha, perfil e dashboard. A identidade visual usa tema escuro, dourado e cardápio claro.
+A aplicação React está em [`frontend/`](frontend/), com páginas para início, catálogo, carrinho, login, cadastro, recuperação, redefinição de senha, perfil e dashboard. A identidade visual usa tema escuro, dourado e cardápio claro.
 
-1. **Início** — hero com vídeo, chamada para o cardápio e história da padaria.
+1. **Início** — abertura cinematográfica com o vídeo [`padaria03.mp4`](frontend/public/assets/video/padaria03.mp4), chamada para o cardápio e história da padaria. O vídeo toca até o fim e não reinicia ao navegar entre as rotas; recarregar a página inicia a animação novamente. Hotspots de produtos disponíveis usam os dados de `GET /api/catalogo` e abrem uma visualização interativa 3D. A opção de adicionar nessa visualização usa o carrinho existente.
 2. **Catálogo** — produtos vindos de `GET /api/catalogo`, busca, categorias, carrinho persistido e responsividade.
 3. **Carrinho e checkout** — revisão, endereço, pagamento, subtotal, taxa fixa e envio de `POST /api/pedidos`.
 4. **Acompanhamento** — perfil autenticado consulta `GET /api/pedidos` e pode cancelar pedidos em `RECEBIDO`.
 5. **Gerente** — dashboard, pedidos e estoque em rotas protegidas por perfil.
 
+Os hotspots da abertura são limitados aos produtos disponíveis que possuem imagem local mapeada; os demais produtos continuam acessíveis pelo catálogo completo. A integração visual não substitui autenticação, carrinho ou checkout por dados simulados.
+
 A documentação visual detalhada está em [docs/prototipos.md](docs/prototipos.md). Os arquivos atuais em `frontend/src/docs/prototipos/` são imagens de referência, não mockups navegáveis.
 
 ## 🧪 6. PLANO DE TESTES E VALIDAÇÃO
 
-O plano atualizado está em [docs/plano-testes.md](docs/plano-testes.md). A suíte automatizada executada em JDK 21 possui 50 testes, com 0 falhas e 0 erros conforme `backend/target/surefire-reports/`.
+O plano atualizado está em [docs/plano-testes.md](docs/plano-testes.md). A suíte automatizada executada em JDK 21 possui 81 testes, com 0 falhas e 0 erros conforme `backend/target/surefire-reports/`.
 
 Os casos manuais de frontend continuam pendentes de evidências. Cupom, avaliação, cobertura por CEP, pagamento real, notificação em tempo real e aplicativos móveis nativos são trabalho futuro.

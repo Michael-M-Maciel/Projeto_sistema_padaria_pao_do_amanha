@@ -19,7 +19,7 @@ padaria-pao-do-amanha/
 │       │   ├── repository/
 │       │   ├── security/
 │       │   └── service/
-│       └── test/java/           # 50 testes automatizados
+│       └── test/java/           # 81 testes automatizados
 ├── frontend/
 │   ├── package.json
 │   ├── vite.config.ts

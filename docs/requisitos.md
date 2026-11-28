@@ -12,7 +12,7 @@ Esta tabela usa o código atual como fonte da verdade.
 | RF04 | Calcular subtotal, taxa de entrega e total. | Implementado | `backend/src/main/java/com/paodoamanha/jar/service/PedidoService.java`; `frontend/src/pages/CartPage.tsx` |
 | RF05 | Selecionar Pix, crédito, débito ou dinheiro e validar troco. | Parcial | `FormaPagamento.java` aceita quatro formas; `PedidoService.java` valida troco, mas não há gateway. |
 | RF06 | Exibir status do pedido ao cliente. | Parcial | `Pedido.java`, `StatusPedido.java` e `ProfilePage.tsx`; não há atualização em tempo real por WebSocket/push. |
-| RF07 | Painel administrativo de pedidos. | Parcial | `GerenteController.java` lista pedidos e altera status; o React possui dashboard, mas não há perfis separados de funcionário/entregador. |
+| RF07 | Painel do gerente lista pedidos com nome e WhatsApp do cliente e permite atualizar status somente por transições válidas, além de consultar indicadores. | Parcial | `GerenteController.java`, `GerenteService.java`, `StatusPedido.java` e `frontend/src/pages/DashboardPage.tsx`; não há perfis/rotas separados para funcionário e entregador. |
 | RF08 | Bloquear pedidos fora do horário comercial. | Implementado | `ValidacaoHorarioService.java`; `HorarioConfig.java` usa `America/Recife`. |
 | RF09 | Login, cadastro e recuperação de senha. | Implementado | `AuthController.java`, `CadastroController.java`, `RecuperacaoSenhaController.java`; páginas React em `AuthPages.tsx`. |
 | RF10 | Consultar histórico de pedidos anteriores. | Implementado | `PedidoController.java`; `ProfilePage.tsx`. |

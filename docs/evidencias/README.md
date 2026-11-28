@@ -1,12 +1,9 @@
 # Evidências de testes
 
-Os arquivos abaixo devem conter prints da execução manual. Os nomes são padronizados pelos casos `CT` do plano de testes.
+Os arquivos abaixo são evidências visuais pendentes dos casos manuais. CT08, CT09 e CT10 são automatizados e têm como evidência os testes indicados em `docs/plano-testes.md`; não há prints desses casos.
 
 | CT | Nome esperado do arquivo | Conteúdo |
 | --- | --- | --- |
-| CT08 | `CT08-pedido-minimo.png` | Pedido abaixo de R$ 15 sendo recusado |
-| CT09 | `CT09-pedido-fora-horario.png` | Pedido fora das 06h–20h sendo recusado |
-| CT10 | `CT10-troco-menor.png` | Troco menor que o total sendo recusado |
 | CT14 | `CT14-perfil.png` | Dados e pedidos do usuário autenticado |
 | CT15 | `CT15-dashboard-cliente-negado.png` | Cliente recebendo 403 no dashboard |
 | CT17 | `CT17-gerente-status.png` | Gerente alterando status de pedido |

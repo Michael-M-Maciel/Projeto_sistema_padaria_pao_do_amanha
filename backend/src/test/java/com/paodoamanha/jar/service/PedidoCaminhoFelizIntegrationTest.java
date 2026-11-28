@@ -2,6 +2,7 @@ package com.paodoamanha.jar.service;
 
 import com.paodoamanha.jar.dto.CriarPedidoDTO;
 import com.paodoamanha.jar.dto.ItemPedidoDTO;
+import com.paodoamanha.jar.dto.PedidoResponseDTO;
 import com.paodoamanha.jar.model.Pedido;
 import com.paodoamanha.jar.model.Produto;
 import com.paodoamanha.jar.model.Usuario;
@@ -90,8 +91,8 @@ class PedidoCaminhoFelizIntegrationTest {
                 null,
                 List.of(new ItemPedidoDTO(produto.getIdProduto(), 2)));
 
-        Pedido salvo = pedidoService.processarNovoPedido(dto);
-        Pedido recarregado = pedidoRepository.findById(salvo.getIdPedido()).orElseThrow();
+        PedidoResponseDTO salvo = pedidoService.processarNovoPedido(dto);
+        Pedido recarregado = pedidoRepository.findById(salvo.idPedido()).orElseThrow();
 
         assertThat(recarregado.getUsuario().getIdUsuario()).isEqualTo(usuario.getIdUsuario());
         assertThat(recarregado.getValorTotal()).isEqualByComparingTo("25.00");

@@ -12,7 +12,7 @@ Status baseado no código atual, não em intenção futura.
 | US06 | Como cliente, quero consultar meus pedidos. | Alta | Sprint 2 | Implementada |
 | US07 | Como cliente, quero cancelar um pedido próprio enquanto está em RECEBIDO. | Alta | Sprint 2 | Implementada |
 | US08 | Como gerente, quero consultar indicadores. | Alta | Sprint 3 | Implementada |
-| US09 | Como gerente, quero alterar status e disponibilidade dos produtos. | Alta | Sprint 3 | Implementada |
+| US09 | Como gerente, quero ver o nome e WhatsApp do cliente e alterar status somente para uma transição permitida, além de atualizar a disponibilidade dos produtos. | Alta | Sprint 3 | Implementada |
 | US10 | Como usuário autenticado, quero consultar meus dados em meu perfil. | Média | Sprint 2 | Implementada |
 | US11 | Como equipe, queremos separar os papéis de funcionário e entregador. | Média | Trabalho futuro | Fora do MVP |
 | US12 | Como cliente, quero ser informado em tempo real sobre mudanças de status. | Média | Trabalho futuro | Fora do MVP |
