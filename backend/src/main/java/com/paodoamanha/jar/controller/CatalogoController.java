@@ -1,5 +1,6 @@
 package com.paodoamanha.jar.controller;
 
+import com.paodoamanha.jar.dto.ProdutoResponseDTO;
 import com.paodoamanha.jar.model.Produto;
 import com.paodoamanha.jar.repository.ProdutoRepository;
 import org.springframework.http.ResponseEntity;
@@ -20,15 +21,18 @@ public class CatalogoController {
 
     // RF01 / CT01: Retorna apenas produtos com estoque ativo
     @GetMapping
-    public ResponseEntity<List<Produto>> listarProdutosAtivos() {
-        List<Produto> produtos = produtoRepository.findByDisponivelEstoqueTrue();
+    public ResponseEntity<List<ProdutoResponseDTO>> listarProdutosAtivos() {
+        List<ProdutoResponseDTO> produtos = produtoRepository.findByDisponivelEstoqueTrue()
+                .stream().map(ProdutoResponseDTO::de).toList();
         return ResponseEntity.ok(produtos);
     }
 
     // Listar por categoria específica
     @GetMapping("/categoria/{categoria}")
-    public ResponseEntity<List<Produto>> listarPorCategoria(@PathVariable String categoria) {
-        List<Produto> produtos = produtoRepository.findByCategoriaAndDisponivelEstoqueTrue(categoria);
+    public ResponseEntity<List<ProdutoResponseDTO>> listarPorCategoria(@PathVariable String categoria) {
+        List<ProdutoResponseDTO> produtos = produtoRepository
+                .findByCategoriaAndDisponivelEstoqueTrue(categoria)
+                .stream().map(ProdutoResponseDTO::de).toList();
         return ResponseEntity.ok(produtos);
     }
 }

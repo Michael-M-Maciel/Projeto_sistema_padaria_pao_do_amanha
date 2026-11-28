@@ -3,8 +3,8 @@ package com.paodoamanha.jar.controller;
 import com.paodoamanha.jar.dto.AtualizarEstoqueDTO;
 import com.paodoamanha.jar.dto.AtualizarStatusPedidoDTO;
 import com.paodoamanha.jar.dto.DashboardGerenteDTO;
-import com.paodoamanha.jar.model.Pedido;
-import com.paodoamanha.jar.model.Produto;
+import com.paodoamanha.jar.dto.PedidoGerenteDTO;
+import com.paodoamanha.jar.dto.ProdutoResponseDTO;
 import com.paodoamanha.jar.service.GerenteService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -29,19 +29,19 @@ public class GerenteController {
     }
 
     @GetMapping("/pedidos")
-    public ResponseEntity<List<Pedido>> listarPedidos() {
+    public ResponseEntity<List<PedidoGerenteDTO>> listarPedidos() {
         return ResponseEntity.ok(gerenteService.listarPedidos());
     }
 
     @PatchMapping("/pedidos/{idPedido}/status")
-    public ResponseEntity<Pedido> atualizarStatus(@PathVariable Long idPedido,
-                                                   @Valid @RequestBody AtualizarStatusPedidoDTO dto) {
+    public ResponseEntity<PedidoGerenteDTO> atualizarStatus(@PathVariable Long idPedido,
+                                                            @Valid @RequestBody AtualizarStatusPedidoDTO dto) {
         return ResponseEntity.ok(gerenteService.atualizarStatus(idPedido, dto));
     }
 
     @PatchMapping("/produtos/{idProduto}/estoque")
-    public ResponseEntity<Produto> atualizarEstoque(@PathVariable Long idProduto,
-                                                    @Valid @RequestBody AtualizarEstoqueDTO dto) {
+    public ResponseEntity<ProdutoResponseDTO> atualizarEstoque(@PathVariable Long idProduto,
+                                                               @Valid @RequestBody AtualizarEstoqueDTO dto) {
         return ResponseEntity.ok(gerenteService.atualizarEstoque(idProduto, dto));
     }
 }

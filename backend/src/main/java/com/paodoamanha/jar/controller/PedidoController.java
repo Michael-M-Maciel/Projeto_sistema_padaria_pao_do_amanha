@@ -1,7 +1,7 @@
 package com.paodoamanha.jar.controller;
 
 import com.paodoamanha.jar.dto.CriarPedidoDTO;
-import com.paodoamanha.jar.model.Pedido;
+import com.paodoamanha.jar.dto.PedidoResponseDTO;
 import com.paodoamanha.jar.service.PedidoService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -23,13 +23,13 @@ public class PedidoController {
 
     // Recebe o DTO do Frontend, delega a validação ao Service e retorna 201 (Created)
     @PostMapping
-    public ResponseEntity<Pedido> criarPedido(@Valid @RequestBody CriarPedidoDTO dto) {
-        Pedido novoPedido = pedidoService.processarNovoPedido(dto);
+    public ResponseEntity<PedidoResponseDTO> criarPedido(@Valid @RequestBody CriarPedidoDTO dto) {
+        PedidoResponseDTO novoPedido = pedidoService.processarNovoPedido(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(novoPedido);
     }
 
     @GetMapping
-    public ResponseEntity<List<Pedido>> listarMeusPedidos() {
+    public ResponseEntity<List<PedidoResponseDTO>> listarMeusPedidos() {
         return ResponseEntity.ok(pedidoService.listarPedidosDoUsuario());
     }
 
