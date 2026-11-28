@@ -4,13 +4,15 @@ Os arquivos-fonte estão neste diretório em `.puml`.
 
 | Fonte | Finalidade |
 | --- | --- |
-| `classes.puml` | Classes, atributos, métodos e relacionamentos reais |
-| `der.puml` | Entidades persistidas e relações conforme os modelos JPA |
-| `casos-de-uso.puml` | Cliente, gerente e perfis declarados sem uso definido |
-| `atividade-pedido.puml` | Fluxo de validação e criação do pedido |
-| `sequencia-pedido.puml` | Interação frontend, controller, services e banco |
-| `sequencia-recuperacao.puml` | Solicitação e redefinição segura da senha |
-| `arquitetura.puml` | Visão de alto nível do frontend, API, persistência e integração opcional |
+| `classes.puml` | Entidades, transições de status e DTOs de resposta |
+| `der.puml` | Tabelas e relações conforme os modelos JPA, incluindo tokens de recuperação |
+| `casos-de-uso.puml` | Visitante, cliente e gerente; perfis funcionário/entregador sem rotas próprias |
+| `atividade-pedido.puml` | Segurança, validação e criação do pedido |
+| `sequencia-pedido.puml` | Integração frontend/API, agrupamento de itens, DTO e webhook opcional |
+| `sequencia-recuperacao.puml` | Solicitação e redefinição de senha com token de uso único |
+| `arquitetura.puml` | Frontend, API, H2 e webhook opcional limitado aos eventos implementados |
+
+Os fontes PlantUML são os diagramas atuais. Não há exportações PNG locais confirmadas; imagens hospedadas externamente no README são registros anteriores, não substituem estes fontes.
 
 ## Exportar PNG
 

@@ -1,24 +1,70 @@
 # 🍞 Padaria Pão do Amanhã - Sistema de Delivery Integrado
 
-## Frontend React
+## Resumo do MVP
 
-O frontend está em [`frontend/`](frontend/) e utiliza React, TypeScript e Vite.
+O sistema oferece catálogo público, carrinho local, cadastro/login, recuperação de senha, criação e histórico de pedidos, perfil do cliente e painel do gerente para pedidos, indicadores e disponibilidade de produtos. O backend aplica as regras de valor mínimo, taxa fixa, troco, horário e cancelamento. O painel é exclusivo do perfil `GERENTE`; `FUNCIONARIO` e `ENTREGADOR` ainda não têm telas ou rotas próprias.
 
-```bash
+### Tecnologias
+
+- Backend: Java 21, Spring Boot 4.1.2, Spring Security, JWT, Spring Data JPA e H2.
+- Frontend: React 18, TypeScript, Vite e React Router.
+- Testes backend: JUnit 5, Spring Boot Test e H2 em memória.
+
+### Execução local no Windows
+
+Requisitos: JDK 21, Node.js e npm.
+
+#### Backend
+
+No PowerShell, na raiz do repositório:
+
+```powershell
+cd backend
+$env:JWT_SECRET = "<defina-um-segredo-local-com-pelo-menos-32-caracteres>"
+# Opcional: cria contas de demonstração com esta senha.
+$env:SEED_SENHA = "<senha-local-de-desenvolvimento>"
+.\mvnw.cmd spring-boot:run
+```
+
+`JWT_SECRET` é obrigatório. `SEED_SENHA` é opcional. `N8N_WEBHOOK_URL` também é opcional e habilita o webhook de novo pedido e de recuperação de senha; não envia notificações de mudança de status. Não versione segredos nem os coloque no frontend.
+
+O backend inicia em `http://localhost:8080`. O H2 persiste em `backend/data/paodoamanhadb`; os testes usam banco em memória. A configuração não ativa PostgreSQL.
+
+#### Frontend
+
+Em outro terminal, na raiz do repositório:
+
+```powershell
 cd frontend
 npm install
 npm run dev
 ```
 
-Abra `http://localhost:5173`. O servidor de desenvolvimento encaminha `/api` para `http://localhost:8080`.
+Abra `http://localhost:5173`. O proxy do Vite encaminha `/api` para `http://localhost:8080`. Para outra API, ajuste `VITE_API_URL` conforme `frontend/.env.example`; não coloque senhas ou segredos no frontend.
 
-```bash
+```powershell
 npm run build
 npm run preview
 ```
 
-Para outro endereço da API, copie `frontend/.env.example` para `frontend/.env` e ajuste `VITE_API_URL`.
-Não coloque senha ou segredo no `.env` do frontend.
+#### Testes
+
+```powershell
+cd backend
+.\mvnw.cmd test
+```
+
+No frontend, `npm run build` executa a verificação de TypeScript e o build de produção; não há script de testes automatizados de interface no `package.json`.
+
+### Limitações atuais
+
+- O CEP é validado por formato, sem consulta de cobertura.
+- Formas de pagamento são registradas, mas não há gateway financeiro.
+- O status é atualizado no histórico após nova consulta; não há tempo real.
+- Não há cupons, avaliações, backup automático nem telas para funcionário/entregador.
+- A integração de WhatsApp depende de `N8N_WEBHOOK_URL` e cobre apenas eventos descritos acima.
+
+Os endpoints, permissões e DTOs estão em [`backend/readme_do_backend.md`](backend/readme_do_backend.md). O plano e resultado de testes ficam em [`docs/plano-testes.md`](docs/plano-testes.md).
 
 **INSTITUIÇÃO DE ENSINO:** UNIFG
 
@@ -30,7 +76,7 @@ Professores: Diogenes Matias e Carlos Lopez**
 
 **DATA:** Novembro/2026
 
-**Metodologia oficial:** Modelo Incremental (seção 2). Os anexos em [`docs/`](docs/README.md) registram a elicitação do grupo. O cabeçalho interno da matriz e das entrevistas ainda diz “Modelo Incremental”; esse rótulo não foi adotado.
+**Metodologia oficial:** Modelo Incremental, com organização do backlog em ciclos de Scrum/Kanban. Os anexos de entrevistas são explicitamente simulados; não representam entrevistas nem gravações reais. A matriz de conformidade e a documentação atual estão em [`docs/`](docs/README.md).
 
 ## Documentos do grupo
 
@@ -44,19 +90,19 @@ Professores: Diogenes Matias e Carlos Lopez**
 
 ### 1.1. Visão Geral do Projeto
 
-O sistema "Padaria Pão do Amanhã" é uma solução digital composta por um sistema para clientes e um painel web administrativo para atendentes e entregadores. O foco é automatizar o recebimento de pedidos, o controle de estoque diário e o roteamento de entregas, substituindo processos manuais por um fluxo digital rastreável.
+O sistema "Padaria Pão do Amanhã" é um MVP web para consulta de catálogo, montagem e envio de pedidos, consulta do perfil/histórico e administração de pedidos e disponibilidade de produtos por um gerente. O sistema não implementa roteamento de entregas nem telas próprias para atendentes ou entregadores.
 
 ### 1.2. Objetivos
 
-* **Objetivo Geral:** Desenvolver e implantar um sistema de delivery que integre o consumidor final à linha de produção da padaria e à malha de entregadores.
+* **Objetivo Geral:** Desenvolver um MVP web que integre o cliente à operação básica de pedidos da padaria.
 
 * **Objetivos Específicos:**
 
-  * Garantir a precisão no controle de estoque para evitar venda de produtos esgotados.
+  * Permitir ao gerente ativar ou desativar produtos e impedir pedidos de produtos indisponíveis.
 
   * Reduzir o tempo de resposta no atendimento aos clientes.
 
-  * Aplicar validações de regras de negócio em tempo real (ex: cálculo de troco, restrição de CEP e horário de funcionamento).
+  * Aplicar as regras de valor mínimo, taxa, troco, horário e cancelamento no backend. A cobertura de entrega por CEP não é validada.
 
 ### 1.3. Justificativa
 
@@ -72,7 +118,7 @@ A elicitação (entrevistas e matriz em `docs/`) alimenta o backlog. Não há um
 
 ### 2.2. Gestão do backlog e dos incrementos
 
-A organização das tarefas utiliza um quadro Kanban, segmentado nos status: *Backlog, To Do, In Progress, Code Review* e *Done*. O desenvolvimento está dividido em quatro incrementos principais:
+A organização das tarefas utiliza um quadro Kanban, segmentado nos status: *Backlog, To Do, In Progress, Code Review* e *Done*. O escopo foi organizado em incrementos. O código atual implementa a base de autenticação, catálogo, pedidos e painel do gerente; o incremento de logística avançada permanece futuro:
 
 * **Incremento 1:** Autenticação e Catálogo de Produtos.
 
@@ -80,7 +126,7 @@ A organização das tarefas utiliza um quadro Kanban, segmentado nos status: *Ba
 
 * **Incremento 3:** Painel Administrativo e Gestão de Status de Pedido.
 
-* **Incremento 4:** Logística de Entrega, Notificações e Avaliações.
+* **Incremento 4 (futuro):** Logística de Entrega, notificações de mudança de status e avaliações.
 
 Os casos de teste da seção 6 verificam a fatia correspondente antes de o item ir para *Done*. Itens candidatos da seção 3.5 ficam no *Backlog* até o grupo promovê-los; não entram como requisito numerado só porque apareceram na entrevista.
 
@@ -114,7 +160,7 @@ As entrevistas simuladas de 01/11/2026 usam outros nomes fictícios para os mesm
 
 * **RF06:** Exibir tela de status do pedido em tempo real (Recebido, Em Preparação, Saiu para Entrega, Entregue).
 
-* **RF07:** Painel administrativo web para gestão de pedidos.
+* **RF07:** Painel web do gerente para consultar pedidos, ver nome e WhatsApp do cliente e alterar status somente por transições permitidas. Funcionário e entregador não têm rotas próprias.
 
 * **RF08:** Bloquear pedidos fora do horário comercial estabelecido.
 
@@ -278,7 +324,7 @@ A aplicação React está em [`frontend/`](frontend/), com páginas para início
 4. **Acompanhamento** — perfil autenticado consulta `GET /api/pedidos` e pode cancelar pedidos em `RECEBIDO`.
 5. **Gerente** — dashboard, pedidos e estoque em rotas protegidas por perfil.
 
-Os hotspots da abertura são limitados aos produtos disponíveis que possuem imagem local mapeada; os demais produtos continuam acessíveis pelo catálogo completo. A integração visual não substitui autenticação, carrinho ou checkout por dados simulados.
+Os hotspots da abertura são limitados aos produtos disponíveis que possuem imagem local mapeada; os demais produtos continuam acessíveis pelo catálogo completo. O carrinho é local até o envio do pedido, que usa a API real. O WhatsApp é um canal de contato/webhook opcional, não um sistema de notificações de status.
 
 A documentação visual detalhada está em [docs/prototipos.md](docs/prototipos.md). Os arquivos atuais em `frontend/src/docs/prototipos/` são imagens de referência, não mockups navegáveis.
 

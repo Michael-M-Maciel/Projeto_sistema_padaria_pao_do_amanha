@@ -24,6 +24,7 @@ Controller -> Service: redefinir(dto)
 Service -> Tokens: buscar hash ainda não usado
 Service -> Service: verificar expiração e atualizar senha BCrypt
 Service -> Usuarios: salvar usuário
-Tokens --> Service: token marcado como usado
+Service -> Tokens: salvar token marcado como usado
+Tokens --> Service: token atualizado
 Controller --> Front: 204 No Content
 @enduml

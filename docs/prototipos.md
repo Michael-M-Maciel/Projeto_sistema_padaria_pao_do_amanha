@@ -2,6 +2,8 @@
 
 As imagens em `frontend/src/docs/prototipos/` são referências visuais, não mockups navegáveis no Figma ou no Penpot. As telas abaixo existem no frontend React atual. As regras do sistema implementado são a referência para corrigir divergências dos conceitos.
 
+Os três conceitos visuais estão em [`01_tela_inicial.jpeg`](../frontend/src/docs/prototipos/imagens/01_tela_inicial.jpeg), [`03_cardapio.jpeg`](../frontend/src/docs/prototipos/imagens/03_cardapio.jpeg) e [`04_carrinho.jpeg`](../frontend/src/docs/prototipos/imagens/04_carrinho.jpeg). Os nomes, produtos e valores ilustrados não são dados da API.
+
 **Divergência do conceito de carrinho:** a imagem do carrinho apresenta “Calcular Frete (CEP)” e entrega até 22h. O sistema implementado não calcula frete por CEP: aplica taxa fixa de R$ 5,00 (RN01) e aceita pedidos das 06h às 20h no fuso `America/Recife` (RN03). Portanto, vale a regra do sistema; a imagem precisa ser atualizada no mockup futuro.
 
 ## Login

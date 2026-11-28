@@ -1,16 +1,17 @@
 @startuml
 start
 :Cliente envia carrinho pelo React;
+:Spring Security valida JWT e perfil CLIENTE;
 :PedidoController recebe CriarPedidoDTO;
-:Validar autenticação do usuário;
 if (Horário está entre 06h e 20h\nAmerica/Recife?) then (não)
   :Retornar erro de loja fechada;
   stop
 else (sim)
 endif
 :Buscar usuário autenticado;
+:Agrupar IDs de produto repetidos\nsomando quantidades;
 :Buscar produtos informados;
-if (Todos os produtos existem\n e estão disponíveis?) then (não)
+if (Todos os produtos existem\ne têm estoque true?) then (não)
   :Retornar erro;
   stop
 else (sim)
@@ -33,6 +34,6 @@ else (não)
 endif
 :Salvar pedido e itens;
 :Enviar notificação opcional;
-:Retornar 201 Created;
+:Retornar 201 Created com PedidoResponseDTO;
 stop
 @enduml

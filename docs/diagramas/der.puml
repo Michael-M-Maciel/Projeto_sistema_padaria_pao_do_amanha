@@ -51,7 +51,22 @@ entity "itens_pedido" as itens {
   preco_unitario : DECIMAL(10,2)
 }
 
+entity "tokens_recuperacao" as tokens {
+  * id : BIGINT <<PK>>
+  --
+  token_hash : VARCHAR(64) <<UNIQUE>>
+  id_usuario : BIGINT <<FK>>
+  expira_em : TIMESTAMP
+  usado : BOOLEAN
+}
+
 usuarios ||--o{ pedidos
-pedidos ||--|{ itens
+usuarios ||--o{ tokens
+pedidos ||--o{ itens
 produtos ||--o{ itens
+
+note bottom of itens
+  A tabela permite zero itens; o endpoint valida
+  lista não vazia e subtotal mínimo antes de salvar.
+end note
 @enduml

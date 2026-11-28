@@ -28,12 +28,12 @@ O frontend roda em `http://localhost:5173` e o backend em `http://localhost:8080
 1. Clique em **Esqueci a senha**.
 2. Informe o e-mail.
 3. O backend responde sempre da mesma forma, mesmo que o e-mail não exista.
-4. Receba o token pelo canal configurado ou pelo ambiente de desenvolvimento.
+4. Receba o token pelo webhook/canal de WhatsApp configurado e funcional.
 5. Informe token e nova senha na tela de redefinição.
 
 [PRINT: recuperação de senha]
 
-O token expira em 30 minutos e só pode ser usado uma vez.
+O token expira em 30 minutos e só pode ser usado uma vez. Se o webhook não estiver configurado ou falhar, o sistema não disponibiliza o token pela API; nesse ambiente, a redefinição não pode ser concluída pelo fluxo público.
 
 ## Cardápio
 

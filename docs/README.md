@@ -1,6 +1,6 @@
 # Documentação — Padaria Pão do Amanhã
 
-Índice dos artefatos do grupo. A especificação e o método de desenvolvimento estão no [README da raiz](../README.md). O método oficial é o **Modelo Incremental**.
+Índice dos artefatos do grupo. A especificação e o método de desenvolvimento estão no [README da raiz](../README.md). O método oficial é o **Modelo Incremental**, organizado em ciclos de Scrum/Kanban.
 
 | Pasta | Arquivo | Conteúdo |
 | --- | --- | --- |
@@ -18,5 +18,7 @@
 | raiz de `docs/` | [relatorio-final.md](relatorio-final.md) | Relatório acadêmico |
 | raiz de `docs/` | [roteiro-video.md](roteiro-video.md) | Roteiro de até cinco minutos |
 | raiz de `docs/` | [roteiro-demo.md](roteiro-demo.md) | Execução da demonstração |
+| raiz de `docs/` | [matriz-conformidade-roteiro.md](matriz-conformidade-roteiro.md) | Auditoria do roteiro A3 contra o código e a documentação atual |
+| `backend/` | [readme_do_backend.md](../backend/readme_do_backend.md) | Execução, permissões, endpoints, DTOs e regras reais da API |
 
-Os anexos `.xlsx` e `.docx` precisam ser revisados manualmente: o rótulo antigo encontrado no cabeçalho deve ser substituído por “Modelo Incremental”. Os achados continuam entrando no backlog dos incrementos descritos na seção 2 do README.
+O XLSX mantém casos de teste propostos da matriz de requisitos inicial; seus IDs não são a numeração de execução do [plano de testes](plano-testes.md). As entrevistas no DOCX são simuladas e não são evidência de entrevistas ou gravações reais. Os formatos binários foram alinhados ao método incremental sem alterar as respostas ou os requisitos originais.

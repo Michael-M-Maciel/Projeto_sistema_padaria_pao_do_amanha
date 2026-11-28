@@ -20,6 +20,9 @@ Status baseado no código atual, não em intenção futura.
 | US14 | Como gerente, quero criar cupons de desconto. | Baixa | Trabalho futuro | Fora do MVP |
 | US15 | Como cliente, quero validar meu endereço por área de cobertura ou CEP. | Alta | Trabalho futuro | Fora do MVP |
 | US16 | Como cliente, quero pagar por um gateway real de cartão ou Pix. | Alta | Trabalho futuro | Fora do MVP |
+| US17 | Como cliente, quero abrir o contato da padaria pelo WhatsApp para tirar dúvidas. | Média | Trabalho futuro | Parcial: há atalho de contato; não há conversa integrada ao pedido. |
+
+Os IDs deste backlog foram reorganizados em relação ao PDF de referência. A correspondência entre as 19 histórias do PDF e os IDs/controles atuais está em [matriz-conformidade-roteiro.md](matriz-conformidade-roteiro.md); por exemplo, o US09 atual é a história do gerente, enquanto o cancelamento do PDF US09 corresponde ao US07 atual.
 
 ## Evidência principal
 

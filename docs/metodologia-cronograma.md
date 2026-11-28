@@ -54,6 +54,18 @@ O histórico real inclui os commits de validação, vínculo do usuário, cancel
 
 **Retrospectiva:** a necessidade de evidências visuais continua pendente; nesta revisão, as transições de status foram restringidas e o painel passou a receber os dados de contato do cliente.
 
+## Definição de Pronto (Definition of Done)
+
+Uma história pode ser considerada concluída quando:
+
+- o critério de aceitação correspondente está atendido;
+- as regras de negócio pertinentes são aplicadas no backend e as rotas exigem o perfil previsto;
+- os testes automatizados da funcionalidade passam e o frontend compila quando for afetado;
+- a documentação relacionada descreve o comportamento real;
+- quando o critério exigir validação visual, a execução manual e sua evidência são registradas antes de marcar o caso como aprovado.
+
+A suíte automatizada atual passou. As evidências visuais dos casos manuais de frontend continuam pendentes; portanto, esta condição não é declarada concluída para esses casos.
+
 ## Cronograma semanal do roteiro da disciplina
 
 As datas abaixo são as datas dos commits relacionados às atividades, não datas inferidas de reuniões ou cerimônias.
