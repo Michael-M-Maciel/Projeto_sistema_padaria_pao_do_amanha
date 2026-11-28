@@ -104,7 +104,11 @@ class PedidoAutorizacaoIntegrationTest {
                         .header("Authorization", "Bearer " + tokenDe(dono)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(1))
-                .andExpect(jsonPath("$[0].idPedido").value(pedido.getIdPedido()));
+                .andExpect(jsonPath("$[0].idPedido").value(pedido.getIdPedido()))
+                .andExpect(jsonPath("$[0].itens").isArray())
+                .andExpect(jsonPath("$[0].usuario").doesNotExist())
+                .andExpect(jsonPath("$[0].email").doesNotExist())
+                .andExpect(jsonPath("$[0].senhaHash").doesNotExist());
     }
 
     @Test

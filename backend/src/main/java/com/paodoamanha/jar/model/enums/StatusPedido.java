@@ -11,4 +11,17 @@ public enum StatusPedido {
     public boolean permiteCancelamentoCliente() {
         return this == RECEBIDO;
     }
+
+    public boolean podeMudarPara(StatusPedido novoStatus) {
+        if (novoStatus == null) {
+            return false;
+        }
+
+        return switch (this) {
+            case RECEBIDO -> novoStatus == EM_PREPARACAO || novoStatus == CANCELADO;
+            case EM_PREPARACAO -> novoStatus == SAIU_PARA_ENTREGA || novoStatus == CANCELADO;
+            case SAIU_PARA_ENTREGA -> novoStatus == ENTREGUE;
+            case ENTREGUE, CANCELADO -> false;
+        };
+    }
 }

@@ -41,7 +41,21 @@ export interface Pedido {
   itens: ItemPedido[];
 }
 
+export interface PedidoGerente extends Omit<Pedido, "itens"> {
+  nomeCliente: string;
+  numeroCliente: string;
+  itens: ItemPedidoGerente[];
+}
+
+export interface ItemPedidoGerente {
+  idProduto: number;
+  nomeProduto: string;
+  quantidade: number;
+  precoUnitario: number | string;
+}
+
 export interface ItemPedido {
+  idItem?: number;
   idItemPedido?: number;
   quantidade: number;
   precoUnitario?: number | string;

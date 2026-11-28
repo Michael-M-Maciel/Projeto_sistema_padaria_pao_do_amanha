@@ -1,19 +1,19 @@
 # Plano de testes
 
-A suíte automatizada executada em JDK 21 possui 50 testes em `backend/target/surefire-reports`, com 0 falhas e 0 erros.
+A suíte automatizada executada em JDK 21 possui 81 testes em `backend/target/surefire-reports`, com 0 falhas e 0 erros.
 
 | ID | Cenário | Resultado esperado | Resultado obtido | Status | Evidência |
 | --- | --- | --- | --- | --- | --- |
-| CT01 | Cadastro válido | Cliente criado com senha BCrypt | 50 testes da suíte aprovados; cobertura específica em `CadastroIntegrationTest` e `CadastroServiceTest` | Automatizado aprovado | `backend/target/surefire-reports/TEST-com.paodoamanha.jar.controller.CadastroIntegrationTest.xml` |
+| CT01 | Cadastro válido | Cliente criado com senha BCrypt | Cadastro persistido com senha BCrypt; suíte com 81 testes aprovada | Automatizado aprovado | `CadastroIntegrationTest`, `CadastroServiceTest` |
 | CT02 | E-mail duplicado | HTTP 409 | Teste aprovado | Automatizado aprovado | `CadastroIntegrationTest`, `CadastroServiceTest` |
 | CT03 | Número duplicado | HTTP 409 distinto de e-mail | Teste aprovado | Automatizado aprovado | `CadastroIntegrationTest`, `CadastroServiceTest` |
 | CT04 | Login válido | Retorna token JWT | Teste aprovado | Automatizado aprovado | `AuthIntegrationTest`, `AuthServiceTest`, `JwtServiceTest` |
 | CT05 | Login inválido | HTTP 401 | Teste aprovado | Automatizado aprovado | `AuthIntegrationTest` |
 | CT06 | Recuperação de senha | Resposta genérica, token com 30 minutos e uso único | Testes aprovados | Automatizado aprovado | `RecuperacaoSenhaServiceTest` |
 | CT07 | Pedido válido | Cria pedido vinculado ao usuário, taxa R$ 5 e total correto | Teste aprovado | Automatizado aprovado | `PedidoCaminhoFelizIntegrationTest` |
-| CT08 | Pedido abaixo de R$ 15 | HTTP 400 | PENDENTE | Manual pendente | [PRINT: pedido-minimo] |
-| CT09 | Pedido fora de 06h–20h no fuso Recife | HTTP 400 | PENDENTE | Manual pendente | [PRINT: pedido-fora-horario] |
-| CT10 | Dinheiro com troco menor que o total | HTTP 400 | PENDENTE | Manual pendente | [PRINT: troco-menor] |
+| CT08 | Pedido abaixo de R$ 15 | HTTP 400; subtotal de R$ 15,00 aceito sem somar taxa | HTTP 400 verificado no endpoint; subtotal mínimo aceito pelo serviço | Automatizado aprovado | `PedidoRegrasNegocioIntegrationTest.pedidoAbaixoDeQuinzeReaisRetorna400`, `pedidoComSubtotalDeQuinzeReaisEhAceitoSemSomarTaxaAoMinimo` |
+| CT09 | Pedido fora de 06h–20h no fuso Recife | HTTP 400; limites 06:00 e 20:00 aceitos | 05:59 e 20:01 recusados; 06:00 e 20:00 aceitos; relógio configurado em `America/Recife` | Automatizado aprovado | `PedidoRegrasNegocioIntegrationTest.pedidoAsCincoHorasECinquentaENoveRetorna400`, `pedidoAsSeisEhAceito`, `pedidoAsVinteHorasEhAceito`, `pedidoAsVinteHorasEUmMinutoEhRecusado`; `ValidacaoHorarioServiceTest` |
+| CT10 | Dinheiro com troco menor que o total | HTTP 400; troco nulo recusado e igual ao total aceito | HTTP 400 verificado; nulo recusado e valor igual ao total aceito | Automatizado aprovado | `PedidoRegrasNegocioIntegrationTest.dinheiroComTrocoMenorQueTotalRetorna400`, `dinheiroSemTrocoEhRecusado`, `dinheiroComTrocoIgualAoTotalEhAceito` |
 | CT11 | Cancelamento em RECEBIDO pelo dono | HTTP 204 e status CANCELADO | Teste aprovado | Automatizado aprovado | `PedidoAutorizacaoIntegrationTest` |
 | CT12 | Cancelamento por outro usuário | 403 ou 404 sem cancelar | Teste aprovado | Automatizado aprovado | `PedidoAutorizacaoIntegrationTest` |
 | CT13 | Pedido inexistente | 404 | Teste aprovado | Automatizado aprovado | `PedidoAutorizacaoIntegrationTest` |
@@ -40,12 +40,15 @@ A suíte automatizada executada em JDK 21 possui 50 testes em `backend/target/su
 | --- | ---: |
 | `AuthIntegrationTest` | 11 |
 | `CadastroIntegrationTest` | 10 |
-| `GerenteIntegrationTest` | 4 |
+| `GerenteIntegrationTest` | 15 |
 | `PedidoAutorizacaoIntegrationTest` | 5 |
 | `JarApplicationTests` | 1 |
 | `AuthServiceTest` | 5 |
 | `CadastroServiceTest` | 4 |
 | `JwtServiceTest` | 6 |
 | `PedidoCaminhoFelizIntegrationTest` | 1 |
+| `PedidoRegrasNegocioIntegrationTest` | 15 |
 | `RecuperacaoSenhaServiceTest` | 3 |
-| **Total** | **50** |
+| `ValidacaoHorarioServiceTest` | 4 |
+| `HorarioConfigTest` | 1 |
+| **Total** | **81** |

@@ -1,0 +1,24 @@
+@startuml
+title Arquitetura do sistema - Padaria Pão do Amanhã
+
+left to right direction
+skinparam componentStyle rectangle
+
+actor Cliente
+actor Gerente
+
+component "Frontend web\nReact 18 + TypeScript + Vite" as Frontend
+component "API REST\nSpring Boot 4.1.2 / Java 21" as API
+database "H2\npersistência em arquivo" as Banco
+cloud "Webhook n8n/WAHA\nopcional" as WhatsApp
+
+Cliente --> Frontend : navegação e pedidos
+Gerente --> Frontend : dashboard e estoque
+Frontend --> API : HTTP/JSON\n/api
+API --> Banco : JPA
+API ..> WhatsApp : notificações\nquando configurado
+
+note bottom of API
+  Autenticação JWT e regras de negócio
+end note
+@enduml

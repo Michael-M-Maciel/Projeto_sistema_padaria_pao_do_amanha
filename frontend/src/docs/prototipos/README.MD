@@ -12,6 +12,16 @@
 
 A interface da **Padaria Pão do Amanhã** foi desenvolvida priorizando a identidade visual rústica (tons de marrom café, terracota, creme e verde-oliva) e uma experiência de usuário (UX) focada em conversão rápida e storytelling emocional.
 
+As imagens são conceitos visuais, não protótipos navegáveis. O conceito do carrinho mostra “Calcular Frete (CEP)” e entrega até 22h; no sistema implementado, a taxa é fixa em R$ 5,00 (RN01) e o horário é das 06h às 20h em `America/Recife` (RN03). O sistema implementado é a referência para revisar o conceito.
+
+| Tela mínima | Situação do protótipo visual |
+| --- | --- |
+| Login | Pendente |
+| Cadastro | Pendente |
+| Dashboard | Pendente |
+| Funcionalidade principal (cardápio/carrinho/checkout) | Há conceitos de cardápio e carrinho; mockup navegável e checkout pendentes. |
+| Perfil | Pendente |
+
 ### 1. Tela Inicial (Home & Storytelling)
 * **Objetivo:** Despertar o apetite imediato através de imagens de produtos quentes e transmitir a tradição familiar do negócio.
 * **Componentes:** 

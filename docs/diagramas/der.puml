@@ -1,0 +1,57 @@
+@startuml
+title Diagrama Entidade-Relacionamento - Padaria Pão do Amanhã
+
+hide methods
+skinparam linetype ortho
+
+entity "usuarios" as usuarios {
+  * id_usuario : BIGINT <<PK>>
+  --
+  nome : VARCHAR(100)
+  email : VARCHAR(150) <<UNIQUE>>
+  numero : VARCHAR(150) <<UNIQUE>>
+  senha_hash : VARCHAR(100)
+  perfil : VARCHAR(20)
+  ativo : BOOLEAN
+}
+
+entity "produtos" as produtos {
+  * id_produto : BIGINT <<PK>>
+  --
+  nome : VARCHAR(100)
+  descricao : TEXT
+  preco : DECIMAL(10,2)
+  categoria : VARCHAR(50)
+  disponivel_estoque : BOOLEAN
+}
+
+entity "pedidos" as pedidos {
+  * id_pedido : BIGINT <<PK>>
+  --
+  id_usuario : BIGINT <<FK>>
+  data_hora : TIMESTAMP
+  status : VARCHAR(30)
+  forma_pagamento : VARCHAR(20)
+  taxa_entrega : DECIMAL(10,2)
+  valor_total : DECIMAL(10,2)
+  troco_para : DECIMAL(10,2)
+  cep_entrega : VARCHAR(9)
+  logradouro : VARCHAR(150)
+  numero : VARCHAR(20)
+  complemento : VARCHAR(100)
+  ponto_referencia : VARCHAR(150)
+}
+
+entity "itens_pedido" as itens {
+  * id_item : BIGINT <<PK>>
+  --
+  id_pedido : BIGINT <<FK>>
+  id_produto : BIGINT <<FK>>
+  quantidade : INTEGER
+  preco_unitario : DECIMAL(10,2)
+}
+
+usuarios ||--o{ pedidos
+pedidos ||--|{ itens
+produtos ||--o{ itens
+@enduml

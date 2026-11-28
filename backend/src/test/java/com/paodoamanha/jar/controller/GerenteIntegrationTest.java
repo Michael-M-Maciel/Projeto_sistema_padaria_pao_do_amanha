@@ -1,6 +1,7 @@
 package com.paodoamanha.jar.controller;
 
 import com.paodoamanha.jar.model.Pedido;
+import com.paodoamanha.jar.model.ItemPedido;
 import com.paodoamanha.jar.model.Produto;
 import com.paodoamanha.jar.model.Usuario;
 import com.paodoamanha.jar.model.enums.FormaPagamento;
@@ -12,6 +13,8 @@ import com.paodoamanha.jar.repository.UsuarioRepository;
 import com.paodoamanha.jar.service.JwtService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
@@ -81,6 +84,7 @@ class GerenteIntegrationTest {
         pedido.setCepEntrega("50000-000");
         pedido.setLogradouro("Rua de Teste");
         pedido.setNumero("10");
+        pedido.adicionarItem(new ItemPedido(pedido, produto, 1, produto.getPreco()));
         pedido = pedidoRepository.save(pedido);
     }
 
@@ -91,6 +95,51 @@ class GerenteIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.totalPedidos").value(1))
                 .andExpect(jsonPath("$.pedidosRecebidos").value(1));
+    }
+
+    @Test
+    void gerenteDashboardContaPedidosDeCadaStatus() throws Exception {
+        criarPedido(StatusPedido.EM_PREPARACAO);
+        criarPedido(StatusPedido.SAIU_PARA_ENTREGA);
+        criarPedido(StatusPedido.ENTREGUE);
+        criarPedido(StatusPedido.CANCELADO);
+
+        mockMvc.perform(get("/api/gerente/dashboard")
+                        .header("Authorization", "Bearer " + tokenDe(gerente)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalPedidos").value(5))
+                .andExpect(jsonPath("$.pedidosRecebidos").value(1))
+                .andExpect(jsonPath("$.pedidosEmPreparacao").value(1))
+                .andExpect(jsonPath("$.pedidosSaiuParaEntrega").value(1))
+                .andExpect(jsonPath("$.pedidosEntregues").value(1))
+                .andExpect(jsonPath("$.pedidosCancelados").value(1));
+    }
+
+    @Test
+    void gerenteConsultaClienteSemExporEmailOuHashDaSenha() throws Exception {
+        mockMvc.perform(get("/api/gerente/pedidos")
+                        .header("Authorization", "Bearer " + tokenDe(gerente)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].nomeCliente").value("Cliente"))
+                .andExpect(jsonPath("$[0].numeroCliente").value("5511999999994"))
+                .andExpect(jsonPath("$[0].email").doesNotExist())
+                .andExpect(jsonPath("$[0].senhaHash").doesNotExist())
+                .andExpect(jsonPath("$[0].itens[0].idProduto").value(produto.getIdProduto()))
+                .andExpect(jsonPath("$[0].itens[0].nomeProduto").value("Produto gerente"));
+
+        mockMvc.perform(get("/api/catalogo"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].idProduto").value(produto.getIdProduto()))
+                .andExpect(jsonPath("$[0].nome").value("Produto gerente"))
+                .andExpect(jsonPath("$[0].disponivelEstoque").value(true));
+    }
+
+    @Test
+    void clienteNaoConsultaPedidosDoPainelGerencial() throws Exception {
+        mockMvc.perform(get("/api/gerente/pedidos")
+                        .header("Authorization", "Bearer " + tokenDe(cliente)))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.status").value(403));
     }
 
     @Test
@@ -121,7 +170,63 @@ class GerenteIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"status\":\"EM_PREPARACAO\"}"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.status").value("EM_PREPARACAO"));
+                .andExpect(jsonPath("$.status").value("EM_PREPARACAO"))
+                .andExpect(jsonPath("$.nomeCliente").value("Cliente"))
+                .andExpect(jsonPath("$.numeroCliente").value("5511999999994"));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "RECEBIDO, EM_PREPARACAO",
+            "RECEBIDO, CANCELADO",
+            "EM_PREPARACAO, SAIU_PARA_ENTREGA",
+            "EM_PREPARACAO, CANCELADO",
+            "SAIU_PARA_ENTREGA, ENTREGUE"
+    })
+    void gerentePodeAplicarTransicoesValidas(String atual, String novo) throws Exception {
+        pedido.setStatus(StatusPedido.valueOf(atual));
+        pedidoRepository.save(pedido);
+
+        mockMvc.perform(patch("/api/gerente/pedidos/{id}/status", pedido.getIdPedido())
+                        .header("Authorization", "Bearer " + tokenDe(gerente))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"status\":\"" + novo + "\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value(novo));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "CANCELADO, ENTREGUE",
+            "ENTREGUE, RECEBIDO",
+            "RECEBIDO, RECEBIDO"
+    })
+    void gerenteRecebeConflitoAoAplicarTransicaoInvalida(String atual, String novo) throws Exception {
+        pedido.setStatus(StatusPedido.valueOf(atual));
+        pedidoRepository.save(pedido);
+
+        mockMvc.perform(patch("/api/gerente/pedidos/{id}/status", pedido.getIdPedido())
+                        .header("Authorization", "Bearer " + tokenDe(gerente))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"status\":\"" + novo + "\"}"))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.status").value(409))
+                .andExpect(jsonPath("$.mensagem").value(
+                        "Não é possível mudar o pedido de " + atual + " para " + novo + "."));
+    }
+
+    private Pedido criarPedido(StatusPedido status) {
+        Pedido novo = new Pedido();
+        novo.setUsuario(cliente);
+        novo.setDataHora(LocalDateTime.now());
+        novo.setStatus(status);
+        novo.setFormaPagamento(FormaPagamento.PIX);
+        novo.setTaxaEntrega(new BigDecimal("5.00"));
+        novo.setValorTotal(new BigDecimal("25.00"));
+        novo.setCepEntrega("50000-000");
+        novo.setLogradouro("Rua de Teste");
+        novo.setNumero("10");
+        return pedidoRepository.save(novo);
     }
 
     private String tokenDe(Usuario usuario) {

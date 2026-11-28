@@ -4,6 +4,8 @@
 
 Este relatório descreve o desenvolvimento do sistema de delivery da Padaria Pão do Amanhã. O projeto integra frontend React, backend Spring Boot, banco H2 e documentação acadêmica.
 
+**Equipe:** Michael Maciel, Erick Patrick, Giuseppe, Luana e Luiz Gustavo Guedes de Oliveira (Luís).
+
 ## 2. Objetivos
 
 ### Objetivo geral
@@ -49,7 +51,7 @@ O backend usa Java 21 e Spring Boot 4.1.2. O frontend usa React 18, TypeScript e
 
 ## 6. Modelagem
 
-Os arquivos UML estão em `docs/diagramas/` e representam classes, atores, pedido e recuperação de senha. Os perfis FUNCIONARIO e ENTREGADOR existem no enum, mas não possuem rotas específicas no MVP.
+Os arquivos UML estão em `docs/diagramas/` e representam classes, atores, pedido, recuperação de senha e arquitetura. O DER (`docs/diagramas/der.puml`) e o diagrama de arquitetura (`docs/diagramas/arquitetura.puml`) foram descritos a partir das entidades JPA e dos componentes implementados. Os perfis FUNCIONARIO e ENTREGADOR existem no enum, mas não possuem rotas específicas no MVP.
 
 ## 7. MVP desenvolvido
 
@@ -63,7 +65,7 @@ Os arquivos UML estão em `docs/diagramas/` e representam classes, atores, pedid
 
 ## 8. Testes realizados
 
-A suíte Maven possui 50 testes automatizados aprovados, sem falhas ou erros. O relatório está em `backend/target/surefire-reports/`.
+A suíte Maven possui 81 testes automatizados aprovados, sem falhas ou erros. O relatório está em `backend/target/surefire-reports/`.
 
 Os testes manuais de frontend estão descritos no plano de testes e dependem de evidências.
 

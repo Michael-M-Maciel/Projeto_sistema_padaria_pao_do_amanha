@@ -8,7 +8,7 @@ O projeto adota o Modelo Incremental dentro da organização Scrum.
 | --- | --- | --- |
 | Product Owner | Michael Maciel | Priorização do backlog e alinhamento com o professor |
 | Scrum Master | Erick Patrick | Organização das sprints, impedimentos e revisão |
-| Desenvolvedor backend | Luiz Gustavo Guedes / Erick Patrick | API, segurança, banco e testes |
+| Desenvolvedor backend | Luiz Gustavo Guedes de Oliveira (Luís) / Erick Patrick | API, segurança, banco e testes |
 | Desenvolvedor frontend | Michael Maciel / Erick Patrick | React, telas e integração |
 | Documentação e QA | Giuseppe / Luana | UML, testes, manual e apresentação |
 
@@ -52,7 +52,30 @@ O histórico real inclui os commits de validação, vínculo do usuário, cancel
 
 **Review:** a rota `/api/gerente/**` exige perfil GERENTE e cliente recebe 403.
 
-**Retrospectiva:** ampliar o frontend do gerente e deixar evidências visuais seriam os próximos ajustes.
+**Retrospectiva:** a necessidade de evidências visuais continua pendente; nesta revisão, as transições de status foram restringidas e o painel passou a receber os dados de contato do cliente.
+
+## Cronograma semanal do roteiro da disciplina
+
+As datas abaixo são as datas dos commits relacionados às atividades, não datas inferidas de reuniões ou cerimônias.
+
+| Semana | Atividade | Data registrada no Git | Evidência / observação |
+| --- | --- | --- | --- |
+| 1 | Escolha do tema | sem registro no Git | O histórico não registra uma decisão explícita de escolha do tema. |
+| 2 | Levantamento de requisitos | 01/11/2026 e 23/11/2026 | Commit de elicitação/documentação em 01/11 e atualização dos documentos em 23/11. |
+| 3 | UML | 23/11/2026 | Commit `docs: atualiza diagramas UML`. |
+| 4 | Prototipação | 01/11/2026 | Commit de envio das telas conceituais de prototipagem. |
+| 5 | Sprint 1 | 05/11/2026 a 18/11/2026 | Commits de cadastro, autenticação, recuperação de senha e testes. |
+| 6 | Sprint 2 | 18/11/2026 | Commits de catálogo, carrinho, pedidos, regras de pedido, perfil e histórico. |
+| 7 | Sprint 3 | 18/11/2026 | Commits do dashboard do gerente, atualização de status e estoque. |
+| 8 | Testes | 05/11/2026 e 23/11/2026 | Commits de testes de autenticação/cadastro e atualização do plano de testes. |
+| 9 | Ajustes | 18/11/2026 a 27/11/2026 | Ajustes de regras e integração visual registrados no histórico. |
+| 10 | Entrega final | sem registro no Git | Há documentos finais versionados, mas não há commit/tag que registre a entrega formal. |
+
+As Sprints 2 e 3 aparecem no Git no mesmo dia, 18/11/2026. Na Sprint 2, os commits registram catálogo/carrinho, pedidos e validações, perfil e histórico. Na Sprint 3, registram dashboard e rotinas do gerente, incluindo controle de estoque e atualização de pedidos; não há datas de cerimônias ou separação temporal adicionais no histórico.
+
+## Ferramentas de desenvolvimento
+
+O sistema foi implementado com código próprio em Java/Spring Boot e React/TypeScript. O histórico inclui o commit `7a35dbd` de 01/11/2026, atribuído ao Cursor Agent, para documentação da elicitação e do plano de testes no modelo incremental; esse registro comprova o uso de assistente de IA no apoio ao projeto.
 
 ## Marcos posteriores
 

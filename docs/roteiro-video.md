@@ -10,6 +10,6 @@ Quem fala: a definir pela equipe.
 | 1:20–1:45 | Modelo Incremental e Scrum | “Usamos incrementos para entregar fatias verificáveis, com review e retrospectiva por sprint.” |
 | 1:45–2:15 | UML e protótipo | “Os diagramas representam classes, casos de uso, pedido e recuperação de senha. O protótipo navegável está no React.” |
 | 2:15–3:40 | Demonstração | Abrir a Home, cardápio, carrinho, login, pedido, perfil e dashboard. |
-| 3:40–4:20 | Testes e resultados | Informar 50 testes automatizados aprovados e mostrar evidências pendentes manualmente. |
+| 3:40–4:20 | Testes e resultados | Informar 81 testes automatizados aprovados e mostrar evidências pendentes manualmente. |
 | 4:20–4:50 | Limitações | Mencionar CEP, cupom, avaliação, pagamento real e notificações em tempo real como fora do MVP. |
 | 4:50–5:00 | Conclusão | “O MVP está funcional e demonstra a integração entre requisitos, código, UML e documentação.” |

@@ -3,6 +3,8 @@ package com.paodoamanha.jar.service;
 import com.paodoamanha.jar.dto.AtualizarEstoqueDTO;
 import com.paodoamanha.jar.dto.AtualizarStatusPedidoDTO;
 import com.paodoamanha.jar.dto.DashboardGerenteDTO;
+import com.paodoamanha.jar.dto.PedidoGerenteDTO;
+import com.paodoamanha.jar.dto.ProdutoResponseDTO;
 import com.paodoamanha.jar.model.Pedido;
 import com.paodoamanha.jar.model.Produto;
 import com.paodoamanha.jar.model.enums.StatusPedido;
@@ -37,27 +39,31 @@ public class GerenteService {
     }
 
     @Transactional(readOnly = true)
-    public List<Pedido> listarPedidos() {
-        return pedidoRepository.findAll();
+    public List<PedidoGerenteDTO> listarPedidos() {
+        return pedidoRepository.findAll().stream().map(PedidoGerenteDTO::de).toList();
     }
 
     @Transactional
-    public Produto atualizarEstoque(Long idProduto, AtualizarEstoqueDTO dto) {
+    public ProdutoResponseDTO atualizarEstoque(Long idProduto, AtualizarEstoqueDTO dto) {
         Produto produto = produtoRepository.findById(idProduto)
                 .orElseThrow(() -> new IllegalArgumentException("Produto não encontrado."));
         produto.setDisponivelEstoque(dto.disponivel());
-        return produtoRepository.save(produto);
+        return ProdutoResponseDTO.de(produtoRepository.save(produto));
     }
 
     @Transactional
-    public Pedido atualizarStatus(Long idPedido, AtualizarStatusPedidoDTO dto) {
+    public PedidoGerenteDTO atualizarStatus(Long idPedido, AtualizarStatusPedidoDTO dto) {
         Pedido pedido = pedidoRepository.findById(idPedido)
                 .orElseThrow(() -> new IllegalArgumentException("Pedido não encontrado."));
+        if (!pedido.getStatus().podeMudarPara(dto.status())) {
+            throw new IllegalStateException("Não é possível mudar o pedido de "
+                    + pedido.getStatus() + " para " + dto.status() + ".");
+        }
         pedido.setStatus(dto.status());
-        return pedidoRepository.save(pedido);
+        return PedidoGerenteDTO.de(pedidoRepository.save(pedido));
     }
 
     private long quantidade(StatusPedido status) {
-        return pedidoRepository.findByStatusOrderByDataHoraAsc(status).size();
+        return pedidoRepository.countByStatus(status);
     }
 }
