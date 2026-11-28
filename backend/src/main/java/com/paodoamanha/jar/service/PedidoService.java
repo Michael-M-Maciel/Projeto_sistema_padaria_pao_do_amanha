@@ -2,6 +2,7 @@ package com.paodoamanha.jar.service;
 
 import com.paodoamanha.jar.dto.CriarPedidoDTO;
 import com.paodoamanha.jar.dto.ItemPedidoDTO;
+import com.paodoamanha.jar.dto.PedidoResponseDTO;
 import com.paodoamanha.jar.exception.PedidoNaoEncontradoException;
 import com.paodoamanha.jar.exception.PedidoNaoPertenceAoUsuarioException;
 import com.paodoamanha.jar.model.ItemPedido;
@@ -21,6 +22,8 @@ import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 @Service
 public class PedidoService {
@@ -52,7 +55,7 @@ public class PedidoService {
     }
 
     @Transactional
-    public Pedido processarNovoPedido(CriarPedidoDTO dto) {
+    public PedidoResponseDTO processarNovoPedido(CriarPedidoDTO dto) {
         if (!horarioService.isLojaAberta(LocalTime.now(clock))) {
             throw new IllegalArgumentException("A padaria está fechada. Horário de funcionamento: 06:00 às 20:00.");
         }
@@ -75,19 +78,24 @@ public class PedidoService {
         BigDecimal subtotal = BigDecimal.ZERO;
         StringBuilder detalhesPedidoStr = new StringBuilder();
 
+        Map<Long, Integer> quantidadesPorProduto = new LinkedHashMap<>();
         for (ItemPedidoDTO itemDto : dto.itens()) {
-            Produto produto = produtoRepository.findById(itemDto.idProduto())
-                    .orElseThrow(() -> new IllegalArgumentException("Produto não encontrado: " + itemDto.idProduto()));
+            quantidadesPorProduto.merge(itemDto.idProduto(), itemDto.quantidade(), Integer::sum);
+        }
 
-            if (!produto.getDisponivelEstoque()) {
+        for (Map.Entry<Long, Integer> entrada : quantidadesPorProduto.entrySet()) {
+            Produto produto = produtoRepository.findById(entrada.getKey())
+                    .orElseThrow(() -> new IllegalArgumentException("Produto não encontrado: " + entrada.getKey()));
+
+            if (!Boolean.TRUE.equals(produto.getDisponivelEstoque())) {
                 throw new IllegalArgumentException("O produto " + produto.getNome() + " está indisponível no momento.");
             }
 
-            ItemPedido item = new ItemPedido(pedido, produto, itemDto.quantidade(), produto.getPreco());
+            ItemPedido item = new ItemPedido(pedido, produto, entrada.getValue(), produto.getPreco());
             pedido.adicionarItem(item);
             
             subtotal = subtotal.add(item.getSubtotalItem());
-            detalhesPedidoStr.append(itemDto.quantidade()).append("x ").append(produto.getNome()).append(", ");
+            detalhesPedidoStr.append(entrada.getValue()).append("x ").append(produto.getNome()).append(", ");
         }
 
         if (subtotal.compareTo(VALOR_MINIMO_SUBTOTAL) < 0) {
@@ -119,7 +127,7 @@ public class PedidoService {
             "R$ " + valorTotal.toString()
         );
 
-        return pedidoSalvo;
+        return PedidoResponseDTO.de(pedidoSalvo);
     }
 
     @Transactional
@@ -141,8 +149,9 @@ public class PedidoService {
     }
 
     @Transactional(readOnly = true)
-    public java.util.List<Pedido> listarPedidosDoUsuario() {
-        return pedidoRepository.findByUsuario_IdUsuarioOrderByDataHoraDesc(usuarioLogado().getIdUsuario());
+    public java.util.List<PedidoResponseDTO> listarPedidosDoUsuario() {
+        return pedidoRepository.findByUsuario_IdUsuarioOrderByDataHoraDesc(usuarioLogado().getIdUsuario())
+                .stream().map(PedidoResponseDTO::de).toList();
     }
 
     private Usuario usuarioLogado() {
