@@ -20,7 +20,7 @@ A suíte automatizada executada em JDK 21 possui 81 testes em `backend/target/su
 | CT14 | Perfil do usuário autenticado | Retorna somente dados do próprio usuário | PENDENTE | Manual pendente | [PRINT: perfil] |
 | CT15 | Cliente acessa `/dashboard` | HTTP 403 | PENDENTE no frontend; regra coberta pelo backend | Manual pendente | [PRINT: dashboard-cliente-negado] |
 | CT16 | Gerente acessa dashboard | Contadores exibidos | Teste aprovado no backend | Automatizado aprovado | `GerenteIntegrationTest` |
-| CT17 | Gerente altera status | Pedido atualizado | PENDENTE no frontend | Manual pendente | [PRINT: gerente-status] |
+| CT17 | Gerente altera status | Transição válida aceita; transição inválida retorna 409 | API aprovada nos testes automatizados; captura do fluxo visual pendente | Automatizado aprovado (API); manual pendente (interface) | `GerenteIntegrationTest.gerentePodeAplicarTransicoesValidas`, `gerenteRecebeConflitoAoAplicarTransicaoInvalida`; [PRINT: gerente-status] |
 | CT18 | Gerente altera estoque | Produto ativado/desativado | PENDENTE no frontend | Manual pendente | [PRINT: gerente-estoque] |
 | CT19 | Responsividade desktop | Layout em 1366 px sem cortes | PENDENTE | Manual pendente | [PRINT: responsivo-desktop] |
 | CT20 | Responsividade tablet | Layout em 768 px sem cortes | PENDENTE | Manual pendente | [PRINT: responsivo-tablet] |

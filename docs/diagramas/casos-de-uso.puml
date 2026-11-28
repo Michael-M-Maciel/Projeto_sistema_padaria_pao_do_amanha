@@ -1,5 +1,6 @@
 @startuml
 left to right direction
+actor Visitante
 actor Cliente
 actor Gerente
 actor Funcionario
@@ -13,22 +14,32 @@ rectangle "Sistema Padaria Pão do Amanhã" {
   usecase "Criar pedido" as UC5
   usecase "Consultar pedidos próprios" as UC6
   usecase "Cancelar pedido próprio" as UC7
+  usecase "Consultar perfil" as UC11
   usecase "Consultar dashboard" as UC8
   usecase "Alterar status do pedido" as UC9
   usecase "Alterar estoque" as UC10
 }
 
-Cliente --> UC1
+Visitante --> UC1
+Visitante --> UC2
+Visitante --> UC3
+Visitante --> UC4
 Cliente --> UC2
 Cliente --> UC3
 Cliente --> UC4
 Cliente --> UC5
 Cliente --> UC6
 Cliente --> UC7
+Cliente --> UC11
 Gerente --> UC2
 Gerente --> UC8
 Gerente --> UC9
 Gerente --> UC10
+
+note right of UC9
+  O gerente só pode aplicar transições
+  permitidas pelo StatusPedido.
+end note
 
 note right of Funcionario
 Perfil existe no enum, mas não há

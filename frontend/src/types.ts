@@ -18,7 +18,7 @@ export interface LoginResponse {
 }
 
 export interface Usuario {
-  idUsuario: number;
+  id: number;
   nome: string;
   email: string;
   numero: string;

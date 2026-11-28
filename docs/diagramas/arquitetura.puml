@@ -16,9 +16,16 @@ Cliente --> Frontend : navegação e pedidos
 Gerente --> Frontend : dashboard e estoque
 Frontend --> API : HTTP/JSON\n/api
 API --> Banco : JPA
-API ..> WhatsApp : notificações\nquando configurado
+API ..> WhatsApp : novo pedido e recuperação\nquando configurado
 
 note bottom of API
-  Autenticação JWT e regras de negócio
+  JWT e autorização por perfil
+  DTOs nas respostas REST
+  Regras de negócio de pedidos
+end note
+
+note bottom of WhatsApp
+  Não envia avisos de mudança
+  de status do pedido.
 end note
 @enduml

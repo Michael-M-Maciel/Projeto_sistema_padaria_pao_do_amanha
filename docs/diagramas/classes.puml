@@ -15,6 +15,7 @@ enum StatusPedido {
   ENTREGUE
   CANCELADO
   permiteCancelamentoCliente(): boolean
+  podeMudarPara(novoStatus: StatusPedido): boolean
 }
 
 enum FormaPagamento {
@@ -74,14 +75,54 @@ class RecuperacaoSenhaToken {
   -String tokenHash
   -LocalDateTime expiraEm
   -boolean usado
-  +gettersAndSetters()
+  +getId(): Long
+  +getTokenHash(): String
+  +getExpiraEm(): LocalDateTime
+  +isUsado(): boolean
+  +setUsado(usado: boolean): void
+}
+
+class PedidoResponseDTO <<record>> {
+  +Long idPedido
+  +LocalDateTime dataHora
+  +StatusPedido status
+  +FormaPagamento formaPagamento
+  +BigDecimal taxaEntrega
+  +BigDecimal valorTotal
+  +BigDecimal trocoPara
+  +List<ItemPedidoResponseDTO> itens
+}
+
+class PedidoGerenteDTO <<record>> {
+  +Long idPedido
+  +StatusPedido status
+  +BigDecimal valorTotal
+  +List<ItemPedidoGerenteDTO> itens
+  +String nomeCliente
+  +String numeroCliente
+}
+
+class ProdutoResponseDTO <<record>> {
+  +Long idProduto
+  +String nome
+  +String descricao
+  +BigDecimal preco
+  +String categoria
+  +Boolean disponivelEstoque
 }
 
 Usuario "1" -- "0..*" Pedido : possui
 Usuario "1" -- "0..*" RecuperacaoSenhaToken : solicita
-Pedido "1" *-- "1..*" ItemPedido : contem
+Pedido "1" *-- "0..*" ItemPedido : contem
 ItemPedido "*" --> "1" Produto : referencia
+Pedido ..> PedidoResponseDTO : resposta do cliente
+Pedido ..> PedidoGerenteDTO : resposta do gerente
+Produto ..> ProdutoResponseDTO : resposta da API
 Usuario --> Perfil
 Pedido --> StatusPedido
 Pedido --> FormaPagamento
+
+note bottom of Pedido
+  O endpoint de criação exige ao menos um item.
+end note
 @enduml

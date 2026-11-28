@@ -13,13 +13,14 @@ Front -> Controller: POST /api/pedidos + Bearer JWT
 Controller -> Service: processarNovoPedido(dto)
 Service -> Horario: isLojaAberta(hora de America/Recife)
 Horario --> Service: aberta ou fechada
+Service -> Service: agrupar IDs repetidos e somar quantidades
 Service -> Produtos: buscar produtos por ID
-Produtos --> Service: produtos e disponibilidade
+Produtos --> Service: produtos; null ou false = indisponível
 Service -> Service: validar mínimo R$ 15 e troco
 Service -> Pedidos: salvar pedido e itens
 Pedidos --> Service: pedido salvo
 Service -> WhatsApp: avisarNovoPedido (se webhook configurado)
-WhatsApp --> Service: envio opcional concluído ou falhou
-Service --> Controller: Pedido
-Controller --> Front: 201 Created
+WhatsApp --> Service: envio opcional; falha não desfaz o pedido
+Service --> Controller: PedidoResponseDTO
+Controller --> Front: 201 Created + DTO
 @enduml
