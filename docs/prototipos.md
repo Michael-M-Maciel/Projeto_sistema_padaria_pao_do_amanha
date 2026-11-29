@@ -6,6 +6,15 @@ Os três conceitos visuais estão em [`01_tela_inicial.jpeg`](../frontend/src/do
 
 **Divergência do conceito de carrinho:** a imagem do carrinho apresenta “Calcular Frete (CEP)” e entrega até 22h. O sistema implementado não calcula frete por CEP: aplica taxa fixa de R$ 5,00 (RN01) e aceita pedidos das 06h às 20h no fuso `America/Recife` (RN03). Portanto, vale a regra do sistema; a imagem precisa ser atualizada no mockup futuro.
 
+## Home
+
+- **Objetivo:** apresentar a padaria e permitir acesso direto às categorias do cardápio.
+- **Página real:** [HomePage.tsx](../frontend/src/pages/HomePage.tsx).
+- **Componentes:** vídeo do hero (`padaria03.mp4`), chamada principal para o cardápio, hotspots de Pães, Doces, Croissant, Pão de queijo e Café, informações de contato e seção de história.
+- **Comportamento:** os hotspots são links estáticos e só são renderizados quando o vídeo dispara `onEnded`; cada link abre `/cardapio?categoria=<id>`. Ao voltar à rota inicial, a página monta novamente e o vídeo recomeça.
+- **Mobile:** em larguras de até 768 px os hotspots ficam ocultos; a chamada principal para o cardápio permanece como caminho disponível.
+- **Protótipo visual:** `01_tela_inicial.jpeg` é uma referência visual, não um mockup navegável. As imagens em `frontend/src/docs/prototipos/` não representam protótipos interativos.
+
 ## Login
 
 - **Objetivo:** autenticar cliente ou gerente.

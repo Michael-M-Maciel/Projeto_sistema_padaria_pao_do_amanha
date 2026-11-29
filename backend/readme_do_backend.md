@@ -15,6 +15,10 @@ $env:SEED_SENHA = "<senha-local-de-desenvolvimento>"
 
 `JWT_SECRET` é obrigatório e deve ter pelo menos 32 bytes UTF-8. Tokens expiram em 60 minutos. `SEED_SENHA` é opcional; se definida, cria contas para os perfis GERENTE, FUNCIONARIO, ENTREGADOR e CLIENTE, sem sobrescrever contas já existentes. Não versione segredos.
 
+### Produtos iniciais
+
+`CargaDadosConfig` insere os produtos iniciais somente quando o nome ainda não existe. Entre eles estão Café Expresso e Capuccino, ambos na categoria `Bebidas`; o frontend agrupa essa categoria com o rótulo `Bebidas Quentes`.
+
 `N8N_WEBHOOK_URL` é opcional. Se configurada, o webhook é chamado para novo pedido e recuperação de senha; não há notificação de mudança de status. Se não estiver configurado, o token de recuperação não é exposto pela API.
 
 A API fica em `http://localhost:8080`. O H2 persiste em `backend/data/paodoamanhadb`; o console local fica em `/h2-console`. Os testes usam H2 em memória.

@@ -33,6 +33,12 @@ A suíte automatizada executada em JDK 21 possui 81 testes em `backend/target/su
 | CT27 | Cardápio por categorias | Produtos reais agrupados pela categoria da API | PENDENTE | Manual pendente | [PRINT: cardapio-categorias] |
 | CT28 | Busca sem resultado | Mensagem clara de nenhum produto | PENDENTE | Manual pendente | [PRINT: cardapio-busca-vazia] |
 | CT29 | Produto indisponível | Card esmaecido e botão desabilitado | PENDENTE | Manual pendente | [PRINT: produto-indisponivel] |
+| CT30 | Hotspots da Home | Não aparecem durante a reprodução; aparecem quando o vídeo termina | PENDENTE | Manual pendente | [PRINT: home-hotspots-apos-video] |
+| CT31 | Navegação pelos hotspots | Pães, Croissant e Pão de queijo abrem “Pães e Salgados”; Doces abre “Doces e Bolos”; Café abre “Bebidas Quentes” | PENDENTE | Manual pendente | [PRINT: home-hotspots-categorias] |
+| CT32 | Cardápio sem parâmetro | Abrir `/cardapio` sem `categoria` mantém o fluxo normal do catálogo | PENDENTE | Manual pendente | [PRINT: cardapio-sem-parametro] |
+| CT33 | Categoria inexistente na URL | Não ocorre salto para uma seção inexistente nem erro na página | PENDENTE | Manual pendente | [PRINT: cardapio-categoria-inexistente] |
+| CT34 | Movimento reduzido na Home | Com “reduzir animações” ativo, o vídeo ainda toca e os hotspots só aparecem ao terminar | PENDENTE | Manual pendente | [PRINT: home-reduzir-animacoes] |
+| CT35 | Home em tela estreita | Em largura de até 768 px, hotspots ficam ocultos e a chamada principal para o cardápio permanece disponível | PENDENTE | Manual pendente | [PRINT: home-celular-hotspots-ocultos] |
 
 ## Distribuição automatizada
 

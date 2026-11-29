@@ -39,14 +39,15 @@ Cadastre uma conta cliente pela interface ou use os usuários semeados apenas se
 ## 4. Fluxo da demonstração
 
 1. Abrir a Home.
-2. Mostrar o vídeo e entrar no cardápio.
-3. Buscar produto e adicionar itens.
-4. Abrir o carrinho e demonstrar subtotal e taxa.
-5. Fazer login.
-6. Criar pedido em horário válido.
-7. Abrir perfil e mostrar o pedido.
-8. Entrar como gerente.
-9. Mostrar dashboard, status e estoque.
+2. Aguardar o vídeo terminar e observar os hotspots sobre o quadro final.
+3. Clicar em Pães ou Café e mostrar a categoria correspondente no cardápio.
+4. Buscar produto e adicionar itens.
+5. Abrir o carrinho e demonstrar subtotal e taxa.
+6. Fazer login.
+7. Criar pedido em horário válido.
+8. Abrir perfil e mostrar o pedido.
+9. Entrar como gerente.
+10. Mostrar dashboard, status e estoque.
 
 ## Plano B da recuperação
 

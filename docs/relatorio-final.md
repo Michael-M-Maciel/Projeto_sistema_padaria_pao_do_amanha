@@ -56,7 +56,9 @@ Os arquivos UML estão em `docs/diagramas/` e representam classes, atores, pedid
 ## 7. MVP desenvolvido
 
 - Cadastro, login e recuperação.
-- Catálogo por categorias.
+- Home com vídeo e hotspots que abrem categorias do catálogo; o destino é passado por query string e resolvido após o carregamento dos produtos.
+- Catálogo por categorias, busca e navegação inicial por `?categoria=<id>`.
+- Seed inicial com Café Expresso e Capuccino na categoria `Bebidas`, apresentada como “Bebidas Quentes” no frontend.
 - Carrinho persistido.
 - Pedido vinculado ao usuário.
 - Taxa fixa, mínimo e troco.

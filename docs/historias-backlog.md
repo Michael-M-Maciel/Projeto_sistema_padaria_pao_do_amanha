@@ -21,6 +21,7 @@ Status baseado no código atual, não em intenção futura.
 | US15 | Como cliente, quero validar meu endereço por área de cobertura ou CEP. | Alta | Trabalho futuro | Fora do MVP |
 | US16 | Como cliente, quero pagar por um gateway real de cartão ou Pix. | Alta | Trabalho futuro | Fora do MVP |
 | US17 | Como cliente, quero abrir o contato da padaria pelo WhatsApp para tirar dúvidas. | Média | Trabalho futuro | Parcial: há atalho de contato; não há conversa integrada ao pedido. |
+| US18 | Como visitante, quero clicar em um item destacado no quadro final da Home para abrir sua categoria no cardápio. | Média | Ajuste do frontend | Implementada |
 
 Os IDs deste backlog foram reorganizados em relação ao PDF de referência. A correspondência entre as 19 histórias do PDF e os IDs/controles atuais está em [matriz-conformidade-roteiro.md](matriz-conformidade-roteiro.md); por exemplo, o US09 atual é a história do gerente, enquanto o cancelamento do PDF US09 corresponde ao US07 atual.
 
@@ -28,6 +29,7 @@ Os IDs deste backlog foram reorganizados em relação ao PDF de referência. A c
 
 - Cadastro e login: `backend/src/main/java/com/paodoamanha/jar/controller/AuthController.java` e `CadastroController.java`.
 - Catálogo: `backend/src/main/java/com/paodoamanha/jar/controller/CatalogoController.java`.
+- Navegação Home → categoria: `frontend/src/pages/HomePage.tsx` e `frontend/src/pages/CatalogPage.tsx`.
 - Pedidos e cancelamento: `backend/src/main/java/com/paodoamanha/jar/controller/PedidoController.java`.
 - Perfil: `backend/src/main/java/com/paodoamanha/jar/controller/UsuarioController.java`.
 - Gerente: `backend/src/main/java/com/paodoamanha/jar/controller/GerenteController.java`.
