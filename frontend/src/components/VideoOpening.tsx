@@ -175,20 +175,33 @@ export default function VideoOpening({
     }
   };
 
+  const travarNoUltimoFrame = () => {
+    const video = videoRef.current;
+    if (!video || !Number.isFinite(video.duration) || video.duration <= 0) return;
+
+    const frameFinal = Math.max(0, video.duration - 0.06);
+    aberturaVideoTempo = frameFinal;
+    video.pause();
+
+    // Evita que o navegador volte para o quadro 0 ao atingir o fim exato
+    if (video.ended || video.currentTime < frameFinal - 0.12 || video.currentTime >= video.duration) {
+      video.currentTime = frameFinal;
+    }
+
+    if (barraProgressoRef.current) {
+      barraProgressoRef.current.style.width = '100%';
+    }
+  };
+
   const revelarCenaFinal = () => {
     const st = estadoAnimacao.current;
+    travarNoUltimoFrame();
+
     if (st.cenaFinalRevelada) return;
     st.cenaFinalRevelada = true;
     aberturaVideoConcluida = true;
 
-    if (videoRef.current) {
-      aberturaVideoTempo = videoRef.current.duration || videoRef.current.currentTime;
-      if (videoRef.current.duration) {
-        videoRef.current.currentTime = videoRef.current.duration;
-      }
-      videoRef.current.pause();
-    }
-
+    // Ativa o efeito de fumaça somente agora que o vídeo chegou ao fim
     iniciarVaporContinuo();
 
     gsap.to('.vh-fase-final', {
@@ -399,34 +412,28 @@ export default function VideoOpening({
 
   const handleTimeUpdate = () => {
     const video = videoRef.current;
-    const st = estadoAnimacao.current;
-    if (!video || !video.duration) return;
+    if (!video || !Number.isFinite(video.duration) || video.duration <= 0) return;
 
     aberturaVideoTempo = video.currentTime;
-    const ratio = video.currentTime / video.duration;
+    const ratio = Math.min(1, video.currentTime / video.duration);
     if (barraProgressoRef.current) {
       barraProgressoRef.current.style.width = `${ratio * 100}%`;
     }
 
-    if (!st.vaporAtivo && ratio >= 0.78) {
-      iniciarVaporContinuo();
-    }
-
-    if (!st.cenaFinalRevelada && video.currentTime >= video.duration - 0.35) {
+    // Dispara apenas quando o vídeo realmente chega ao final
+    if (video.currentTime >= video.duration - 0.08) {
       revelarCenaFinal();
     }
   };
 
   const handleLoadedMetadata = () => {
     const video = videoRef.current;
-    if (!video || !video.duration) return;
+    if (!video || !Number.isFinite(video.duration) || video.duration <= 0) return;
 
     if (aberturaVideoConcluida) {
-      video.currentTime = video.duration;
-      video.pause();
       revelarCenaFinal();
     } else if (aberturaVideoTempo > 0) {
-      video.currentTime = Math.min(aberturaVideoTempo, video.duration);
+      video.currentTime = Math.min(aberturaVideoTempo, Math.max(0, video.duration - 0.06));
     }
   };
 
@@ -445,6 +452,7 @@ export default function VideoOpening({
           autoPlay={!aberturaVideoConcluida}
           muted
           playsInline
+          preload="auto"
           onLoadedMetadata={handleLoadedMetadata}
           onTimeUpdate={handleTimeUpdate}
           onEnded={revelarCenaFinal}
@@ -454,7 +462,12 @@ export default function VideoOpening({
           Seu navegador não suporta a tag de vídeo.
         </video>
 
-        <canvas ref={canvasRef} className="vh-canvas-vapor" aria-hidden="true" />
+        <canvas
+          ref={canvasRef}
+          className="vh-canvas-vapor"
+          aria-hidden="true"
+          style={{ opacity: 0, pointerEvents: 'none' }}
+        />
       </div>
 
       {/* HOTSPOTS INTERATIVOS SOBRE O VÍDEO (EXIBEM INFORMAÇÕES + 3D AO CLICAR) */}
@@ -594,9 +607,28 @@ export default function VideoOpening({
         </div>
 
         <div className="vh-informacoes">
-          <a href={whatsappLink} target="_blank" rel="noopener noreferrer">
-            <small>WhatsApp</small>
-            <strong>{phoneLabel}</strong>
+          <a
+            href={whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Conversar no WhatsApp: ${phoneLabel}`}
+            title="Fale conosco no WhatsApp"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <img
+              src="/images/whatsapp.png"
+              alt="WhatsApp"
+              style={{
+                width: '40px',
+                height: '40px',
+                borderRadius: '10px',
+                objectFit: 'contain',
+              }}
+            />
           </a>
           <div>
             <small>Horário</small>
