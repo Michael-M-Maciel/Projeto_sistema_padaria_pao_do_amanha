@@ -30,6 +30,9 @@ padaria-pao-do-amanha/
 │       ├── types.ts
 │       ├── styles.css
 │       ├── components/
+│       │   ├── VideoOpening.tsx
+│       │   ├── Product3DModal.tsx
+│       │   └── VideoOpening.css
 │       ├── contexts/
 │       └── pages/
 │           ├── HomePage.tsx
