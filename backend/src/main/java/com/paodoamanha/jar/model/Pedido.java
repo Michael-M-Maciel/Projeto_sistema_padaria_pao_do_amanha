@@ -56,6 +56,11 @@ public class Pedido {
     @Column(length = 150)
     private String pontoReferencia;
 
+    // Código de 4 dígitos que o cliente informa ao entregador para confirmar a entrega.
+    // Nulo em pedidos antigos, criados antes desta funcionalidade.
+    @Column(length = 4)
+    private String codigoEntrega;
+
     @OneToMany(mappedBy = "pedido", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ItemPedido> itens = new ArrayList<>();
 
@@ -94,6 +99,8 @@ public class Pedido {
     public void setComplemento(String complemento) { this.complemento = complemento; }
     public String getPontoReferencia() { return pontoReferencia; }
     public void setPontoReferencia(String pontoReferencia) { this.pontoReferencia = pontoReferencia; }
+    public String getCodigoEntrega() { return codigoEntrega; }
+    public void setCodigoEntrega(String codigoEntrega) { this.codigoEntrega = codigoEntrega; }
     public List<ItemPedido> getItens() { return itens; }
     public void setItens(List<ItemPedido> itens) { this.itens = itens; }
 }

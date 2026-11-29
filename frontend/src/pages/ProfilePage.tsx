@@ -356,6 +356,18 @@ export function ProfilePage() {
                     </ol>
                   )}
 
+                  {pedido.status === "SAIU_PARA_ENTREGA" && pedido.codigoEntrega && (
+                    <div className="perfil-codigo" role="note">
+                      <div>
+                        <span>Código de entrega</span>
+                        <p>Informe ao entregador somente quando receber o seu pedido.</p>
+                      </div>
+                      <strong aria-label={`Código ${pedido.codigoEntrega.split("").join(" ")}`}>
+                        {pedido.codigoEntrega}
+                      </strong>
+                    </div>
+                  )}
+
                   <div className="perfil-pedido-base">
                     <div className="perfil-pedido-info">
                       <span className="perfil-pedido-total">{formatarMoeda(pedido.valorTotal)}</span>
