@@ -1,0 +1,641 @@
+/* Estilos exclusivos da tela de perfil (prefixo "perfil-") */
+
+.perfil-pagina {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  min-height: calc(100vh - 74px);
+  padding: 48px 5% 64px;
+  background: var(--creme);
+}
+
+.perfil-aviso {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.perfil-aviso-sucesso {
+  background: #e3f1dd;
+  color: #2f6a37;
+  border: 1px solid #b9d8b0;
+}
+
+.perfil-aviso-erro {
+  background: #f8e1dc;
+  color: #9a2d20;
+  border: 1px solid #e5b4ab;
+}
+
+/* ---------- Coluna lateral ---------- */
+
+.perfil-lateral {
+  position: sticky;
+  top: 98px;
+  display: grid;
+  gap: 14px;
+}
+
+.perfil-cartao {
+  overflow: hidden;
+  padding-bottom: 26px;
+  border-radius: 20px;
+  background: var(--carvao);
+  color: var(--creme);
+  text-align: center;
+  box-shadow: 0 14px 34px rgba(29, 25, 22, 0.22);
+}
+
+.perfil-capa {
+  height: 96px;
+  background: linear-gradient(135deg, var(--marrom), var(--dourado));
+}
+
+/* O avatar fica no fluxo normal: sobe 44px sobre a capa e empurra o resto */
+.perfil-avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  margin: -44px auto 0;
+  border: 4px solid var(--carvao);
+  border-radius: 50%;
+  background: var(--creme);
+  color: var(--marrom);
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.perfil-cartao-corpo {
+  padding: 14px 24px 0;
+}
+
+.perfil-titulo {
+  margin: 0 0 6px;
+  color: rgba(243, 230, 200, 0.65);
+  font-family: "DM Sans", Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.perfil-titulo span {
+  color: var(--dourado);
+}
+
+.perfil-nome-linha {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.perfil-nome {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.perfil-selo {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid rgba(201, 164, 92, 0.5);
+  border-radius: 100px;
+  color: var(--dourado);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.perfil-carregando {
+  margin: 12px 0 0;
+  color: rgba(243, 230, 200, 0.7);
+}
+
+.perfil-dados {
+  display: grid;
+  gap: 12px;
+  margin: 22px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(243, 230, 200, 0.14);
+  text-align: left;
+}
+
+.perfil-dados dt {
+  margin-bottom: 2px;
+  color: var(--dourado);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.perfil-dados dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.perfil-voltar {
+  width: 100%;
+}
+
+/* ---------- Edição do nome ---------- */
+
+.perfil-editar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(201, 164, 92, 0.5);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--dourado);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.perfil-editar:hover {
+  background: var(--dourado);
+  color: var(--carvao);
+}
+
+.perfil-edicao {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+.perfil-edicao label {
+  color: var(--dourado);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.perfil-edicao input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid rgba(201, 164, 92, 0.55);
+  border-radius: 12px;
+  background: rgba(243, 230, 200, 0.08);
+  color: var(--creme);
+}
+
+.perfil-edicao input:focus {
+  border-color: var(--dourado);
+  outline: 2px solid rgba(201, 164, 92, 0.35);
+  outline-offset: 1px;
+}
+
+.perfil-edicao-acoes {
+  display: flex;
+  gap: 8px;
+}
+
+.perfil-edicao-acoes button {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 100px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.perfil-edicao-acoes button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.perfil-salvar {
+  border: 0;
+  background: var(--dourado);
+  color: var(--carvao);
+}
+
+.perfil-cancelar-edicao {
+  border: 1px solid rgba(243, 230, 200, 0.35);
+  background: transparent;
+  color: var(--creme);
+}
+
+.perfil-edicao-msg {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.perfil-edicao-erro {
+  color: #f3a89b;
+}
+
+.perfil-edicao-ok {
+  color: #a9d9a0;
+}
+
+/* ---------- Conteúdo ---------- */
+
+.perfil-conteudo {
+  display: grid;
+  gap: 22px;
+  min-width: 0;
+}
+
+.perfil-resumo {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.perfil-resumo article {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 20px;
+  border: 1px solid #e0d2b3;
+  border-radius: 16px;
+  background: var(--branco);
+  box-shadow: 0 6px 18px rgba(74, 54, 31, 0.08);
+}
+
+.perfil-resumo span {
+  color: var(--marrom);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.perfil-resumo strong {
+  color: var(--terracota);
+  font-family: Georgia, serif;
+  font-size: 28px;
+  overflow-wrap: anywhere;
+}
+
+.perfil-cabecalho-pedidos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.perfil-cabecalho-pedidos h2 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 26px;
+}
+
+.perfil-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 100px;
+  background: rgba(107, 78, 42, 0.1);
+}
+
+.perfil-filtros button {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 100px;
+  background: transparent;
+  color: var(--marrom);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.perfil-filtros button:hover {
+  background: rgba(107, 78, 42, 0.12);
+}
+
+.perfil-filtros button.ativo {
+  background: var(--carvao);
+  color: var(--creme);
+}
+
+.perfil-vazio {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 44px 20px;
+  border: 2px dashed #d3c19b;
+  border-radius: 18px;
+  text-align: center;
+}
+
+.perfil-vazio p {
+  margin: 0;
+  color: var(--marrom);
+}
+
+/* ---------- Pedidos ---------- */
+
+.perfil-pedidos {
+  display: grid;
+  gap: 14px;
+}
+
+.perfil-pedido {
+  display: grid;
+  gap: 16px;
+  padding: 20px 22px;
+  border: 1px solid #e0d2b3;
+  border-left: 5px solid var(--dourado);
+  border-radius: 16px;
+  background: var(--branco);
+  box-shadow: 0 6px 18px rgba(74, 54, 31, 0.08);
+}
+
+.perfil-pedido.status-entregue {
+  border-left-color: #4f9a5a;
+}
+
+.perfil-pedido.status-cancelado {
+  border-left-color: #b9503f;
+  background: #fbf3ea;
+}
+
+.perfil-pedido-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.perfil-pedido-id {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.perfil-pedido-id strong {
+  font-size: 18px;
+}
+
+.perfil-pedido-id span {
+  color: #7a6a52;
+  font-size: 13px;
+}
+
+.perfil-status {
+  padding: 5px 12px;
+  border-radius: 100px;
+  background: #efe0bd;
+  color: var(--marrom);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.perfil-status-em_preparacao {
+  background: #f6dcc0;
+  color: #8a4a1d;
+}
+
+.perfil-status-saiu_para_entrega {
+  background: #d8e6f3;
+  color: #24557f;
+}
+
+.perfil-status-entregue {
+  background: #dcefd8;
+  color: #2f6a37;
+}
+
+.perfil-status-cancelado {
+  background: #f6d9d3;
+  color: #9a2d20;
+}
+
+/* Linha do tempo do pedido */
+
+.perfil-etapas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.perfil-etapas li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: #9a8b72;
+  font-size: 12px;
+  text-align: center;
+}
+
+.perfil-etapas li::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 50%;
+  width: 100%;
+  height: 3px;
+  background: #e3d6b8;
+}
+
+.perfil-etapas li:first-child::before {
+  display: none;
+}
+
+.perfil-etapas i {
+  position: relative;
+  z-index: 1;
+  width: 15px;
+  height: 15px;
+  border: 3px solid #e3d6b8;
+  border-radius: 50%;
+  background: var(--branco);
+}
+
+.perfil-etapas li.feita,
+.perfil-etapas li.atual {
+  color: var(--marrom);
+  font-weight: 600;
+}
+
+.perfil-etapas li.feita::before,
+.perfil-etapas li.atual::before {
+  background: var(--dourado);
+}
+
+.perfil-etapas li.feita i {
+  border-color: var(--dourado);
+  background: var(--dourado);
+}
+
+.perfil-etapas li.atual i {
+  border-color: var(--dourado);
+  box-shadow: 0 0 0 4px rgba(201, 164, 92, 0.3);
+}
+
+.perfil-pedido-base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.perfil-pedido-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.perfil-pedido-total {
+  font-family: Georgia, serif;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.perfil-pedido-meta {
+  color: #7a6a52;
+  font-size: 14px;
+}
+
+.perfil-pedido-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.perfil-pedido-acoes button {
+  padding: 10px 16px;
+  border-radius: 100px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.2s ease, filter 0.2s ease, background 0.2s ease;
+}
+
+.perfil-pedido-acoes button:hover {
+  transform: translateY(-1px);
+}
+
+.perfil-botao-detalhes {
+  border: 1px solid #d3c19b;
+  background: transparent;
+  color: var(--marrom);
+}
+
+.perfil-botao-detalhes:hover {
+  background: rgba(201, 164, 92, 0.18);
+}
+
+.perfil-botao-cancelar {
+  border: 1px solid transparent;
+  background: var(--marrom);
+  color: var(--creme);
+}
+
+.perfil-botao-cancelar:hover {
+  background: #9a2d20;
+}
+
+/* Detalhes expandidos */
+
+.perfil-detalhes {
+  display: grid;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px dashed #d3c19b;
+  font-size: 14px;
+}
+
+.perfil-itens {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.perfil-itens li,
+.perfil-detalhes-linha {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.perfil-detalhes-linha {
+  color: #7a6a52;
+}
+
+.perfil-endereco {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(201, 164, 92, 0.14);
+}
+
+.perfil-endereco span {
+  color: var(--marrom);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.perfil-endereco p {
+  margin: 4px 0 0;
+}
+
+/* ---------- Responsivo ---------- */
+
+@media (max-width: 900px) {
+  .perfil-pagina {
+    grid-template-columns: 1fr;
+    padding: 32px 16px 56px;
+  }
+
+  .perfil-lateral {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .perfil-resumo {
+    grid-template-columns: 1fr;
+  }
+
+  .perfil-filtros {
+    width: 100%;
+    border-radius: 16px;
+  }
+
+  .perfil-filtros button {
+    flex: 1 1 auto;
+  }
+
+  .perfil-pedido {
+    padding: 16px;
+  }
+
+  .perfil-etapas {
+    font-size: 11px;
+  }
+
+  .perfil-pedido-acoes,
+  .perfil-pedido-acoes button {
+    width: 100%;
+  }
+}
