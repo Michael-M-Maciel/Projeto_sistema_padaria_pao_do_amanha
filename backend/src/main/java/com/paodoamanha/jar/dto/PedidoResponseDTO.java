@@ -22,7 +22,8 @@ public record PedidoResponseDTO(
         String numero,
         String complemento,
         String pontoReferencia,
-        List<ItemPedidoResponseDTO> itens
+        List<ItemPedidoResponseDTO> itens,
+        String codigoEntrega
 ) {
     public static PedidoResponseDTO de(Pedido pedido) {
         return new PedidoResponseDTO(
@@ -38,7 +39,9 @@ public record PedidoResponseDTO(
                 pedido.getNumero(),
                 pedido.getComplemento(),
                 pedido.getPontoReferencia(),
-                pedido.getItens().stream().map(ItemPedidoResponseDTO::de).toList()
+                pedido.getItens().stream().map(ItemPedidoResponseDTO::de).toList(),
+                // O código só é mostrado ao cliente quando o pedido sai para entrega.
+                pedido.getStatus() == StatusPedido.SAIU_PARA_ENTREGA ? pedido.getCodigoEntrega() : null
         );
     }
 

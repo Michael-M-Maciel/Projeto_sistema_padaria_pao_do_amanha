@@ -25,6 +25,11 @@ public class GerenteExceptionHandler {
         return erro(HttpStatus.BAD_REQUEST, mensagem.isBlank() ? "Dados inválidos." : mensagem);
     }
 
+    @ExceptionHandler(CodigoEntregaInvalidoException.class)
+    public ResponseEntity<ErroDTO> codigoEntregaInvalido(CodigoEntregaInvalidoException e) {
+        return erro(HttpStatus.BAD_REQUEST, e.getMessage());
+    }
+
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<ErroDTO> recursoNaoEncontrado(IllegalArgumentException e) {
         return erro(HttpStatus.NOT_FOUND, e.getMessage());

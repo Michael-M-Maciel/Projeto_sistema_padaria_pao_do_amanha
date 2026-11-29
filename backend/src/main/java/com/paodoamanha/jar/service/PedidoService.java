@@ -19,6 +19,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.security.SecureRandom;
 import java.time.Clock;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -36,6 +37,8 @@ public class PedidoService {
     
     // 1. Injetamos o repositório de usuários para buscar os dados reais
     private final UsuarioRepository usuarioRepository;
+
+    private static final SecureRandom GERADOR_CODIGO = new SecureRandom();
 
     private static final BigDecimal TAXA_ENTREGA = new BigDecimal("5.00");
     private static final BigDecimal VALOR_MINIMO_SUBTOTAL = new BigDecimal("15.00");
@@ -74,6 +77,7 @@ public class PedidoService {
         pedido.setPontoReferencia(dto.pontoReferencia());
         pedido.setFormaPagamento(dto.formaPagamento());
         pedido.setTaxaEntrega(TAXA_ENTREGA); 
+        pedido.setCodigoEntrega(String.format("%04d", GERADOR_CODIGO.nextInt(10000)));
 
         BigDecimal subtotal = BigDecimal.ZERO;
         StringBuilder detalhesPedidoStr = new StringBuilder();

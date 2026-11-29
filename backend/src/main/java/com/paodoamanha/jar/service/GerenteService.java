@@ -5,6 +5,7 @@ import com.paodoamanha.jar.dto.AtualizarStatusPedidoDTO;
 import com.paodoamanha.jar.dto.DashboardGerenteDTO;
 import com.paodoamanha.jar.dto.PedidoGerenteDTO;
 import com.paodoamanha.jar.dto.ProdutoResponseDTO;
+import com.paodoamanha.jar.exception.CodigoEntregaInvalidoException;
 import com.paodoamanha.jar.model.Pedido;
 import com.paodoamanha.jar.model.Produto;
 import com.paodoamanha.jar.model.enums.StatusPedido;
@@ -13,6 +14,8 @@ import com.paodoamanha.jar.repository.ProdutoRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.util.List;
 
 @Service
@@ -59,8 +62,30 @@ public class GerenteService {
             throw new IllegalStateException("Não é possível mudar o pedido de "
                     + pedido.getStatus() + " para " + dto.status() + ".");
         }
+        if (dto.status() == StatusPedido.ENTREGUE) {
+            validarCodigoEntrega(pedido, dto.codigoEntrega());
+        }
         pedido.setStatus(dto.status());
         return PedidoGerenteDTO.de(pedidoRepository.save(pedido));
+    }
+
+    private void validarCodigoEntrega(Pedido pedido, String codigoInformado) {
+        String esperado = pedido.getCodigoEntrega();
+        if (esperado == null || esperado.isBlank()) {
+            return; // pedidos antigos, criados antes do código de entrega
+        }
+
+        String informado = codigoInformado == null ? "" : codigoInformado.trim();
+        if (informado.isEmpty()) {
+            throw new CodigoEntregaInvalidoException("Informe o código de entrega do cliente.");
+        }
+
+        boolean confere = MessageDigest.isEqual(
+                esperado.getBytes(StandardCharsets.UTF_8),
+                informado.getBytes(StandardCharsets.UTF_8));
+        if (!confere) {
+            throw new CodigoEntregaInvalidoException("Código de entrega incorreto.");
+        }
     }
 
     private long quantidade(StatusPedido status) {

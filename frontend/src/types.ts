@@ -38,10 +38,11 @@ export interface Pedido {
   numero: string;
   complemento?: string;
   pontoReferencia?: string;
+  codigoEntrega?: string | null;
   itens: ItemPedido[];
 }
 
-export interface PedidoGerente extends Omit<Pedido, "itens"> {
+export interface PedidoGerente extends Omit<Pedido, "itens" | "codigoEntrega"> {
   nomeCliente: string;
   numeroCliente: string;
   itens: ItemPedidoGerente[];
