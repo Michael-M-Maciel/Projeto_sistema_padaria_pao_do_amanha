@@ -19,4 +19,10 @@ public class UsuarioService {
         return usuarioRepository.findByEmail(email)
                 .orElseThrow(() -> new IllegalArgumentException("Usuário não encontrado."));
     }
+
+    public Usuario atualizarNome(String nome) {
+        Usuario usuario = usuarioLogado();
+        usuario.setNome(nome.trim());
+        return usuarioRepository.save(usuario);
+    }
 }
