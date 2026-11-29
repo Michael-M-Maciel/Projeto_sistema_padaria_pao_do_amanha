@@ -8,9 +8,17 @@ import './VideoOpening.css';
 let aberturaVideoConcluida = false;
 let aberturaVideoTempo = 0;
 
+type HotspotVideoProduto = HotspotProduto & {
+  imagem: string;
+  categoria: string;
+  tone: string;
+  xPct: number;
+  yPct: number;
+};
+
 type VideoOpeningProps = {
   onExploreMenu: () => void;
-  hotspots: HotspotProduto[];
+  hotspots: HotspotVideoProduto[];
   onAddHotspotToCart: (item: {
     id: string;
     name: string;
@@ -72,7 +80,7 @@ export default function VideoOpening({
   const containerRef = useRef<HTMLElement | null>(null);
 
   const [produtoSelecionado, setProdutoSelecionado] =
-    useState<HotspotProduto | null>(null);
+    useState<HotspotVideoProduto | null>(null);
 
   const estadoAnimacao = useRef({
     cenaFinalRevelada: false,
@@ -608,17 +616,18 @@ export default function VideoOpening({
       <Product3DModal
         produto={produtoSelecionado}
         onClose={() => setProdutoSelecionado(null)}
-        onAddToCart={(spot) =>
+        onAddToCart={() => {
+          if (!produtoSelecionado) return;
           onAddHotspotToCart({
-            id: spot.id,
-            name: spot.nome,
-            note: spot.descricao,
-            price: spot.preco,
-            image: spot.imagem,
-            category: spot.categoria,
-            tone: spot.tone,
-          })
-        }
+            id: produtoSelecionado.id,
+            name: produtoSelecionado.nome,
+            note: produtoSelecionado.descricao,
+            price: produtoSelecionado.preco,
+            image: produtoSelecionado.imagem,
+            category: produtoSelecionado.categoria,
+            tone: produtoSelecionado.tone
+          });
+        }}
       />
     </section>
   );

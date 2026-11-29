@@ -21,6 +21,7 @@ Esta tabela usa o código atual como fonte da verdade.
 | RF13 | Notificações automáticas em mudanças de status. | Fora do MVP | `GerenteService.java` altera status, mas não chama uma rotina de notificação automática. |
 | RF14 | Criar e validar cupons. | Fora do MVP | Não existe entidade, serviço ou endpoint de cupom. |
 | RF15 | Avaliar pedido entregue. | Fora do MVP | Não existe entidade, rota ou interface de avaliação. |
+| RF16 | Navegar da Home para a categoria do cardápio ao clicar em um item destacado após o vídeo. | Implementado | `frontend/src/pages/HomePage.tsx` cria links com `?categoria=`; `frontend/src/pages/CatalogPage.tsx` lê o parâmetro após carregar os produtos e rola para a seção existente. |
 
 ## Regras de negócio
 
@@ -38,7 +39,7 @@ Esta tabela usa o código atual como fonte da verdade.
 | --- | --- | --- | --- |
 | RNF01 | Validação de CEP em menos de 2 segundos. | Fora do MVP | Não existe consulta externa de CEP ou área de cobertura. |
 | RNF02 | Senhas com hash e dados completos de cartão não armazenados. | Implementado | `Usuario.senhaHash`; `SecurityConfig.passwordEncoder` usa BCrypt; não há dados de cartão no modelo. |
-| RNF03 | Interface responsiva mobile. | Implementado | `frontend/src/styles.css`; verificado em largura de 390 px em navegação local. |
+| RNF03 | Interface responsiva mobile. | Implementado | `frontend/src/styles.css` inclui regras responsivas e oculta os hotspots em larguras de até 768 px; a validação visual manual por dispositivo permanece pendente. |
 | RNF04 | Disponibilidade no horário comercial. | Parcial | Aplicação local depende dos processos backend/front iniciados; não há monitoramento nem SLA implantado. |
 | RNF05 | Compatibilidade Android/iOS. | Parcial | Frontend web responsivo; não há aplicativo nativo. |
 | RNF06 | Backup diário automático. | Fora do MVP | H2 em arquivo; não há rotina automática de backup/restauração. |

@@ -4,9 +4,8 @@ Esta matriz compara o roteiro/documento A3 fornecido com o código e a documenta
 
 ## Baseline da auditoria
 
-- Branch: `feature/EPatrick`; commit verificado: `142664b` (`2026-11-27`); árvore de trabalho limpa antes desta auditoria.
-- Backend antes das alterações documentais: `.\mvnw.cmd test` — 81 testes, 0 falhas, 0 erros.
-- Frontend antes das alterações documentais: `npm run build` — TypeScript e Vite concluídos.
+- Branch: `feature/EPatrick`; commit verificado: `e80153d` (`2026-11-29`); árvore de trabalho limpa antes desta auditoria.
+- Registro da auditoria anterior (`142664b`, `2026-11-27`): backend com 81 testes, 0 falhas e 0 erros; build frontend com TypeScript e Vite concluídos. Esses comandos não foram repetidos nesta revisão documental.
 - As alterações desta auditoria são documentais; nenhuma regra de negócio, endpoint ou contrato JSON será alterado.
 
 ## Entregáveis acadêmicos e fases
@@ -15,18 +14,18 @@ Esta matriz compara o roteiro/documento A3 fornecido com o código e a documenta
 | --- | --- | --- | --- |
 | 1. Iniciação: abertura e objetivo do projeto | [documento-abertura.md](documento-abertura.md), [README.md](../README.md) | Parcial | O documento existe; papéis e participação individual ainda precisam de confirmação da equipe. |
 | 1. Canvas do modelo de negócio | [business-model-canvas.md](business-model-canvas.md) | Parcial | O Canvas existe; canais e notificações precisam ser descritos como capacidades limitadas do MVP. |
-| 2. Requisitos RF01–RF15, RNF01–RNF07 e RN01–RN05 | [requisitos.md](requisitos.md), matriz XLSX | Parcial | Os requisitos estão registrados; a planilha ainda usa numeração de CT e rastreabilidade da versão inicial. |
+| 2. Requisitos RF01–RF16, RNF01–RNF07 e RN01–RN05 | [requisitos.md](requisitos.md), matriz XLSX | Parcial | `requisitos.md` inclui RF16 para a navegação Home → categoria; a planilha preservada ainda contém RF01–RF15 e usa numeração de CT e rastreabilidade da versão inicial. |
 | 2. Entrevistas e elicitação | DOCX de entrevistas e roteiros em `docs/entrevistas/` | Parcial | As respostas são simuladas; não constituem entrevistas nem gravações reais. |
 | 2. Histórias de usuário e backlog | [historias-backlog.md](historias-backlog.md) | Parcial | O PDF contém US01–US19; o backlog atual reorganiza/agrupa algumas histórias e usa US09 para o painel do gerente. A correspondência está indicada abaixo. |
 | 3. UML: casos de uso, classes, atividades, sequências e DER | Fontes `.puml` em `docs/diagramas/` | Parcial | Os fontes são a referência; não há exportações locais atualizadas de todos os diagramas. O DER inicial também omitia a tabela de tokens de recuperação. |
-| 3. Protótipos das telas mínimas | [prototipos.md](prototipos.md) e imagens conceituais em `frontend/src/docs/prototipos/imagens/` | Parcial | Há conceitos de Home, cardápio e carrinho. Login, cadastro, dashboard e perfil não têm protótipo visual. Não há arquivo Figma confirmado. |
+| 3. Protótipos das telas mínimas | [prototipos.md](prototipos.md) e imagens conceituais em `frontend/src/docs/prototipos/imagens/` | Parcial | Há conceitos visuais de Home, cardápio e carrinho; a Home real e seus hotspots estão descritos em `prototipos.md`. Login, cadastro, dashboard e perfil não têm protótipo visual. Não há arquivo Figma confirmado. |
 | 4. Processo incremental, Scrum/Kanban e papéis | [metodologia-cronograma.md](metodologia-cronograma.md) | Parcial | Incrementos e cronograma estão documentados; papéis são sugestões e cerimônias não estão comprovadas no Git. |
 | 4. Cronograma semanal de dez semanas | [metodologia-cronograma.md](metodologia-cronograma.md) | Atendido com ressalvas | Datas vêm do Git; semanas sem evidência estão marcadas “sem registro no Git”. Sprints 2 e 3 aparecem no mesmo dia. |
 | 4. Definição de Pronto (DoD) | [metodologia-cronograma.md](metodologia-cronograma.md) | Parcial | Testes de backend e build passam; evidências manuais de interface continuam pendentes. |
-| 5. MVP: autenticação, fluxo principal, persistência e painel | Código em `backend/` e `frontend/`; [requisitos.md](requisitos.md) | Parcial | O fluxo principal e o painel de gerente existem. Pagamento real, cobertura por CEP, notificações de status e perfis operacionais continuam fora/parciais. |
+| 5. MVP: autenticação, fluxo principal, persistência e painel | Código em `backend/` e `frontend/`; [requisitos.md](requisitos.md) | Parcial | O fluxo principal inclui hotspots na Home que abrem categorias do catálogo por query string; o painel de gerente existe. Pagamento real, cobertura por CEP, notificações de status e perfis operacionais continuam fora/parciais. |
 | 5. Tecnologias e ferramenta de desenvolvimento | `backend/pom.xml`, `frontend/package.json`, Git | Atendido | Java 21/Spring Boot, React 18/TypeScript/Vite; o histórico inclui commit atribuído ao Cursor Agent. |
 | 6. Plano e execução de testes automatizados | [plano-testes.md](plano-testes.md), `backend/target/surefire-reports/` | Atendido | A suíte atual tem 81 testes aprovados. O número 50 e a classificação CT08–CT10 do PDF estão desatualizados. |
-| 6. Evidências manuais de interface | [evidencias/README.md](evidencias/README.md) | Pendente | CT14–CT29 continuam sem capturas; não foram criadas evidências fictícias. |
+| 6. Evidências manuais de interface | [evidencias/README.md](evidencias/README.md) | Pendente | CT14–CT35 continuam sem capturas; não foram criadas evidências fictícias. |
 | 7. Manual, relatório e roteiro de demonstração/vídeo | [manual-do-usuario.md](manual-do-usuario.md), [relatorio-final.md](relatorio-final.md), [roteiro-demo.md](roteiro-demo.md), [roteiro-video.md](roteiro-video.md) | Parcial | Os roteiros existem; não foi localizada gravação final do vídeo nem confirmação de referências bibliográficas. |
 
 ## Requisitos funcionais
@@ -50,6 +49,7 @@ Status conforme a implementação atual e [requisitos.md](requisitos.md).
 | RF13 | Fora do MVP | Não há notificação automática a cada transição de status. |
 | RF14 | Fora do MVP | Não há cupons. |
 | RF15 | Fora do MVP | Não há avaliações. |
+| RF16 | Implementado | Hotspots da Home abrem a seção do catálogo pelo parâmetro `categoria`; o destino inexistente não provoca salto. |
 
 ## Requisitos não funcionais e regras de negócio
 
@@ -57,7 +57,7 @@ Status conforme a implementação atual e [requisitos.md](requisitos.md).
 | --- | --- | --- |
 | RNF01 | Fora do MVP | Não há validação de cobertura de CEP nem medição de latência desse serviço. |
 | RNF02 | Implementado | Senha armazenada com BCrypt; não há dados de cartão no modelo. |
-| RNF03 | Implementado | Frontend responsivo; a validação visual formal por dispositivos ainda está pendente. |
+| RNF03 | Implementado | O CSS oculta hotspots em larguras de até 768 px; a validação visual formal por dispositivos ainda está pendente. |
 | RNF04 | Parcial | Não há implantação/monitoramento que comprove disponibilidade de 99,9%. |
 | RNF05 | Parcial | Web responsiva, sem aplicativos nativos Android/iOS ou matriz de compatibilidade executada. |
 | RNF06 | Fora do MVP | Não há rotina automática de backup. |
@@ -99,6 +99,6 @@ O backlog atual também registra perfis operacionais como trabalho futuro e sepa
 ## Divergências do PDF e fontes atuais
 
 - O PDF informa 50 testes e marca CT08–CT10 como manuais; o plano atual registra 81 testes automatizados e usa esses IDs para mínimo, horário e troco. Use [plano-testes.md](plano-testes.md) e os relatórios Surefire para resultados atuais.
-- A classificação atual dos RF totaliza sete implementados, quatro parciais e quatro fora do MVP. RF12 é parcial devido ao contato/atalho e ao webhook limitado; use `requisitos.md` para o estado individual de cada requisito.
+- A classificação atual dos RF totaliza oito implementados, quatro parciais e quatro fora do MVP. RF12 é parcial devido ao contato/atalho e ao webhook limitado; use `requisitos.md` para o estado individual de cada requisito.
 - A planilha de requisitos conserva IDs de CT propostos na versão inicial, que não são os IDs executados no plano atual. Eles devem ser lidos como rastreabilidade histórica, não como resultado de teste.
 - O PDF e anexos fornecidos não foram alterados. Dados que dependem de confirmação da equipe, Figma, prints, gravação, webhook no ambiente de demonstração ou referências bibliográficas permanecem pendentes.

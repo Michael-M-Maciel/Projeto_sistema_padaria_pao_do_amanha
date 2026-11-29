@@ -178,6 +178,8 @@ As entrevistas simuladas de 01/11/2026 usam outros nomes fictícios para os mesm
 
 * **RF15:** Avaliação (1 a 5 estrelas) após a entrega.
 
+* **RF16:** Navegar da Home para a categoria do cardápio ao clicar em um item destacado no quadro final do vídeo.
+
 ### 3.3. Requisitos Não Funcionais (RNF)
 
 * **RNF01 (Desempenho):** Validação do CEP e rota em menos de 2 segundos.
@@ -318,13 +320,13 @@ Os arquivos-fonte de modelagem estão em [docs/diagramas/](docs/diagramas/) e s�
 
 A aplicação React está em [`frontend/`](frontend/), com páginas para início, catálogo, carrinho, login, cadastro, recuperação, redefinição de senha, perfil e dashboard. A identidade visual usa tema escuro, dourado e cardápio claro.
 
-1. **Início** — abertura cinematográfica com o vídeo [`padaria03.mp4`](frontend/public/assets/video/padaria03.mp4), chamada para o cardápio e história da padaria. O vídeo toca até o fim e não reinicia ao navegar entre as rotas; recarregar a página inicia a animação novamente. Hotspots de produtos disponíveis usam os dados de `GET /api/catalogo` e abrem uma visualização interativa 3D. A opção de adicionar nessa visualização usa o carrinho existente.
-2. **Catálogo** — produtos vindos de `GET /api/catalogo`, busca, categorias, carrinho persistido e responsividade.
+1. **Início** — abertura com o vídeo [`padaria03.mp4`](frontend/public/assets/video/padaria03.mp4), chamada para o cardápio e história da padaria. O vídeo toca sem loop; os hotspots de Pães, Doces, Croissant, Pão de queijo e Café aparecem somente em `onEnded` e são links para categorias do cardápio. Ao sair da Home, a página é desmontada; ao voltar, o vídeo começa novamente.
+2. **Catálogo** — produtos vindos de `GET /api/catalogo`, busca e categorias. Um link com `?categoria=<id>` rola para a seção correspondente depois do carregamento; sem parâmetro, o catálogo abre normalmente, e um ID inexistente não provoca navegação.
 3. **Carrinho e checkout** — revisão, endereço, pagamento, subtotal, taxa fixa e envio de `POST /api/pedidos`.
 4. **Acompanhamento** — perfil autenticado consulta `GET /api/pedidos` e pode cancelar pedidos em `RECEBIDO`.
 5. **Gerente** — dashboard, pedidos e estoque em rotas protegidas por perfil.
 
-Os hotspots da abertura são limitados aos produtos disponíveis que possuem imagem local mapeada; os demais produtos continuam acessíveis pelo catálogo completo. O carrinho é local até o envio do pedido, que usa a API real. O WhatsApp é um canal de contato/webhook opcional, não um sistema de notificações de status.
+Os hotspots da abertura são links definidos no frontend, não gerados dinamicamente pelos produtos da API. Pães, Croissant e Pão de queijo levam à categoria “Pães e Salgados”; Doces leva a “Doces e Bolos”; Café leva a “Bebidas Quentes”. O seed do backend inclui Café Expresso e Capuccino na categoria “Bebidas”, agrupada como “Bebidas Quentes” no frontend. O carrinho é local até o envio do pedido, que usa a API real. O WhatsApp é um canal de contato/webhook opcional, não um sistema de notificações de status.
 
 A documentação visual detalhada está em [docs/prototipos.md](docs/prototipos.md). Os arquivos atuais em `frontend/src/docs/prototipos/` são imagens de referência, não mockups navegáveis.
 

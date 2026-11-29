@@ -70,4 +70,6 @@ padaria-pao-do-amanha/
 
 O Vite encaminha `/api` para `http://localhost:8080`. Em produção, `VITE_API_URL` pode apontar para outro endereço da API.
 
+Na Home, os hotspots exibidos quando o vídeo termina são links para `/cardapio?categoria=<id-da-seção>`. `CatalogPage.tsx` lê esse parâmetro e, após carregar os produtos, rola para a seção existente; sem parâmetro ou com uma categoria inexistente, não há salto inicial. Ao sair da rota inicial, `HomePage` é desmontada; ao voltar, o vídeo é montado e reproduzido novamente.
+
 O carrinho continua guardado em `localStorage` na chave `paoDoAmanhaCarrinho`, no mesmo formato usado pelo frontend antigo.

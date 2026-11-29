@@ -4,6 +4,8 @@ API REST em Java 21 e Spring Boot 4.1.2. Para configuração local, execução, 
 
 O banco padrão é H2 persistente em `data/paodoamanhadb`; os testes usam H2 em memória. Configure `JWT_SECRET` localmente (obrigatório, mínimo de 32 bytes) antes de executar a aplicação.
 
+No primeiro carregamento, `CargaDadosConfig` inclui Café Expresso e Capuccino na categoria `Bebidas`, além dos demais produtos iniciais. A carga ignora produtos cujo nome já existe. No frontend, `Bebidas` é agrupada como `Bebidas Quentes`.
+
 No PowerShell, dentro desta pasta:
 
 ```powershell

@@ -20,7 +20,9 @@ public class CargaDadosConfig {
                     new Produto("Pão de Queijo Tradicional", "Feito com queijo minas curado", new BigDecimal("4.50"), "Salgados", true),
                     new Produto("Croissant de Manteiga", "Massa folhada francesa artesanal", new BigDecimal("9.00"), "Pães", true),
                     new Produto("Sonho de Creme", "Recheio cremoso com baunilha", new BigDecimal("7.00"), "Doces", true),
-                    new Produto("Broa de Milho", "Broa caseira de milho", new BigDecimal("5.00"), "Pães", false)
+                    new Produto("Broa de Milho", "Broa caseira de milho", new BigDecimal("5.00"), "Pães", false),
+                    new Produto("Café Expresso", "Café preparado na hora", new BigDecimal("5.00"), "Bebidas", true),
+                    new Produto("Capuccino", "Bebida cremosa de café com leite", new BigDecimal("8.00"), "Bebidas", true)
             );
 
             produtosIniciais.stream()
