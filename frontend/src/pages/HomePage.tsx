@@ -6,11 +6,11 @@ import { useCart } from "../contexts/CartContext";
 import type { Produto } from "../types";
 
 const hotspotsHero = [
-  { rotulo: "Pães", produtoTermos: ["pao frances", "pao de queijo", "croissant"], categoria: "paes-e-salgados", left: 46, top: 27, width: 28, height: 33 },
-  { rotulo: "Doces", produtoTermos: ["sonho de creme"], categoria: "doces-e-bolos", left: 60, top: 53, width: 21, height: 9 },
-  { rotulo: "Croissant", produtoTermos: ["croissant"], categoria: "paes-e-salgados", left: 43, top: 59, width: 19, height: 20 },
-  { rotulo: "Pão de queijo", produtoTermos: ["pao de queijo"], categoria: "paes-e-salgados", left: 62, top: 61, width: 23, height: 19 },
-  { rotulo: "Café", produtoTermos: ["cafe expresso", "capuccino"], categoria: "bebidas-quentes", left: 67, top: 41, width: 16, height: 11 }
+  { rotulo: "Pães", produtoTermos: ["pao frances", "pao de queijo", "croissant"], left: 46, top: 27, width: 28, height: 33 },
+  { rotulo: "Doces", produtoTermos: ["sonho de creme"], left: 60, top: 53, width: 21, height: 9 },
+  { rotulo: "Croissant", produtoTermos: ["croissant"], left: 43, top: 59, width: 19, height: 20 },
+  { rotulo: "Pão de queijo", produtoTermos: ["pao de queijo"], left: 62, top: 61, width: 23, height: 19 },
+  { rotulo: "Café", produtoTermos: ["cafe expresso", "capuccino"], left: 67, top: 41, width: 16, height: 11 }
 ];
 
 const visuaisDosProdutos = [
@@ -159,20 +159,6 @@ export function HomePage() {
       {videoTerminou && (
         <div className="hero-hotspot-viewport" aria-label="Categorias em destaque">
           <div className="hero-hotspot-frame">
-            {hotspotsHero.map((hotspot) => (
-              <Link
-                className="hero-hotspot"
-                key={hotspot.rotulo}
-                to={`/cardapio?categoria=${hotspot.categoria}`}
-                style={{
-                  left: `${hotspot.left}%`,
-                  top: `${hotspot.top}%`,
-                  width: `${hotspot.width}%`,
-                  height: `${hotspot.height}%`
-                }}
-                aria-label={`Ver opções de ${hotspot.rotulo.toLowerCase()}`}
-              />
-            ))}
             {hotspotsHero.map((hotspot) => {
               const produto = hotspot.produtoTermos
                 .map((termo) =>
