@@ -3,17 +3,14 @@ import { Link } from "react-router-dom";
 
 const hotspotsHero = [
   { rotulo: "Pães", categoria: "paes-e-salgados", left: 46, top: 27, width: 28, height: 33 },
-  { rotulo: "Pão francês", categoria: "paes-e-salgados", left: 2, top: 41, width: 31, height: 25 },
-  { rotulo: "Doces", categoria: "doces-e-bolos", left: 27, top: 51, width: 24, height: 22 },
-  { rotulo: "Croissant", categoria: "paes-e-salgados", left: 43, top: 59, width: 22, height: 20 },
-  { rotulo: "Pão de queijo", categoria: "paes-e-salgados", left: 62, top: 58, width: 23, height: 22 },
-  { rotulo: "Café", categoria: "bebidas-quentes", left: 67, top: 41, width: 16, height: 15 }
+  { rotulo: "Doces", categoria: "doces-e-bolos", left: 60, top: 53, width: 21, height: 9 },
+  { rotulo: "Croissant", categoria: "paes-e-salgados", left: 43, top: 59, width: 19, height: 20 },
+  { rotulo: "Pão de queijo", categoria: "paes-e-salgados", left: 62, top: 61, width: 23, height: 19 },
+  { rotulo: "Café", categoria: "bebidas-quentes", left: 67, top: 41, width: 16, height: 11 }
 ];
 
 export function HomePage() {
-  const [videoTerminou, setVideoTerminou] = useState(
-    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
+  const [videoTerminou, setVideoTerminou] = useState(false);
 
   return (
     <section className="hero">
@@ -24,7 +21,6 @@ export function HomePage() {
         playsInline
         poster="/assets/imagens/01.jpeg"
         onEnded={() => setVideoTerminou(true)}
-        onError={() => setVideoTerminou(true)}
       >
         <source src="/assets/video/padaria03.mp4" type="video/mp4" />
       </video>
@@ -52,7 +48,7 @@ export function HomePage() {
         </div>
       )}
 
-      <div className="hero-conteudo hero-hotspot-conteudo">
+      <div className="hero-conteudo">
         <p className="rotulo">Fornada quentinha todos os dias</p>
         <h1>PADARIA <span>PÃO DO AMANHÃ</span></h1>
         <p className="slogan">

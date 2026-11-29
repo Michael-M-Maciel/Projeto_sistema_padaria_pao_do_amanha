@@ -1380,20 +1380,19 @@ a {
 
 .hero-hotspot-viewport {
   position: absolute;
-  z-index: 3;
+  z-index: 1;
   inset: 0;
   overflow: hidden;
   container-type: size;
   pointer-events: none;
 }
 
-.hero-hotspot-conteudo {
-  z-index: 4;
+.hero .hero-conteudo {
   pointer-events: none;
 }
 
-.hero-hotspot-conteudo .acoes,
-.hero-hotspot-conteudo .informacoes {
+.hero .hero-conteudo a,
+.hero .hero-conteudo button {
   pointer-events: auto;
 }
 
@@ -1446,6 +1445,10 @@ a {
   white-space: nowrap;
 }
 
+.hero-hotspot[aria-label="Ver opções de croissant"] .hero-hotspot-rotulo {
+  justify-self: end;
+}
+
 @keyframes hero-hotspot-aparecer {
   to {
     opacity: 1;
@@ -1462,5 +1465,11 @@ a {
   .hero-hotspot:hover,
   .hero-hotspot:focus-visible {
     transform: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-hotspot-viewport {
+    display: none;
   }
 }
