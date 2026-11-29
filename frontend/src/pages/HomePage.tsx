@@ -6,6 +6,7 @@ import { useCart } from "../contexts/CartContext";
 import type { Produto } from "../types";
 import VideoOpening from "../components/VideoOpening";
 import type { HotspotProduto } from "../components/Product3DModal";
+import { BakeryTourScroll } from "../components/BakeryTourScroll";
 
 const visuaisDosProdutos = [
   {
@@ -152,6 +153,28 @@ export function HomePage() {
         </p>
       )}
       <p className="vh-home-feedback" aria-live="polite">{mensagem}</p>
+
+      {/* Faixa de transição convidando o usuário a entrar pelos setores da padaria */}
+      <div
+        style={{
+          backgroundColor: "#0F0A07",
+          color: "#F3C677",
+          textAlign: "center",
+          padding: "20px 16px",
+          fontSize: "13px",
+          letterSpacing: "2px",
+          textTransform: "uppercase",
+          borderTop: "1px solid rgba(212, 154, 58, 0.25)"
+        }}
+      >
+        Role para caminhar pelos setores da padaria ↓
+      </div>
+
+      {/* Tour Interativo 3D controlado pelo Scroll */}
+      <BakeryTourScroll
+        catalogo={produtos}
+        onOpenFullMenu={() => navigate("/cardapio")}
+      />
 
       <section className="historia">
         <p className="rotulo">Nossa história</p>
