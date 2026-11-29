@@ -1377,3 +1377,90 @@ a {
     transform: none;
   }
 }
+
+.hero-hotspot-viewport {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  pointer-events: none;
+}
+
+.hero-hotspot-conteudo {
+  z-index: 4;
+  pointer-events: none;
+}
+
+.hero-hotspot-conteudo .acoes,
+.hero-hotspot-conteudo .informacoes {
+  pointer-events: auto;
+}
+
+.hero-hotspot-frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, calc(100cqh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.hero-hotspot {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  color: var(--branco);
+  text-decoration: none;
+  pointer-events: auto;
+  cursor: pointer;
+  opacity: 0;
+  animation: hero-hotspot-aparecer 420ms ease 100ms forwards;
+}
+
+.hero-hotspot:hover,
+.hero-hotspot:focus-visible {
+  z-index: 1;
+  border-color: var(--dourado);
+  background: rgba(201, 164, 92, 0.12);
+  box-shadow: 0 0 18px rgba(201, 164, 92, 0.5);
+  transform: scale(1.03);
+}
+
+.hero-hotspot:focus-visible {
+  outline: 2px solid var(--dourado);
+  outline-offset: 3px;
+}
+
+.hero-hotspot-rotulo {
+  border: 1px solid rgba(201, 164, 92, 0.55);
+  border-radius: 100px;
+  background: rgba(29, 25, 22, 0.82);
+  padding: 5px 9px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@keyframes hero-hotspot-aparecer {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-hotspot {
+    animation: none;
+    opacity: 1;
+    transition: none;
+  }
+
+  .hero-hotspot:hover,
+  .hero-hotspot:focus-visible {
+    transform: none;
+  }
+}

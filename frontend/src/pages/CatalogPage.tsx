@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { apiRequest } from "../api";
 import { ProductImage } from "../components/ProductImage";
 import { useCart } from "../contexts/CartContext";
@@ -51,6 +52,8 @@ export function CatalogPage() {
   const [mensagem, setMensagem] = useState("");
   const { adicionar } = useCart();
   const secoesRef = useRef<Record<string, HTMLElement | null>>({});
+  const categoriaInicialProcessada = useRef(false);
+  const [parametrosBusca] = useSearchParams();
 
   useEffect(() => {
     apiRequest<Produto[]>("/catalogo")
@@ -168,6 +171,22 @@ export function CatalogPage() {
       block: "start"
     });
   }
+
+  useEffect(() => {
+    if (carregando || erro || busca.trim() || categoriaInicialProcessada.current) return;
+
+    const categoriaId = parametrosBusca.get("categoria");
+    const categoria = gruposFiltrados.find(
+      ([nome]) => criarIdCategoria(nome) === categoriaId
+    )?.[0];
+    if (!categoria) return;
+
+    const quadro = window.requestAnimationFrame(() => {
+      categoriaInicialProcessada.current = true;
+      rolarParaCategoria(categoria);
+    });
+    return () => window.cancelAnimationFrame(quadro);
+  }, [busca, carregando, erro, gruposFiltrados, parametrosBusca]);
 
   function adicionarAoCarrinho(produto: Produto) {
     if (!produto.disponivelEstoque) return;
