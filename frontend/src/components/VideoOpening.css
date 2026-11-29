@@ -27,7 +27,7 @@
 
 .vh-texto-destaque {
   color: var(--vh-dourado);
-  font-style: italic;
+  font-style: normal;
 }
 
 .vh-fase-final {
@@ -343,8 +343,7 @@
   font-style: normal;
   font-weight: 500;
   letter-spacing: -0.055em;
-  color: var(--ink);
-  font-size: clamp(1.35rem, 2.2vw, 2.15rem);
+  font-size: clamp(2.25rem, 4.8vw, 4.75rem);
   line-height: 1.28;
   color: var(--vh-creme);
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9);

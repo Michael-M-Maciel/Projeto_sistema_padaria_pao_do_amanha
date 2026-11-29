@@ -10,8 +10,12 @@ export type HotspotProduto = {
   subtitulo: string;
   descricao: string;
   preco: number;
-  imagem?: string;
+  imagem: string;
   categoriaId: string;
+  categoria: string;
+  tone: string;
+  xPct: number;
+  yPct: number;
 };
 
 type Product3DModalProps = {

@@ -8,7 +8,20 @@ interface ProductImageProps {
 const imagensPorNome: Record<string, string> = {
   "pão francês": "/assets/imagens/pao-frances.webp",
   croissant: "/assets/imagens/croissant.webp",
-  "pão de queijo": "/assets/imagens/paodequeijo.webp"
+  "pão de queijo": "/assets/imagens/paodequeijo.webp",
+  "pão doce": "/assets/imagens/pao-doce.webp",
+  cuscuz: "/assets/imagens/cuscuz.webp",
+  "bolo de chocolate": "/assets/imagens/bolo-chocolate.webp",
+  "bolo de milho": "/assets/imagens/bolo-milho.webp",
+  "café expresso": "/assets/imagens/cafe-expresso.webp",
+  "café com leite": "/assets/imagens/cafe-leite.webp",
+  capuccino: "/assets/imagens/capuccino.webp",
+  chá: "/assets/imagens/cha.webp",
+  sonho: "/assets/imagens/sonho.webp",
+  "suco de acerola": "/assets/imagens/suco-acerola.webp",
+  "suco de laranja": "/assets/imagens/suco-laranja.webp",
+  "suco verde": "/assets/imagens/suco-verde.webp",
+  "vitamina de banana": "/assets/imagens/vitamina-banana.webp"
 };
 
 export function ProductImage({ nome, imagem }: ProductImageProps) {
