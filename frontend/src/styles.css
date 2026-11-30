@@ -53,7 +53,8 @@ a {
   justify-content: space-between;
   gap: 20px;
   padding: 14px 5%;
-  background: var(--carvao);
+  backdrop-filter: blur(14px);
+  background: rgba(29, 25, 22, 0.94);
   color: var(--creme);
 }
 
@@ -113,6 +114,33 @@ a {
 .navegacao a.active {
   border-color: var(--dourado);
   color: var(--dourado);
+}
+
+.navegacao-sacola {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 52px;
+  justify-content: center;
+  border: 1px solid rgba(201, 164, 92, 0.55);
+  border-radius: 100px;
+  color: var(--creme);
+  padding: 7px 10px;
+  text-decoration: none;
+}
+
+.navegacao-sacola strong {
+  color: var(--dourado);
+}
+
+.navegacao-sacola-pulando {
+  animation: sacola-pulando 0.48s ease;
+}
+
+@keyframes sacola-pulando {
+  0%, 100% { transform: scale(1); }
+  35% { transform: scale(1.16) rotate(-3deg); }
+  70% { transform: scale(0.96) rotate(2deg); }
 }
 
 .hero {
@@ -854,42 +882,16 @@ a {
   }
 }
 
-.cabecalho {
-  backdrop-filter: blur(14px);
-  background: rgba(29, 25, 22, 0.94);
-}
-
-.navegacao-sacola {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 52px;
-  justify-content: center;
-  border: 1px solid rgba(201, 164, 92, 0.55);
-  border-radius: 100px;
-  color: var(--creme);
-  padding: 7px 10px;
-  text-decoration: none;
-}
-
-.navegacao-sacola strong {
-  color: var(--dourado);
-}
-
-.navegacao-sacola-pulando {
-  animation: sacola-pulando 0.48s ease;
-}
-
-@keyframes sacola-pulando {
-  0%, 100% { transform: scale(1); }
-  35% { transform: scale(1.16) rotate(-3deg); }
-  70% { transform: scale(0.96) rotate(2deg); }
-}
+/* =========================================================
+   TELA DE CARDÁPIO — ESTILO PADARIA ARTESANAL ESCURO & DOURADO
+   ========================================================= */
 
 .cardapio-pagina {
   min-height: 100vh;
-  background: #f5efe6;
-  color: #29251f;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(201, 164, 92, 0.16) 0%, transparent 48%),
+    linear-gradient(180deg, #1c130d 0%, #140e09 100%);
+  color: #fcefdc;
   padding: 64px 5% 110px;
 }
 
@@ -899,30 +901,73 @@ a {
   text-align: left;
 }
 
+.cardapio-topo-selos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
 .cardapio-eyebrow {
-  margin: 0 0 10px;
-  color: #a9731f;
-  font-size: 13px;
+  display: inline-block;
+  margin: 0;
+  padding: 6px 12px;
+  border: 1px solid rgba(201, 164, 92, 0.45);
+  border-radius: 6px;
+  background: rgba(20, 14, 9, 0.85);
+  color: #c9a45c;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
+.cardapio-cafe-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(201, 164, 92, 0.55);
+  border-radius: 100px;
+  background: rgba(36, 25, 17, 0.92);
+  color: #fcefdc;
+  padding: 7px 15px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.cardapio-cafe-pill:hover {
+  transform: translateY(-2px);
+  border-color: #c9a45c;
+  background: #2c1e14;
+}
+
+.cardapio-cafe-pill-icone {
+  display: inline-block;
+  animation: cafe-balanco 2.4s ease-in-out infinite;
+}
+
 .cardapio-cabecalho h1 {
   margin: 0;
+  color: #fcefdc;
   font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(52px, 7vw, 88px);
-  line-height: 0.95;
+  font-size: clamp(50px, 7vw, 84px);
+  line-height: 0.96;
+  text-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
 }
 
 .cardapio-cabecalho h1 span {
-  color: #d9a65f;
+  color: #c9a45c;
 }
 
 .cardapio-cabecalho > p:last-child {
-  max-width: 520px;
+  max-width: 560px;
   margin: 18px 0 0;
-  color: #685e50;
+  color: rgba(252, 239, 220, 0.78);
   font-size: 17px;
   line-height: 1.55;
 }
@@ -945,15 +990,21 @@ a {
   align-items: center;
   max-width: 620px;
   height: 52px;
-  border: 1px solid #d9cdb8;
+  border: 1px solid rgba(201, 164, 92, 0.35);
   border-radius: 100px;
-  background: #fffaf3;
+  background: rgba(36, 25, 17, 0.92);
   padding: 0 18px;
-  box-shadow: 0 8px 20px rgba(74, 54, 31, 0.06);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cardapio-busca-campo:focus-within {
+  border-color: #c9a45c;
+  box-shadow: 0 10px 28px rgba(201, 164, 92, 0.2);
 }
 
 .cardapio-busca-campo span {
-  color: #a9731f;
+  color: #c9a45c;
   font-size: 20px;
 }
 
@@ -963,9 +1014,13 @@ a {
   border: 0;
   outline: 0;
   background: transparent;
-  color: #29251f;
+  color: #fcefdc;
   padding: 0 10px;
   font-size: 16px;
+}
+
+.cardapio-busca-campo input::placeholder {
+  color: rgba(252, 239, 220, 0.48);
 }
 
 .cardapio-chips {
@@ -973,13 +1028,13 @@ a {
   z-index: 15;
   top: 74px;
   display: flex;
-  gap: 8px;
+  gap: 10px;
   max-width: 1180px;
-  margin: 0 auto 38px;
+  margin: 0 auto 42px;
   overflow-x: auto;
-  border-bottom: 1px solid #ded3be;
-  background: rgba(245, 239, 230, 0.96);
-  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(201, 164, 92, 0.22);
+  background: rgba(20, 14, 9, 0.94);
+  backdrop-filter: blur(12px);
   padding: 12px 0;
   scrollbar-width: none;
 }
@@ -991,100 +1046,137 @@ a {
 .cardapio-chips button {
   flex: 0 0 auto;
   min-height: 40px;
-  border: 1px solid #cbb990;
+  border: 1px solid rgba(201, 164, 92, 0.38);
   border-radius: 100px;
-  background: transparent;
-  color: #5f4a2f;
+  background: rgba(36, 25, 17, 0.85);
+  color: #fcefdc;
   cursor: pointer;
-  padding: 8px 16px;
+  padding: 8px 18px;
+  font-size: 14px;
   font-weight: 700;
-  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .cardapio-chips button:hover {
+  border-color: #c9a45c;
   transform: translateY(-1px);
 }
 
 .cardapio-chips .cardapio-chip-ativo {
-  border-color: #d9a65f;
-  background: #d9a65f;
-  color: #352719;
+  border-color: #c9a45c;
+  background: #c9a45c;
+  color: #140e09;
 }
 
 .cardapio-secao {
   max-width: 1180px;
-  margin: 0 auto 70px;
+  margin: 0 auto 68px;
   scroll-margin-top: 150px;
 }
 
 .cardapio-titulo-secao {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-bottom: 22px;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.cardapio-titulo-grupo {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  white-space: nowrap;
 }
 
 .cardapio-titulo-secao h2 {
   margin: 0;
+  color: #fcefdc;
   font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(30px, 4vw, 44px);
-  white-space: nowrap;
+  font-size: clamp(30px, 4vw, 42px);
+}
+
+.cardapio-contador-secao {
+  color: #c9a45c;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
 }
 
 .cardapio-titulo-secao::after {
   content: "";
   flex: 1;
   height: 1px;
-  background: #d5c4a7;
+  background: linear-gradient(90deg, rgba(201, 164, 92, 0.45), rgba(201, 164, 92, 0.08));
 }
 
-.cardapio-titulo-secao span {
+.cardapio-secao-ornamento {
   order: 2;
-  color: #a9731f;
-  font-size: 24px;
+  color: #c9a45c;
+  font-size: 18px;
+}
+
+.cardapio-cafe-trigger {
+  order: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(201, 164, 92, 0.55);
+  border-radius: 100px;
+  background: rgba(36, 25, 17, 0.95);
+  color: #fcefdc;
+  padding: 6px 14px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.cardapio-cafe-trigger:hover {
+  transform: translateY(-2px);
+  background: #c9a45c;
+  color: #140e09;
+}
+
+.cardapio-cafe-icone-animado {
+  font-size: 20px;
+  display: inline-block;
+  animation: cafe-balanco 2.2s ease-in-out infinite;
+}
+
+.cardapio-cafe-trigger small {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+@keyframes cafe-balanco {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  25% { transform: rotate(-6deg) translateY(-1px); }
+  75% { transform: rotate(6deg) translateY(-1px); }
 }
 
 .cardapio-grade {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
+  gap: 20px;
 }
 
 .cardapio-card {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
-  border: 1px solid rgba(107, 78, 42, 0.08);
-  border-radius: 14px;
-  background: #fffaf3;
-  padding: 14px;
-  box-shadow: 0 10px 28px rgba(74, 54, 31, 0.08);
-  transition: transform 0.28s ease, box-shadow 0.28s ease;
-}
-
-.cardapio-card-tom-0 {
-  background: #fff9ed;
-}
-
-.cardapio-card-tom-1 {
-  background: #efe1bd;
-}
-
-.cardapio-card-tom-2 {
-  background: #ead5ca;
-}
-
-.cardapio-card-tom-3 {
-  background: #322a23;
-  color: #fff6e8;
-}
-
-.cardapio-card-tom-3 .cardapio-descricao,
-.cardapio-card-tom-3 .cardapio-numero {
-  color: #dfd2c0;
+  border: 1px solid rgba(201, 164, 92, 0.28);
+  border-radius: 18px;
+  background: linear-gradient(165deg, #241911 0%, #17100b 100%);
+  color: #fcefdc;
+  padding: 15px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.52);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
 }
 
 .cardapio-card:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 16px 34px rgba(74, 54, 31, 0.16);
+  transform: translateY(-6px);
+  border-color: #c9a45c;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.72), 0 0 24px rgba(201, 164, 92, 0.14);
 }
 
 .cardapio-card-topo {
@@ -1092,23 +1184,26 @@ a {
   align-items: center;
   justify-content: space-between;
   min-height: 28px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .cardapio-numero {
-  color: #8d7b62;
+  color: rgba(201, 164, 92, 0.75);
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
 }
 
 .cardapio-badge {
-  border-radius: 100px;
-  background: #d9a65f;
-  color: #352719;
-  padding: 5px 8px;
-  font-size: 11px;
+  border: 1px solid rgba(201, 164, 92, 0.45);
+  border-radius: 6px;
+  background: rgba(20, 14, 9, 0.85);
+  color: #c9a45c;
+  padding: 4px 9px;
+  font-size: 10px;
   font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .cardapio-imagem-wrap,
@@ -1117,8 +1212,9 @@ a {
   width: 100%;
   aspect-ratio: 700 / 470;
   overflow: hidden;
-  border-radius: 10px;
-  background: #dfcfae;
+  border: 1px solid rgba(201, 164, 92, 0.18);
+  border-radius: 12px;
+  background: #120c08;
 }
 
 .cardapio-imagem-wrap img {
@@ -1144,7 +1240,7 @@ a {
   position: absolute;
   z-index: 2;
   inset: 0;
-  background: linear-gradient(100deg, #dfd2bb 20%, #eee4d2 40%, #dfd2bb 60%);
+  background: linear-gradient(100deg, #241911 20%, #332419 40%, #241911 60%);
   background-size: 200% 100%;
   animation: cardapio-esqueleto 1.2s linear infinite;
 }
@@ -1154,30 +1250,44 @@ a {
 }
 
 .cardapio-produto-placeholder {
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px dashed rgba(201, 164, 92, 0.42);
   background:
-    radial-gradient(circle at 20% 20%, rgba(255,255,255,0.55), transparent 28%),
-    linear-gradient(135deg, #e8d7b5, #c79e63);
-  color: #6b4e2a;
+    radial-gradient(circle at 50% 35%, rgba(201, 164, 92, 0.18), transparent 62%),
+    linear-gradient(145deg, #2b1e14, #160f0a);
+  color: #c9a45c;
 }
 
 .cardapio-produto-placeholder span {
-  font-size: clamp(52px, 7vw, 82px);
-  filter: drop-shadow(0 8px 14px rgba(74, 54, 31, 0.18));
+  font-size: clamp(44px, 5vw, 58px);
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.6));
+}
+
+.cardapio-produto-placeholder small {
+  color: rgba(252, 239, 220, 0.62);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .cardapio-card h3 {
   margin: 14px 0 6px;
+  color: #fcefdc;
   font-family: "Playfair Display", Georgia, serif;
   font-size: 20px;
-  line-height: 1.15;
+  line-height: 1.2;
 }
 
 .cardapio-descricao {
+  flex: 1;
   min-height: 44px;
   margin: 0 0 14px;
-  color: #746b5d;
+  color: rgba(252, 239, 220, 0.72);
   font-size: 14px;
   line-height: 1.45;
 }
@@ -1188,42 +1298,43 @@ a {
   justify-content: space-between;
   gap: 10px;
   min-height: 46px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(201, 164, 92, 0.2);
 }
 
 .cardapio-rodape strong {
-  color: #a9731f;
-  font-size: 17px;
-}
-
-.cardapio-card-tom-3 .cardapio-rodape strong {
-  color: #d9a65f;
+  color: #e6c685;
+  font-size: 18px;
 }
 
 .cardapio-adicionar {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   flex: 0 0 auto;
-  border: 0;
+  border: 2px solid #c9a45c;
   border-radius: 50%;
-  background: #d9a65f;
-  color: #352719;
+  background: #140e09;
+  color: #c9a45c;
   cursor: pointer;
-  font-size: 26px;
-  transition: transform 0.18s ease, background 0.18s ease;
+  font-size: 22px;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
 }
 
 .cardapio-adicionar:hover {
   transform: scale(1.08);
-  background: #e7b968;
+  background: #c9a45c;
+  color: #140e09;
 }
 
 .cardapio-card-indisponivel {
   filter: grayscale(0.65);
-  opacity: 0.68;
+  opacity: 0.62;
 }
 
 .cardapio-indisponivel {
-  color: #8a3d32;
+  color: #e07a6c;
   font-size: 12px;
   font-weight: 700;
   text-align: right;
@@ -1236,7 +1347,7 @@ a {
 .cardapio-esqueleto-imagem,
 .cardapio-esqueleto-linha {
   border-radius: 8px;
-  background: linear-gradient(100deg, #dfd2bb 20%, #eee4d2 40%, #dfd2bb 60%);
+  background: linear-gradient(100deg, #241911 20%, #332419 40%, #241911 60%);
   background-size: 200% 100%;
   animation: cardapio-esqueleto 1.2s linear infinite;
 }
@@ -1260,12 +1371,203 @@ a {
   max-width: 1180px;
   margin: 30px auto;
   text-align: center;
-  color: #685e50;
+  color: rgba(252, 239, 220, 0.75);
   font-size: 16px;
 }
 
 .cardapio-erro {
-  color: #9a2d20;
+  color: #f08a7b;
+}
+
+/* Modal animado do Café da Casa */
+.cafe-modal-backdrop {
+  position: fixed;
+  z-index: 95;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(12, 8, 5, 0.78);
+  backdrop-filter: blur(8px);
+  animation: cafe-fade-in 0.25s ease;
+}
+
+.cafe-modal-card {
+  position: relative;
+  width: min(100%, 440px);
+  border: 1px solid rgba(201, 164, 92, 0.45);
+  border-radius: 26px;
+  background: linear-gradient(160deg, #241911 0%, #140e09 100%);
+  color: #fcefdc;
+  padding: 32px 26px 26px;
+  text-align: center;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.78);
+}
+
+.cafe-modal-fechar {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fcefdc;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.cafe-animacao-palco {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 195px;
+  margin-bottom: 10px;
+}
+
+.cafe-aura-dourada {
+  position: absolute;
+  width: 165px;
+  height: 165px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 164, 92, 0.35), transparent 70%);
+  animation: cafe-pulso-aura 3s ease-in-out infinite;
+}
+
+.cafe-ilustracao-svg {
+  position: relative;
+  width: 195px;
+  height: 180px;
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.65));
+}
+
+.cafe-vapor-linha {
+  stroke-dasharray: 56;
+  animation: cafe-subir-vapor 2.6s ease-in-out infinite;
+}
+
+.cafe-vapor-2 {
+  animation-delay: 0.6s;
+}
+
+.cafe-vapor-3 {
+  animation-delay: 1.2s;
+}
+
+.cafe-crema-pulso {
+  animation: cafe-crema 3s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.cafe-grao {
+  position: absolute;
+  width: 10px;
+  height: 14px;
+  border-radius: 50%;
+  background: #c9a45c;
+  opacity: 0.78;
+  animation: cafe-flutuar-grao 3.4s ease-in-out infinite;
+}
+
+.cafe-grao-1 {
+  top: 32px;
+  left: 68px;
+}
+
+.cafe-grao-2 {
+  top: 48px;
+  right: 64px;
+  animation-delay: 1s;
+}
+
+.cafe-grao-3 {
+  bottom: 36px;
+  left: 74px;
+  animation-delay: 1.8s;
+}
+
+@keyframes cafe-subir-vapor {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  45% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes cafe-pulso-aura {
+  0%, 100% { transform: scale(0.95); opacity: 0.75; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes cafe-crema {
+  0%, 100% { opacity: 0.92; }
+  50% { opacity: 1; }
+}
+
+@keyframes cafe-flutuar-grao {
+  0%, 100% { transform: translateY(0) rotate(12deg); }
+  50% { transform: translateY(-8px) rotate(-14deg); }
+}
+
+@keyframes cafe-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.cafe-modal-tag {
+  color: #c9a45c;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.cafe-modal-card h2 {
+  margin: 8px 0 10px;
+  color: #c9a45c;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 28px;
+}
+
+.cafe-modal-card p {
+  margin: 0 0 22px;
+  color: rgba(252, 239, 220, 0.8);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.cafe-modal-acoes {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.cafe-modal-botao-principal,
+.cafe-modal-botao-secundario {
+  min-height: 42px;
+  padding: 10px 18px;
+  border-radius: 100px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cafe-modal-botao-principal {
+  border: 0;
+  background: #c9a45c;
+  color: #140e09;
+}
+
+.cafe-modal-botao-secundario {
+  border: 1px solid rgba(201, 164, 92, 0.55);
+  background: transparent;
+  color: #fcefdc;
 }
 
 .cardapio-toast {
@@ -1274,10 +1576,11 @@ a {
   right: 24px;
   bottom: 24px;
   min-height: 0;
-  border-radius: 10px;
-  background: #1d1916;
-  color: #fffaf3;
-  padding: 0 18px;
+  border-radius: 100px;
+  background: #241911;
+  color: #fcefdc;
+  border: 1px solid rgba(201, 164, 92, 0.55);
+  padding: 0 20px;
   opacity: 0;
   transform: translateY(12px);
   pointer-events: none;
@@ -1285,7 +1588,7 @@ a {
 }
 
 .cardapio-toast:not(:empty) {
-  min-height: 48px;
+  min-height: 46px;
   display: flex;
   align-items: center;
   opacity: 1;
@@ -1319,28 +1622,45 @@ a {
   }
 
   .cardapio-cabecalho h1 {
-    font-size: clamp(44px, 15vw, 64px);
+    font-size: clamp(42px, 14vw, 62px);
   }
 
   .cardapio-busca {
-    margin-top: 26px;
+    margin-top: 24px;
   }
 
   .cardapio-chips {
+    top: 52px;
     width: calc(100% + 32px);
     max-width: none;
     margin-left: -16px;
     padding-right: 16px;
     padding-left: 16px;
+    background: #140e09;
+  }
+
+  .cardapio-chips::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: 28px;
+    background: #140e09;
+  }
+
+  .cardapio-titulo-grupo {
+    flex-direction: column;
+    gap: 2px;
   }
 
   .cardapio-grade {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    gap: 12px;
   }
 
   .cardapio-card {
-    padding: 9px;
+    padding: 10px;
   }
 
   .cardapio-card h3 {
@@ -1348,7 +1668,7 @@ a {
   }
 
   .cardapio-descricao {
-    min-height: 58px;
+    min-height: 54px;
     font-size: 13px;
   }
 
@@ -1360,21 +1680,6 @@ a {
     max-width: 90px;
   }
 
-  .cardapio-chips {
-    top: 52px;
-    background: #f5efe6;
-  }
-
-  .cardapio-chips::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 100%;
-    height: 28px;
-    background: #f5efe6;
-  }
-
   .cardapio-toast {
     top: auto;
     bottom: 86px;
@@ -1382,7 +1687,6 @@ a {
     right: auto;
     width: max-content;
     max-width: calc(100% - 48px);
-    border-radius: 100px;
     white-space: nowrap;
     justify-content: center;
     text-align: center;
@@ -1413,7 +1717,12 @@ a {
   .cardapio-reveal,
   .cardapio-card,
   .cardapio-adicionar,
-  .cardapio-toast {
+  .cardapio-toast,
+  .cardapio-cafe-pill-icone,
+  .cardapio-cafe-icone-animado,
+  .cafe-vapor-linha,
+  .cafe-aura-dourada,
+  .cafe-grao {
     animation: none;
     transition: none;
   }
@@ -1423,6 +1732,10 @@ a {
     transform: none;
   }
 }
+
+/* =========================================================
+   HOTSPOTS E MODAL 3D DA HOME
+   ========================================================= */
 
 .hero-hotspot-viewport {
   position: absolute;
@@ -1694,7 +2007,6 @@ a {
     opacity: 1;
     transition: none;
   }
-
 }
 
 @media (max-width: 768px) {
