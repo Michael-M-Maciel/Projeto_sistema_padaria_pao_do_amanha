@@ -11,24 +11,48 @@ import { BakeryTourScroll } from "../components/BakeryTourScroll";
 const visuaisDosProdutos = [
   {
     termo: "pao frances",
+    rotulo: "Pães",
+    categoriaId: "paes-e-salgados",
     imagem: "/assets/imagens/pao-frances.webp",
     tone: "sand",
-    xPct: 0.19,
-    yPct: 0.44
+    xPct: 0.61,
+    yPct: 0.35
   },
   {
     termo: "pao de queijo",
+    rotulo: "Pão de queijo",
+    categoriaId: "paes-e-salgados",
     imagem: "/assets/imagens/paodequeijo.webp",
     tone: "rose",
     xPct: 0.72,
-    yPct: 0.68
+    yPct: 0.76
   },
   {
     termo: "croissant",
+    rotulo: "Croissant",
+    categoriaId: "paes-e-salgados",
     imagem: "/assets/imagens/croissant.webp",
     tone: "amber",
-    xPct: 0.88,
-    yPct: 0.68
+    xPct: 0.53,
+    yPct: 0.66
+  },
+  {
+    termo: "cafe expresso",
+    rotulo: "Café",
+    categoriaId: "bebidas-quentes",
+    imagem: "",
+    tone: "coffee",
+    xPct: 0.76,
+    yPct: 0.46
+  },
+  {
+    termo: "sonho de creme",
+    rotulo: "Doces",
+    categoriaId: "doces-e-bolos",
+    imagem: "",
+    tone: "cream",
+    xPct: 0.72,
+    yPct: 0.58
   }
 ];
 
@@ -39,20 +63,22 @@ function normalizar(texto: string) {
     .toLowerCase();
 }
 
-function criarIdCategoria(categoria: string) {
-  return normalizar(categoria)
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
-}
+type HotspotHome = HotspotProduto & {
+  imagem: string;
+  categoria: string;
+  tone: string;
+  xPct: number;
+  yPct: number;
+  rotulo: string;
+};
 
-function criarHotspots(produtos: Produto[]): HotspotProduto[] {
+function criarHotspots(produtos: Produto[]): HotspotHome[] {
   return produtos.flatMap((produto) => {
     if (!produto.disponivelEstoque) return [];
 
     const visual = visuaisDosProdutos.find(({ termo }) =>
       normalizar(produto.nome).includes(termo)
     );
-
     if (!visual) return [];
 
     return [{
@@ -62,7 +88,8 @@ function criarHotspots(produtos: Produto[]): HotspotProduto[] {
       descricao: produto.descricao || "Confira este produto no cardápio.",
       preco: Number(produto.preco),
       imagem: visual.imagem,
-      categoriaId: criarIdCategoria(produto.categoria),
+      categoriaId: visual.categoriaId,
+      rotulo: visual.rotulo,
       categoria: produto.categoria,
       tone: visual.tone,
       xPct: visual.xPct,
@@ -75,12 +102,18 @@ export function HomePage() {
   const [produtos, setProdutos] = useState<Produto[]>([]);
   const [erroCatalogo, setErroCatalogo] = useState(false);
   const [mensagem, setMensagem] = useState("");
-
   const { token, perfil, nome, sair } = useAuth();
   const { adicionar, quantidade, numeroAnimacao } = useCart();
-
   const navigate = useNavigate();
   const mensagemTimeout = useRef<number | null>(null);
+  const [sacolaPulando, setSacolaPulando] = useState(false);
+
+  useEffect(() => {
+    if (numeroAnimacao === 0) return;
+    setSacolaPulando(true);
+    const timeout = window.setTimeout(() => setSacolaPulando(false), 500);
+    return () => window.clearTimeout(timeout);
+  }, [numeroAnimacao]);
 
   useEffect(() => {
     let cancelado = false;
@@ -104,16 +137,10 @@ export function HomePage() {
     }
   }, []);
 
-  const hotspots = useMemo(
-    () => criarHotspots(produtos),
-    [produtos]
-  );
+  const hotspots = useMemo(() => criarHotspots(produtos), [produtos]);
 
   function adicionarProduto(item: { id: string; name: string }) {
-    const produto = produtos.find(
-      (atual) => String(atual.idProduto) === item.id
-    );
-
+    const produto = produtos.find((atual) => String(atual.idProduto) === item.id);
     if (!produto || !produto.disponivelEstoque) {
       setMensagem("Este produto não está disponível no momento.");
       return;
@@ -121,15 +148,10 @@ export function HomePage() {
 
     adicionar(produto);
     setMensagem(`${produto.nome} adicionado à sacola.`);
-
     if (mensagemTimeout.current !== null) {
       window.clearTimeout(mensagemTimeout.current);
     }
-
-    mensagemTimeout.current = window.setTimeout(
-      () => setMensagem(""),
-      2500
-    );
+    mensagemTimeout.current = window.setTimeout(() => setMensagem(""), 2500);
   }
 
   const linkMaps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
@@ -147,31 +169,18 @@ export function HomePage() {
         authButton={
           <nav className="vh-home-navigation" aria-label="Navegação principal">
             <Link to="/cardapio">Cardápio</Link>
-
             <Link
-              key={numeroAnimacao}
-              className={`vh-home-navigation-cart ${
-                numeroAnimacao > 0 ? "navegacao-sacola-pulando" : ""
-              }`}
+              className={`vh-home-navigation-cart ${sacolaPulando ? "navegacao-sacola-pulando" : ""}`}
               to="/carrinho"
               aria-label={`Abrir sacola com ${quantidade} itens`}
             >
               Sacola <strong>{quantidade}</strong>
             </Link>
-
             {token ? (
               <>
-                <Link to="/perfil" aria-label={`Perfil de ${nome || "cliente"}`}>
-                  Perfil
-                </Link>
-
-                {perfil === "GERENTE" && (
-                  <Link to="/dashboard">Painel</Link>
-                )}
-
-                <button type="button" onClick={sair}>
-                  Sair
-                </button>
+                <Link to="/perfil" aria-label={`Perfil de ${nome || "cliente"}`}>Perfil</Link>
+                {perfil === "GERENTE" && <Link to="/dashboard">Painel</Link>}
+                <button type="button" onClick={sair}>Sair</button>
               </>
             ) : (
               <Link to="/login">Entrar</Link>
@@ -185,12 +194,9 @@ export function HomePage() {
           Não foi possível carregar os produtos interativos. O cardápio continua disponível.
         </p>
       )}
+      <p className="vh-home-feedback" aria-live="polite">{mensagem}</p>
 
-      <p className="vh-home-feedback" aria-live="polite">
-        {mensagem}
-      </p>
-
-      {/* Faixa de transição */}
+      {/* Faixa de transição convidando o usuário a entrar pelos setores da padaria */}
       <div
         style={{
           backgroundColor: "#0F0A07",
@@ -206,7 +212,7 @@ export function HomePage() {
         Role para caminhar pelos setores da padaria ↓
       </div>
 
-      {/* Tour Interativo 3D */}
+      {/* Tour Interativo 3D controlado pelo Scroll */}
       <BakeryTourScroll
         catalogo={produtos}
         onOpenFullMenu={() => navigate("/cardapio")}
@@ -214,9 +220,7 @@ export function HomePage() {
 
       <section className="historia">
         <p className="rotulo">Nossa história</p>
-
         <h2>Uma tradição que atravessa gerações</h2>
-
         <p>
           Nossa jornada começou com o sonho e as mãos calejadas do vô Francisco.
           Hoje, três gerações depois, continuamos fazendo pão com carinho e receita de família.
