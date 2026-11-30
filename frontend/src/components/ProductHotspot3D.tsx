@@ -96,6 +96,16 @@ export const ProductHotspot3D: React.FC<Props> = ({ item, onAddToCart }) => {
             transition: 'transform 0.1s ease-out',
           }}
         >
+          <div
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              top: 0,
+              bottom: 0,
+              width: '16px',
+              ...(openToLeft ? { right: '-16px' } : { left: '-16px' }),
+            }}
+          />
           <h4 style={{ margin: 0, fontSize: '21px', color: '#F3C677', fontWeight: 700, lineHeight: 1.25 }}>
             {produto.nome}
           </h4>

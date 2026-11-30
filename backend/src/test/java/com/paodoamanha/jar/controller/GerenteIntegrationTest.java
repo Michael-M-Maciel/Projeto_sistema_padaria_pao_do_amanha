@@ -26,6 +26,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -213,6 +214,83 @@ class GerenteIntegrationTest {
                 .andExpect(jsonPath("$.status").value(409))
                 .andExpect(jsonPath("$.mensagem").value(
                         "Não é possível mudar o pedido de " + atual + " para " + novo + "."));
+    }
+
+    @Test
+    void gerenteNaoConfirmaEntregaSemCodigo() throws Exception {
+        prepararPedidoEmRotaComCodigo("4821");
+
+        mockMvc.perform(patch("/api/gerente/pedidos/{id}/status", pedido.getIdPedido())
+                        .header("Authorization", "Bearer " + tokenDe(gerente))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"status\":\"ENTREGUE\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.mensagem").value("Informe o código de entrega do cliente."));
+
+        assertThat(pedidoRepository.findById(pedido.getIdPedido()).orElseThrow().getStatus())
+                .isEqualTo(StatusPedido.SAIU_PARA_ENTREGA);
+    }
+
+    @Test
+    void gerenteNaoConfirmaEntregaComCodigoIncorreto() throws Exception {
+        prepararPedidoEmRotaComCodigo("4821");
+
+        mockMvc.perform(patch("/api/gerente/pedidos/{id}/status", pedido.getIdPedido())
+                        .header("Authorization", "Bearer " + tokenDe(gerente))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"status\":\"ENTREGUE\",\"codigoEntrega\":\"0000\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.mensagem").value("Código de entrega incorreto."));
+
+        assertThat(pedidoRepository.findById(pedido.getIdPedido()).orElseThrow().getStatus())
+                .isEqualTo(StatusPedido.SAIU_PARA_ENTREGA);
+    }
+
+    @Test
+    void gerenteConfirmaEntregaComCodigoCorreto() throws Exception {
+        prepararPedidoEmRotaComCodigo("4821");
+
+        mockMvc.perform(patch("/api/gerente/pedidos/{id}/status", pedido.getIdPedido())
+                        .header("Authorization", "Bearer " + tokenDe(gerente))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"status\":\"ENTREGUE\",\"codigoEntrega\":\"4821\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("ENTREGUE"));
+    }
+
+    @Test
+    void gerenteNaoVeOCodigoDeEntrega() throws Exception {
+        prepararPedidoEmRotaComCodigo("4821");
+
+        mockMvc.perform(get("/api/gerente/pedidos")
+                        .header("Authorization", "Bearer " + tokenDe(gerente)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].codigoEntrega").doesNotExist());
+    }
+
+    @Test
+    void clienteSoVeOCodigoQuandoPedidoSaiuParaEntrega() throws Exception {
+        pedido.setCodigoEntrega("4821");
+        pedidoRepository.save(pedido);
+
+        mockMvc.perform(get("/api/pedidos")
+                        .header("Authorization", "Bearer " + tokenDe(cliente)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].codigoEntrega").doesNotExist());
+
+        pedido.setStatus(StatusPedido.SAIU_PARA_ENTREGA);
+        pedidoRepository.save(pedido);
+
+        mockMvc.perform(get("/api/pedidos")
+                        .header("Authorization", "Bearer " + tokenDe(cliente)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].codigoEntrega").value("4821"));
+    }
+
+    private void prepararPedidoEmRotaComCodigo(String codigo) {
+        pedido.setStatus(StatusPedido.SAIU_PARA_ENTREGA);
+        pedido.setCodigoEntrega(codigo);
+        pedidoRepository.save(pedido);
     }
 
     private Pedido criarPedido(StatusPedido status) {

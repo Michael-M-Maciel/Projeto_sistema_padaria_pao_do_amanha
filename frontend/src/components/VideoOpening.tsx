@@ -11,6 +11,7 @@ let aberturaVideoTempo = 0;
 type HotspotVideoProduto = HotspotProduto & {
   imagem: string;
   categoria: string;
+  rotulo?: string;
   tone: string;
   xPct: number;
   yPct: number;
@@ -434,6 +435,17 @@ export default function VideoOpening({
     }
   };
 
+  useEffect(() => {
+    if (!estadoAnimacao.current.cenaFinalRevelada) return;
+    gsap.to('.vh-hotspot', {
+      autoAlpha: 1,
+      y: 0,
+      duration: 0.85,
+      stagger: 0.1,
+      ease: 'power3.out',
+    });
+  }, [hotspots]);
+
   return (
     <section
       ref={containerRef}
@@ -467,7 +479,7 @@ export default function VideoOpening({
         />
       </div>
 
-      {/* HOTSPOTS INTERATIVOS SOBRE O VÍDEO */}
+      {/* HOTSPOTS INTERATIVOS SOBRE O VÍDEO (EXIBEM INFORMAÇÕES + 3D AO CLICAR) */}
       {hotspots.map((spot) => (
         <button
           key={spot.id}
@@ -481,7 +493,7 @@ export default function VideoOpening({
           aria-label={`Ver ${spot.nome} em 3D`}
         >
           <span className="vh-hotspot-dot" />
-          <span>{spot.nome}</span>
+          <span>{spot.rotulo ?? spot.nome}</span>
         </button>
       ))}
 
@@ -536,7 +548,7 @@ export default function VideoOpening({
             />
           </svg>
           <div className="vh-logo-textos">
-            <span className="vh-logo-sub">PADARIA</span>
+            <span className="vh-logo-sub">PADARIA ARTESANAL</span>
             <p className="vh-logo-titulo">
               Pão do <span className="vh-texto-destaque">Amanhã</span>
             </p>
@@ -562,7 +574,7 @@ export default function VideoOpening({
               <circle cx="12" cy="10" r="2.5" />
             </svg>
             <div>
-              <small>Endereço</small>
+              <small>Onde estamos</small>
               <p>{addressLabel}</p>
             </div>
           </a>
@@ -572,21 +584,13 @@ export default function VideoOpening({
 
       <div className="vh-rodape-hero">
         <div className="vh-bloco-editorial vh-fase-final">
-          <div className="vh-badge-fornada">
-            <span className="vh-ponto-pulso" />
-            <span>FORNADA QUENTINHA TODOS OS DIAS</span>
-          </div>
-
-          <h1 className="vh-slogan">
-            PADARIA
-            <br />
-            <span className="vh-texto-destaque">PÃO DO</span>
-            <br />
-            <span className="vh-texto-destaque">AMANHÃ</span>
+          <h1 className="vh-titulo-marca">
+            PADARIA <span>PÃO DO AMANHÃ</span>
           </h1>
 
-          <p className="vh-subtitulo">
-            O sabor da tradição e o carinho do pão quentinho, entregues na sua mesa todos os dias.
+          <p className="vh-slogan-texto">
+            O sabor da tradição e o carinho do pão quentinho, entregues na sua
+            mesa todos os dias.
           </p>
 
           <div className="vh-linha-acoes">
@@ -595,8 +599,7 @@ export default function VideoOpening({
               className="vh-botao-cardapio"
               onClick={onExploreMenu}
             >
-              <span>VER CARDÁPIO E COMPRAR</span>
-
+              <span>Ver cardápio & comprar</span>
               <svg
                 className="vh-icone-sacola"
                 viewBox="0 0 24 24"
@@ -608,6 +611,36 @@ export default function VideoOpening({
                 <path d="M9 7V5a3 3 0 0 1 6 0v2" />
               </svg>
             </button>
+          </div>
+        </div>
+
+        <div className="vh-informacoes">
+          <a
+            href={whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Conversar no WhatsApp: ${phoneLabel}`}
+            title="Fale conosco no WhatsApp"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <img
+              src="/images/whatsapp.png"
+              alt="WhatsApp"
+              style={{
+                width: '40px',
+                height: '40px',
+                borderRadius: '10px',
+                objectFit: 'contain',
+              }}
+            />
+          </a>
+          <div>
+            <small>Horário</small>
+            <strong>Todos os dias, das 06h às 20h</strong>
           </div>
         </div>
       </div>
@@ -632,7 +665,7 @@ export default function VideoOpening({
             price: produtoSelecionado.preco,
             image: produtoSelecionado.imagem,
             category: produtoSelecionado.categoria,
-            tone: produtoSelecionado.tone,
+            tone: produtoSelecionado.tone
           });
         }}
       />
