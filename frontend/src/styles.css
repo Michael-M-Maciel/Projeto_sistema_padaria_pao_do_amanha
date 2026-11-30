@@ -488,6 +488,10 @@ a {
   font-weight: bold;
 }
 
+.aviso-funcionamento.fechado {
+  background: #9a2d20;
+}
+
 .cabecalho-pagina-carrinho {
   max-width: 1180px;
   margin: 0 auto;
@@ -513,6 +517,7 @@ a {
 .conteudo-carrinho {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 360px;
+  align-items: start;
   gap: 24px;
   max-width: 1180px;
   margin: 0 auto;
@@ -718,6 +723,11 @@ a {
 
 .pagina-central {
   text-align: center;
+}
+
+.pagina-central a {
+  color: var(--marrom);
+  font-weight: 700;
 }
 
 @media (max-width: 700px) {
@@ -1301,7 +1311,7 @@ a {
 
 @media (max-width: 700px) {
   .navegacao-sacola {
-    display: none;
+    display: inline-flex;
   }
 
   .cardapio-pagina {
@@ -1350,16 +1360,45 @@ a {
     max-width: 90px;
   }
 
+  .cardapio-chips {
+    top: 52px;
+    background: #f5efe6;
+  }
+
+  .cardapio-chips::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: 28px;
+    background: #f5efe6;
+  }
+
   .cardapio-toast {
-    right: 12px;
-    bottom: 82px;
-    left: 12px;
+    top: auto;
+    bottom: 86px;
+    left: 50%;
+    right: auto;
+    width: max-content;
+    max-width: calc(100% - 48px);
+    border-radius: 100px;
+    white-space: nowrap;
     justify-content: center;
     text-align: center;
   }
 
+  .cardapio-toast:not(:empty) {
+    transform: translateX(-50%);
+  }
+
   .sacola-flutuante {
     display: flex;
+  }
+
+  html[data-sacola="visivel"] .vh-rodape-hero,
+  html[data-sacola="visivel"] .cardapio-pagina {
+    padding-bottom: 92px;
   }
 }
 

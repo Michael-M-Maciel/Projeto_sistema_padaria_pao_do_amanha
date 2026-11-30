@@ -28,6 +28,11 @@ public class GerenteController {
         return ResponseEntity.ok(gerenteService.dashboard());
     }
 
+    @GetMapping("/produtos")
+    public ResponseEntity<List<ProdutoResponseDTO>> listarProdutos() {
+        return ResponseEntity.ok(gerenteService.listarProdutos());
+    }
+
     @GetMapping("/pedidos")
     public ResponseEntity<List<PedidoGerenteDTO>> listarPedidos() {
         return ResponseEntity.ok(gerenteService.listarPedidos());

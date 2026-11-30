@@ -16,6 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
+import java.util.Comparator;
 import java.util.List;
 
 @Service
@@ -39,6 +40,15 @@ public class GerenteService {
                 quantidade(StatusPedido.ENTREGUE),
                 quantidade(StatusPedido.CANCELADO)
         );
+    }
+
+    @Transactional(readOnly = true)
+    public List<ProdutoResponseDTO> listarProdutos() {
+        return produtoRepository.findAll().stream()
+                .sorted(Comparator.comparing(Produto::getCategoria, Comparator.nullsLast(String::compareToIgnoreCase))
+                        .thenComparing(Produto::getNome, Comparator.nullsLast(String::compareToIgnoreCase)))
+                .map(ProdutoResponseDTO::de)
+                .toList();
     }
 
     @Transactional(readOnly = true)

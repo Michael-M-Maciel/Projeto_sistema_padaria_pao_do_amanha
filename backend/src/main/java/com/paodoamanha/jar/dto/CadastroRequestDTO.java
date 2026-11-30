@@ -17,11 +17,16 @@ public record CadastroRequestDTO(
 
         @NotBlank(message = "Informe o número de WhatsApp.")
         @Size(max = 20, message = "O número deve ter no máximo 20 caracteres.")
-        @Pattern(regexp = "\\+?[0-9]{10,13}", message = "Informe um número de WhatsApp válido.")
+        @Pattern(regexp = "^[+0-9()\\s-]{10,20}$", message = "Informe o WhatsApp com DDD. Exemplo: (81) 98888-7766.")
         String numero,
 
         @NotBlank(message = "Informe a senha.")
         @Size(min = 8, max = 72, message = "A senha deve ter entre 8 e 72 caracteres.")
         String senha
 ) {
+    public CadastroRequestDTO {
+        if (numero != null) {
+            numero = numero.replaceAll("\\D", "");
+        }
+    }
 }

@@ -24,7 +24,10 @@ public class CadastroService {
     // O cadastro público cria sempre um CLIENTE; os demais perfis não podem ser escolhidos aqui
     public Usuario cadastrar(CadastroRequestDTO dto) {
         String email = dto.email().trim().toLowerCase();
-        String numero = dto.numero().trim();
+        String numero = dto.numero() == null ? "" : dto.numero().replaceAll("\\D", "");
+        if (numero.length() < 10 || numero.length() > 13) {
+            throw new IllegalArgumentException("Informe o WhatsApp com DDD. Exemplo: (81) 98888-7766.");
+        }
 
         if (usuarioRepository.existsByEmail(email)) {
             throw new EmailJaCadastradoException();

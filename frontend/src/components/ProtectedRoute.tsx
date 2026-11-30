@@ -1,4 +1,4 @@
-import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { Link, Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 
 interface ProtectedRouteProps {
@@ -15,10 +15,11 @@ export function ProtectedRoute({ gerente = false }: ProtectedRouteProps) {
 
   if (gerente && perfil !== "GERENTE") {
     return (
-      <main className="pagina-central">
-        <h1>Acesso permitido somente para gerentes.</h1>
-        <p>Entre com uma conta que tenha perfil de gerente.</p>
-      </main>
+        <main className="pagina-central">
+          <h1>Acesso permitido somente para gerentes.</h1>
+          <p>Sua conta não abre o painel. Você pode continuar pelo perfil ou pelo cardápio.</p>
+          <p><Link to="/perfil">Ir para o meu perfil</Link></p>
+        </main>
     );
   }
 

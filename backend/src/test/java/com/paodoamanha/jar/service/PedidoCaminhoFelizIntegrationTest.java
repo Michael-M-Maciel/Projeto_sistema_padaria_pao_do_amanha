@@ -82,7 +82,7 @@ class PedidoCaminhoFelizIntegrationTest {
     @Transactional
     void criaPedidoComTotalTaxaEItensPersistidos() {
         CriarPedidoDTO dto = new CriarPedidoDTO(
-                "50000-000",
+                "54410-000",
                 "Rua de Teste",
                 "10",
                 null,

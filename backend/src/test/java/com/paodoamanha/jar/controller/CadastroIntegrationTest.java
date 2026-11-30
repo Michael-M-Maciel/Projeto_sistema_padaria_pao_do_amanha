@@ -1,6 +1,8 @@
 package com.paodoamanha.jar.controller;
 
 import com.paodoamanha.jar.model.Usuario;
+import com.paodoamanha.jar.repository.PedidoRepository;
+import com.paodoamanha.jar.repository.RecuperacaoSenhaTokenRepository;
 import com.paodoamanha.jar.repository.UsuarioRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -31,10 +33,18 @@ class CadastroIntegrationTest {
     private UsuarioRepository usuarioRepository;
 
     @Autowired
+    private PedidoRepository pedidoRepository;
+
+    @Autowired
+    private RecuperacaoSenhaTokenRepository recuperacaoSenhaTokenRepository;
+
+    @Autowired
     private PasswordEncoder passwordEncoder;
 
     @BeforeEach
     void limparUsuarios() {
+        recuperacaoSenhaTokenRepository.deleteAll();
+        pedidoRepository.deleteAll();
         usuarioRepository.deleteAll();
     }
 
@@ -130,7 +140,16 @@ class CadastroIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(corpoCadastro("Maria", "maria@teste.com", "123", SENHA)))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.mensagem").value("Informe um número de WhatsApp válido."));
+                .andExpect(jsonPath("$.mensagem").value("Informe o WhatsApp com DDD. Exemplo: (81) 98888-7766."));
+    }
+
+    @Test
+    void numeroComMascaraEhAceito() throws Exception {
+        mockMvc.perform(post("/api/auth/cadastro")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(corpoCadastro("Maria", "maria@teste.com", "(81) 98888-7766", SENHA)))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.numero").value("81988887766"));
     }
 
     @Test
