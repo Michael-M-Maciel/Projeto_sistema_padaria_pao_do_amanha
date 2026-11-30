@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { apiRequest } from "../api";
-import { useAuth } from "../contexts/AuthContext";
 import { useCart } from "../contexts/CartContext";
 import type { Produto } from "../types";
 import VideoOpening from "../components/VideoOpening";
@@ -102,18 +101,9 @@ export function HomePage() {
   const [produtos, setProdutos] = useState<Produto[]>([]);
   const [erroCatalogo, setErroCatalogo] = useState(false);
   const [mensagem, setMensagem] = useState("");
-  const { token, perfil, nome, sair } = useAuth();
-  const { adicionar, quantidade, numeroAnimacao } = useCart();
+  const { adicionar } = useCart();
   const navigate = useNavigate();
   const mensagemTimeout = useRef<number | null>(null);
-  const [sacolaPulando, setSacolaPulando] = useState(false);
-
-  useEffect(() => {
-    if (numeroAnimacao === 0) return;
-    setSacolaPulando(true);
-    const timeout = window.setTimeout(() => setSacolaPulando(false), 500);
-    return () => window.clearTimeout(timeout);
-  }, [numeroAnimacao]);
 
   useEffect(() => {
     let cancelado = false;
@@ -166,27 +156,7 @@ export function HomePage() {
         onAddHotspotToCart={adicionarProduto}
         whatsappLink="https://wa.me/5581999999999"
         mapsLink={linkMaps}
-        authButton={
-          <nav className="vh-home-navigation" aria-label="Navegação principal">
-            <Link to="/cardapio">Cardápio</Link>
-            <Link
-              className={`vh-home-navigation-cart ${sacolaPulando ? "navegacao-sacola-pulando" : ""}`}
-              to="/carrinho"
-              aria-label={`Abrir sacola com ${quantidade} itens`}
-            >
-              Sacola <strong>{quantidade}</strong>
-            </Link>
-            {token ? (
-              <>
-                <Link to="/perfil" aria-label={`Perfil de ${nome || "cliente"}`}>Perfil</Link>
-                {perfil === "GERENTE" && <Link to="/dashboard">Painel</Link>}
-                <button type="button" onClick={sair}>Sair</button>
-              </>
-            ) : (
-              <Link to="/login">Entrar</Link>
-            )}
-          </nav>
-        }
+        authButton={null}
       />
 
       {erroCatalogo && (

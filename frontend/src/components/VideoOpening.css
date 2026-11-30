@@ -10,8 +10,8 @@
 
   position: relative;
   width: 100%;
-  height: 100dvh;
-  min-height: 580px;
+  height: calc(100dvh - 78px);
+  min-height: 520px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -462,6 +462,27 @@
   pointer-events: auto;
 }
 
+.vh-informacoes a.vh-whatsapp {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.vh-informacoes a.vh-whatsapp img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.vh-informacoes a.vh-whatsapp span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
 .vh-informacoes a,
 .vh-informacoes div {
   display: flex;
@@ -505,11 +526,70 @@
   }
 }
 
+.vh-hotspots {
+  display: contents;
+}
+
 @media (max-width: 860px) {
+  .video-hero-opening {
+    height: calc(100dvh - 86px);
+    min-height: 0;
+  }
+
+  .vh-titulo-marca {
+    margin-bottom: 8px;
+    font-size: clamp(1.7rem, 8.4vw, 2.45rem);
+  }
+
+  .vh-slogan-texto {
+    margin-bottom: 12px;
+    font-size: 0.92rem;
+  }
+
+  .vh-botao-cardapio {
+    padding: 12px 18px;
+    font-size: 0.78rem;
+  }
+
+  .vh-logo-marca {
+    display: none;
+  }
+
+  .video-hero-opening {
+    justify-content: flex-start;
+  }
+
+  .vh-hotspots {
+    position: relative;
+    z-index: 16;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-content: flex-start;
+    gap: 8px;
+    margin: 4px 16px 0;
+    pointer-events: none;
+  }
+
+  .vh-hotspots .vh-hotspot {
+    position: static;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .vh-hotspots .vh-hotspot:hover {
+    transform: scale(1.04);
+  }
+
   .vh-cabecalho-topo {
-    flex-direction: column;
-    align-items: flex-start;
+    order: 1;
+    flex-direction: row;
+    align-items: center;
     gap: 12px;
+  }
+
+  .vh-hotspots {
+    order: 2;
   }
 
   .vh-topo-direita {
@@ -524,9 +604,13 @@
   }
 
   .vh-rodape-hero {
+    order: 3;
     flex-direction: column;
     align-items: flex-start;
-    gap: 18px;
+    gap: 14px;
+    margin-top: auto;
+    padding-top: 12px;
+    padding-bottom: 16px;
   }
 
   .vh-informacoes {
@@ -540,33 +624,8 @@
 
   .vh-hotspot {
     max-width: min(185px, calc(100vw - 24px));
-    white-space: normal;
+    white-space: nowrap;
     font-size: 0.72rem;
-  }
-
-  .vh-hotspot-sand {
-    left: 22% !important;
-    top: 44% !important;
-  }
-
-  .vh-hotspot-rose {
-    left: 50% !important;
-    top: 60% !important;
-  }
-
-  .vh-hotspot-amber {
-    left: 74% !important;
-    top: 44% !important;
-  }
-
-  .vh-hotspot-coffee {
-    left: 74% !important;
-    top: 30% !important;
-  }
-
-  .vh-hotspot-cream {
-    left: 50% !important;
-    top: 52% !important;
   }
 }
 

@@ -166,6 +166,20 @@ class GerenteIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.disponivelEstoque").value(false));
 
+        mockMvc.perform(get("/api/gerente/produtos")
+                        .header("Authorization", "Bearer " + tokenDe(gerente)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].nome").value("Produto gerente"))
+                .andExpect(jsonPath("$[0].disponivelEstoque").value(false));
+
+        mockMvc.perform(get("/api/catalogo"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(0));
+
+        mockMvc.perform(get("/api/gerente/produtos")
+                        .header("Authorization", "Bearer " + tokenDe(cliente)))
+                .andExpect(status().isForbidden());
+
         mockMvc.perform(patch("/api/gerente/pedidos/{id}/status", pedido.getIdPedido())
                         .header("Authorization", "Bearer " + tokenDe(gerente))
                         .contentType(MediaType.APPLICATION_JSON)

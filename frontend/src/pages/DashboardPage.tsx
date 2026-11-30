@@ -121,7 +121,7 @@ function PedidoCard({ pedido, agora, ocupado, onMudarStatus }: PedidoCardProps) 
         <strong>Pedido #{pedido.idPedido}</strong>
         {finalizado ? (
           <span className={`gestor-selo gestor-selo-${pedido.status.toLowerCase()}`}>
-            {rotulosStatus[pedido.status]} · {formatarHora(pedido.dataHora)}
+            {rotulosStatus[pedido.status]} · pedido às {formatarHora(pedido.dataHora)}
           </span>
         ) : (
           <span className={`gestor-tempo ${nivel ? `gestor-tempo-${nivel}` : ""}`}>
@@ -343,10 +343,14 @@ export function DashboardPage() {
   }, [carregarPedidos]);
 
   useEffect(() => {
-    apiRequest<Produto[]>("/catalogo")
+    if (!token) return;
+    apiRequest<Produto[]>("/gerente/produtos", {}, token)
       .then(setProdutos)
-      .catch(() => setMensagem("Não foi possível carregar o cardápio."));
-  }, []);
+      .catch((erro) => {
+        if (tratarSessaoExpirada(erro)) return;
+        setMensagem("Não foi possível carregar o cardápio.");
+      });
+  }, [token, tratarSessaoExpirada]);
 
   useEffect(() => {
     if (!aviso) return;

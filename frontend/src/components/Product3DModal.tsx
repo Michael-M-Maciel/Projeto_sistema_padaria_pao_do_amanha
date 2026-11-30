@@ -99,7 +99,7 @@ export default function Product3DModal({
         <div className="vh-3d-objeto">
           <div className="vh-3d-aura" />
           <ProductImage nome={produto.nome} imagem={produto.imagem} />
-          <span className="vh-3d-dica">Mova o cursor para girar em 3D</span>
+          <span className="vh-3d-dica">Arraste para girar o produto</span>
         </div>
 
         <div className="vh-3d-info">

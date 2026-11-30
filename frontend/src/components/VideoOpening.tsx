@@ -479,23 +479,24 @@ export default function VideoOpening({
         />
       </div>
 
-      {/* HOTSPOTS INTERATIVOS SOBRE O VÍDEO (EXIBEM INFORMAÇÕES + 3D AO CLICAR) */}
-      {hotspots.map((spot) => (
-        <button
-          key={spot.id}
-          type="button"
-          className={`vh-hotspot vh-hotspot-${spot.tone} vh-fase-final`}
-          style={{
-            left: `${spot.xPct * 100}%`,
-            top: `${spot.yPct * 100}%`,
-          }}
-          onClick={() => setProdutoSelecionado(spot)}
-          aria-label={`Ver ${spot.nome} em 3D`}
-        >
-          <span className="vh-hotspot-dot" />
-          <span>{spot.rotulo ?? spot.nome}</span>
-        </button>
-      ))}
+      <div className="vh-hotspots">
+        {hotspots.map((spot) => (
+          <button
+            key={spot.id}
+            type="button"
+            className={`vh-hotspot vh-hotspot-${spot.tone} vh-fase-final`}
+            style={{
+              left: `${spot.xPct * 100}%`,
+              top: `${spot.yPct * 100}%`,
+            }}
+            onClick={() => setProdutoSelecionado(spot)}
+            aria-label={`Ver ${spot.nome} em 3D`}
+          >
+            <span className="vh-hotspot-dot" />
+            <span>{spot.rotulo ?? spot.nome}</span>
+          </button>
+        ))}
+      </div>
 
       <div className="vh-overlay-bordas" />
 
@@ -616,27 +617,18 @@ export default function VideoOpening({
 
         <div className="vh-informacoes">
           <a
+            className="vh-whatsapp"
             href={whatsappLink}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Conversar no WhatsApp: ${phoneLabel}`}
             title="Fale conosco no WhatsApp"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
           >
-            <img
-              src="/images/whatsapp.png"
-              alt="WhatsApp"
-              style={{
-                width: '40px',
-                height: '40px',
-                borderRadius: '10px',
-                objectFit: 'contain',
-              }}
-            />
+            <img src="/images/whatsapp.png" alt="" />
+            <span>
+              <small>WhatsApp</small>
+              <strong>Fale conosco</strong>
+            </span>
           </a>
           <div>
             <small>Horário</small>

@@ -152,6 +152,13 @@ class PedidoRegrasNegocioIntegrationTest {
     }
 
     @Test
+    void pedidoForaDaAreaDeEntregaRetorna400() throws Exception {
+        enviarPedido("PIX", "null", item(produto, 1), "50000-000")
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.mensagem").value(CoberturaCepService.MENSAGEM_FORA_DA_AREA));
+    }
+
+    @Test
     void pedidoAbaixoDeQuinzeReaisRetorna400() throws Exception {
         produto.setPreco(new BigDecimal("14.99"));
 
@@ -243,7 +250,7 @@ class PedidoRegrasNegocioIntegrationTest {
     private PedidoResponseDTO criarPedido(
             FormaPagamento forma, BigDecimal troco, ItemPedidoDTO... itens) {
         return pedidoService.processarNovoPedido(new CriarPedidoDTO(
-                "50000-000",
+                "54410-000",
                 "Rua de Teste",
                 "10",
                 null,
@@ -259,16 +266,21 @@ class PedidoRegrasNegocioIntegrationTest {
 
     private org.springframework.test.web.servlet.ResultActions enviarPedido(
             String formaPagamento, String troco, ItemPedidoDTO item) throws Exception {
+        return enviarPedido(formaPagamento, troco, item, "54410-000");
+    }
+
+    private org.springframework.test.web.servlet.ResultActions enviarPedido(
+            String formaPagamento, String troco, ItemPedidoDTO item, String cep) throws Exception {
         String conteudo = """
                 {
-                  "cepEntrega": "50000-000",
+                  "cepEntrega": "%s",
                   "logradouro": "Rua de Teste",
                   "numero": "10",
                   "formaPagamento": "%s",
                   "trocoPara": %s,
                   "itens": [{"idProduto": %d, "quantidade": %d}]
                 }
-                """.formatted(formaPagamento, troco, item.idProduto(), item.quantidade());
+                """.formatted(cep, formaPagamento, troco, item.idProduto(), item.quantidade());
 
         return mockMvc.perform(post("/api/pedidos")
                 .header("Authorization", "Bearer " + jwtService.gerarToken(usuario))

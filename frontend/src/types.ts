@@ -1,4 +1,4 @@
-export type Perfil = "CLIENTE" | "GERENTE";
+export type Perfil = "CLIENTE" | "GERENTE" | "FUNCIONARIO" | "ENTREGADOR";
 
 export interface Produto {
   idProduto: number;
@@ -79,6 +79,18 @@ export interface CriarPedidoPayload {
   formaPagamento: "PIX" | "CREDITO" | "DEBITO" | "DINHEIRO";
   trocoPara: number | null;
   itens: Array<{ idProduto: number; quantidade: number }>;
+}
+
+export interface LojaStatus {
+  aberta: boolean;
+  abertura: string;
+  fechamento: string;
+  mensagem: string;
+}
+
+export interface CoberturaCep {
+  atendido: boolean;
+  mensagem: string;
 }
 
 export interface DashboardGerente {

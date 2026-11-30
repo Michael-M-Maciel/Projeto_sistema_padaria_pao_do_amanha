@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { apiRequest, ApiError } from "../api";
 import { useAuth } from "../contexts/AuthContext";
 import type { Pedido, Usuario } from "../types";
@@ -7,6 +7,18 @@ import "./ProfilePage.css";
 
 function formatarMoeda(valor: number | string) {
   return Number(valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
+
+function formatarTelefone(numero: string) {
+  const digitos = numero.replace(/\D/g, "");
+  const local = digitos.startsWith("55") && digitos.length > 11 ? digitos.slice(2) : digitos;
+  if (local.length === 11) {
+    return `(${local.slice(0, 2)}) ${local.slice(2, 7)}-${local.slice(7)}`;
+  }
+  if (local.length === 10) {
+    return `(${local.slice(0, 2)}) ${local.slice(2, 6)}-${local.slice(6)}`;
+  }
+  return numero;
 }
 
 function formatarData(dataHora: string) {
@@ -35,6 +47,13 @@ const ROTULO_STATUS: Record<Pedido["status"], string> = {
   SAIU_PARA_ENTREGA: "Saiu para entrega",
   ENTREGUE: "Entregue",
   CANCELADO: "Cancelado"
+};
+
+const ROTULO_PERFIL: Record<string, string> = {
+  GERENTE: "Gerente",
+  FUNCIONARIO: "Funcionário",
+  ENTREGADOR: "Entregador",
+  CLIENTE: "Cliente"
 };
 
 const ROTULO_PAGAMENTO: Record<Pedido["formaPagamento"], string> = {
@@ -71,31 +90,60 @@ export function ProfilePage() {
   const [salvandoNome, setSalvandoNome] = useState(false);
   const [erroNome, setErroNome] = useState("");
   const [avisoNome, setAvisoNome] = useState("");
-  const local = useLocation();
+  const [confirmando, setConfirmando] = useState<number | null>(null);
+  const [parametros] = useSearchParams();
+  const pedidoNovoId = Number(parametros.get("pedido")) || null;
   const navigate = useNavigate();
 
   useEffect(() => {
     if (!token) return;
-    Promise.all([
-      apiRequest<Usuario>("/usuarios/me", {}, token),
-      apiRequest<Pedido[]>("/pedidos", {}, token)
-    ]).then(([dadosUsuario, dadosPedidos]) => {
-      setUsuario(dadosUsuario);
-      setPedidos(dadosPedidos);
-    }).catch((erro: Error) => {
-      if (erro instanceof ApiError && erro.status === 401) {
-        sair();
-        navigate("/login", { replace: true });
-        return;
-      }
-      setMensagem(erro.message);
-    });
+    apiRequest<Usuario>("/usuarios/me", {}, token)
+      .then(setUsuario)
+      .catch((erro: Error) => {
+        if (erro instanceof ApiError && erro.status === 401) {
+          sair();
+          navigate("/login", { replace: true });
+          return;
+        }
+        setMensagem(erro.message);
+      });
   }, [token, navigate, sair]);
+
+  useEffect(() => {
+    if (!token) return;
+    const autorizacao = token;
+    let ativo = true;
+
+    async function carregarPedidos() {
+      try {
+        const dadosPedidos = await apiRequest<Pedido[]>("/pedidos", {}, autorizacao);
+        if (ativo) setPedidos(dadosPedidos);
+      } catch (erro) {
+        if (!ativo) return;
+        if (erro instanceof ApiError && erro.status === 401) {
+          sair();
+          navigate("/login", { replace: true });
+        }
+      }
+    }
+
+    carregarPedidos();
+    const intervalo = window.setInterval(carregarPedidos, 5000);
+    return () => {
+      ativo = false;
+      window.clearInterval(intervalo);
+    };
+  }, [token, navigate, sair]);
+
+  useEffect(() => {
+    if (pedidoNovoId) setAberto(pedidoNovoId);
+  }, [pedidoNovoId]);
 
   async function cancelar(idPedido: number) {
     setMensagem("");
     try {
       await apiRequest(`/pedidos/${idPedido}/cancelar`, { method: "PATCH" }, token || undefined);
+      setConfirmando(null);
       setPedidos((atuais) =>
         atuais.map((pedido) =>
           pedido.idPedido === idPedido ? { ...pedido, status: "CANCELADO" } : pedido
@@ -175,13 +223,15 @@ export function ProfilePage() {
     return ordenados;
   }, [pedidos, filtro]);
 
-  const pedidoCriado =
-    typeof local.state === "object" && local.state && "pedidoCriado" in local.state;
+  const pedidoNovo = pedidos.find((pedido) => pedido.idPedido === pedidoNovoId);
+  const pedidoCriado = Boolean(pedidoNovo && pedidoNovo.status === "RECEBIDO");
 
   return (
     <section className="perfil-pagina">
-      {pedidoCriado && (
-        <p className="perfil-aviso perfil-aviso-sucesso" role="status">Pedido criado com sucesso.</p>
+      {pedidoCriado && pedidoNovo && (
+        <p className="perfil-aviso perfil-aviso-sucesso" role="status">
+          Pedido #{pedidoNovo.idPedido} criado. Total {formatarMoeda(pedidoNovo.valorTotal)}. Acompanhe a etapa abaixo.
+        </p>
       )}
       {mensagem && <p className="perfil-aviso perfil-aviso-erro" role="alert">{mensagem}</p>}
 
@@ -248,7 +298,7 @@ export function ProfilePage() {
                 {avisoNome && <p className="perfil-edicao-msg perfil-edicao-ok" role="status">{avisoNome}</p>}
 
                 <span className="perfil-selo">
-                  {usuario.perfil === "GERENTE" ? "Gerente" : "Cliente"}
+                  {ROTULO_PERFIL[usuario.perfil] ?? "Cliente"}
                 </span>
 
                 <dl className="perfil-dados">
@@ -258,7 +308,7 @@ export function ProfilePage() {
                   </div>
                   <div>
                     <dt>Telefone</dt>
-                    <dd>{usuario.numero}</dd>
+                    <dd>{formatarTelefone(usuario.numero)}</dd>
                   </div>
                 </dl>
               </>
@@ -388,11 +438,29 @@ export function ProfilePage() {
                       >
                         {expandido ? "Ocultar detalhes" : "Ver detalhes"}
                       </button>
-                      {pedido.status === "RECEBIDO" && (
+                      {pedido.status === "RECEBIDO" && confirmando === pedido.idPedido && (
+                        <>
+                          <button
+                            type="button"
+                            className="perfil-botao-cancelar"
+                            onClick={() => cancelar(pedido.idPedido)}
+                          >
+                            Confirmar cancelamento
+                          </button>
+                          <button
+                            type="button"
+                            className="perfil-botao-detalhes"
+                            onClick={() => setConfirmando(null)}
+                          >
+                            Voltar
+                          </button>
+                        </>
+                      )}
+                      {pedido.status === "RECEBIDO" && confirmando !== pedido.idPedido && (
                         <button
                           type="button"
                           className="perfil-botao-cancelar"
-                          onClick={() => cancelar(pedido.idPedido)}
+                          onClick={() => setConfirmando(pedido.idPedido)}
                         >
                           Cancelar pedido
                         </button>

@@ -33,6 +33,7 @@ public class PedidoService {
     private final ProdutoRepository produtoRepository;
     private final ValidacaoHorarioService horarioService;
     private final NotificacaoWhatsAppService notificacaoService;
+    private final CoberturaCepService coberturaCepService;
     private final Clock clock;
     
     // 1. Injetamos o repositório de usuários para buscar os dados reais
@@ -47,12 +48,14 @@ public class PedidoService {
                          ProdutoRepository produtoRepository, 
                          ValidacaoHorarioService horarioService, 
                          NotificacaoWhatsAppService notificacaoService,
+                         CoberturaCepService coberturaCepService,
                          UsuarioRepository usuarioRepository,
                          Clock clock) {
         this.pedidoRepository = pedidoRepository;
         this.produtoRepository = produtoRepository;
         this.horarioService = horarioService;
         this.notificacaoService = notificacaoService;
+        this.coberturaCepService = coberturaCepService;
         this.usuarioRepository = usuarioRepository;
         this.clock = clock;
     }
@@ -61,6 +64,9 @@ public class PedidoService {
     public PedidoResponseDTO processarNovoPedido(CriarPedidoDTO dto) {
         if (!horarioService.isLojaAberta(LocalTime.now(clock))) {
             throw new IllegalArgumentException("A padaria está fechada. Horário de funcionamento: 06:00 às 20:00.");
+        }
+        if (!coberturaCepService.atende(dto.cepEntrega())) {
+            throw new IllegalArgumentException(CoberturaCepService.MENSAGEM_FORA_DA_AREA);
         }
 
         // 2. Capturamos o usuário autenticado através do JWT atual

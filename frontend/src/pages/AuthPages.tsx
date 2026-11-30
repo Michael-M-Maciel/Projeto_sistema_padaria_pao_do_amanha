@@ -1,8 +1,29 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { apiRequest, ApiError } from "../api";
 import { useAuth } from "../contexts/AuthContext";
-import type { LoginResponse } from "../types";
+import type { LoginResponse, Perfil } from "../types";
+
+function mascaraWhatsapp(valor: string) {
+  const digitos = valor.replace(/\D/g, "");
+  const internacional = digitos.startsWith("55") && (digitos.length > 11 || valor.trim().startsWith("+"));
+  const local = (internacional ? digitos.slice(2) : digitos).slice(0, 11);
+  const prefixo = internacional ? "+55 " : "";
+  if (local.length === 0) return prefixo.trim();
+  if (local.length <= 2) return `${prefixo}(${local}`;
+  if (local.length <= 6) return `${prefixo}(${local.slice(0, 2)}) ${local.slice(2)}`;
+  if (local.length <= 10) {
+    return `${prefixo}(${local.slice(0, 2)}) ${local.slice(2, 6)}${local.length > 6 ? `-${local.slice(6)}` : ""}`;
+  }
+  return `${prefixo}(${local.slice(0, 2)}) ${local.slice(2, 7)}-${local.slice(7, 11)}`;
+}
+
+function destinoDepoisDoLogin(perfil: Perfil, origem: unknown) {
+  const from = typeof origem === "string" && origem.startsWith("/") && origem !== "/login" ? origem : "";
+  if (perfil === "GERENTE") return from || "/dashboard";
+  if (from && from !== "/dashboard") return from;
+  return "/perfil";
+}
 
 interface MensagemProps {
   mensagem: string;
@@ -20,6 +41,14 @@ export function LoginPage() {
   const { entrar } = useAuth();
   const navigate = useNavigate();
   const local = useLocation();
+  const cadastroEmail =
+    typeof local.state === "object" && local.state && "cadastroEmail" in local.state
+      ? String(local.state.cadastroEmail)
+      : "";
+
+  useEffect(() => {
+    if (cadastroEmail) setEmail(cadastroEmail);
+  }, [cadastroEmail]);
 
   async function enviar(evento: FormEvent) {
     evento.preventDefault();
@@ -31,11 +60,11 @@ export function LoginPage() {
         body: JSON.stringify({ email, senha })
       });
       entrar(dados.token, dados.perfil, dados.nome);
-      const destino =
+      const origem =
         typeof local.state === "object" && local.state && "from" in local.state
-          ? String(local.state.from)
-          : dados.perfil === "GERENTE" ? "/dashboard" : "/perfil";
-      navigate(destino, { replace: true });
+          ? local.state.from
+          : "";
+      navigate(destinoDepoisDoLogin(dados.perfil, origem), { replace: true });
     } catch (erro) {
       setMensagem(erro instanceof ApiError ? erro.message : "Não foi possível entrar.");
     } finally {
@@ -47,6 +76,9 @@ export function LoginPage() {
     <main className="pagina-autenticacao">
       <form className="formulario" onSubmit={enviar}>
         <h1>Entrar na <span>padaria</span></h1>
+        {cadastroEmail && (
+          <p className="estado sucesso" role="status">Cadastro realizado. Seu e-mail já está preenchido.</p>
+        )}
         <label>E-mail
           <input type="email" value={email} onChange={(evento) => setEmail(evento.target.value)} required />
         </label>
@@ -58,7 +90,16 @@ export function LoginPage() {
           {enviando ? "Entrando..." : "Entrar"}
         </button>
         <div className="links-formulario">
-          <Link to="/cadastro">Criar cadastro</Link>
+          <Link
+            to="/cadastro"
+            state={
+              typeof local.state === "object" && local.state && "from" in local.state
+                ? { from: local.state.from }
+                : undefined
+            }
+          >
+            Criar cadastro
+          </Link>
           <Link to="/recuperar-senha">Esqueci a senha</Link>
         </div>
       </form>
@@ -72,22 +113,23 @@ export function CadastroPage() {
   const [numero, setNumero] = useState("");
   const [senha, setSenha] = useState("");
   const [mensagem, setMensagem] = useState("");
-  const [sucesso, setSucesso] = useState(false);
+  const navigate = useNavigate();
+  const local = useLocation();
+  const origem =
+    typeof local.state === "object" && local.state && "from" in local.state &&
+    typeof local.state.from === "string"
+      ? local.state.from
+      : "";
 
   async function enviar(evento: FormEvent) {
     evento.preventDefault();
     setMensagem("");
-    setSucesso(false);
     try {
       await apiRequest("/auth/cadastro", {
         method: "POST",
         body: JSON.stringify({ nome, email, numero, senha })
       });
-      setSucesso(true);
-      setNome("");
-      setEmail("");
-      setNumero("");
-      setSenha("");
+      navigate("/login", { state: { cadastroEmail: email, from: origem } });
     } catch (erro) {
       setMensagem(erro instanceof ApiError ? erro.message : "Não foi possível cadastrar.");
     }
@@ -104,12 +146,19 @@ export function CadastroPage() {
           <input type="email" value={email} onChange={(evento) => setEmail(evento.target.value)} required />
         </label>
         <label>WhatsApp
-          <input value={numero} onChange={(evento) => setNumero(evento.target.value)} placeholder="+5581999999999" required />
+          <input
+            value={numero}
+            onChange={(evento) => setNumero(mascaraWhatsapp(evento.target.value))}
+            placeholder="(81) 98888-7766"
+            inputMode="tel"
+            autoComplete="tel"
+            required
+          />
         </label>
+        <small>Use DDD e número. Exemplo: (81) 98888-7766.</small>
         <label>Senha
           <input type="password" value={senha} onChange={(evento) => setSenha(evento.target.value)} minLength={8} maxLength={72} required />
         </label>
-        {sucesso && <p className="estado sucesso" role="status">Cadastro realizado. Você já pode entrar.</p>}
         <Mensagem mensagem={mensagem} />
         <button className="botao principal largura-total" type="submit">Cadastrar</button>
         <div className="links-formulario"><Link to="/login">Voltar ao login</Link></div>
@@ -120,19 +169,21 @@ export function CadastroPage() {
 
 export function RecuperarSenhaPage() {
   const [email, setEmail] = useState("");
-  const [mensagem, setMensagem] = useState("");
+  const [aviso, setAviso] = useState("");
+  const [erro, setErro] = useState("");
 
   async function enviar(evento: FormEvent) {
     evento.preventDefault();
-    setMensagem("");
+    setAviso("");
+    setErro("");
     try {
       const dados = await apiRequest<{ mensagem: string }>("/auth/recuperar-senha", {
         method: "POST",
         body: JSON.stringify({ email })
       });
-      setMensagem(dados.mensagem);
-    } catch (erro) {
-      setMensagem(erro instanceof ApiError ? erro.message : "Não foi possível solicitar a recuperação.");
+      setAviso(dados.mensagem);
+    } catch (falha) {
+      setErro(falha instanceof ApiError ? falha.message : "Não foi possível solicitar a recuperação.");
     }
   }
 
@@ -143,7 +194,8 @@ export function RecuperarSenhaPage() {
         <label>E-mail cadastrado
           <input type="email" value={email} onChange={(evento) => setEmail(evento.target.value)} required />
         </label>
-        <Mensagem mensagem={mensagem} />
+        {aviso && <p className="estado sucesso" role="status">{aviso}</p>}
+        {erro && <p className="estado erro" role="alert">{erro}</p>}
         <button className="botao principal largura-total" type="submit">Enviar instruções</button>
         <div className="links-formulario">
           <Link to="/redefinir-senha">Já tenho o token</Link>

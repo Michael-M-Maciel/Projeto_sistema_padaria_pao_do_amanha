@@ -192,9 +192,9 @@ export function CatalogPage() {
     if (!produto.disponivelEstoque) return;
     adicionar(produto);
     setProdutoAdicionado(produto.idProduto);
-    setMensagem(`Adicionado à sacola: ${produto.nome}`);
+    setMensagem("Adicionado à sacola");
     window.setTimeout(() => setProdutoAdicionado(null), 900);
-    window.setTimeout(() => setMensagem(""), 2500);
+    window.setTimeout(() => setMensagem(""), 1800);
   }
 
   return (
