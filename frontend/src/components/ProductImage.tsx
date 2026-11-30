@@ -18,10 +18,10 @@ const imagensPorNome: Record<string, string> = {
   sonho: "/images/sonho-creme",
   "bolo de chocolate": "/images/bolo-chocolate",
   tartelete: "/images/torta-limao",
-  "bolo de cenoura": "/images/bolo-cenoura",
-  "bolo de milho": "/images/bolo-milho",
+  "bolo de cenoura": "/images/bolo-cenoura-chocolate",
+  "bolo de fubá": "/images/bolo-fuba-goiabada",
   pudim: "/images/pudim-leite",
-  brigadeiro: "/images/brigadeiro-gourmet",
+  carolina: "/images/carolina-doce-leite",
   "pastel de belém": "/images/pastel-belem",
   "café expresso": "/images/cafe-expresso",
   capuccino: "/images/capuccino",
@@ -30,7 +30,7 @@ const imagensPorNome: Record<string, string> = {
   "café com leite": "/images/cafe-com-leite",
   "chocolate quente": "/images/chocolate-quente",
   "suco natural de acerola": "/images/suco-acerola",
-  "vitamina de banana": "/images/vitamina-banana"
+  "vitamina de morango": "/images/vitamina-morango",
 };
 
 const extensoesTeste = [".png", ".jpg", ".jpeg", ".webp"];
@@ -78,7 +78,7 @@ export function ProductImage({ nome, imagem }: ProductImageProps) {
                   nomeChave.includes("sonho") ||
                   nomeChave.includes("tartelete") ||
                   nomeChave.includes("pudim") ||
-                  nomeChave.includes("brigadeiro") ||
+                  nomeChave.includes("carolina") ||
                   nomeChave.includes("pastel")
                 ? "🍰"
                 : "🥖";
